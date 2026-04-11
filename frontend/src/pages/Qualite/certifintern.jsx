@@ -1,0 +1,196 @@
+import React, { useState } from 'react';
+import { FiInfo, FiMinus, FiPlus, FiRefreshCw } from 'react-icons/fi';
+import qualiteCertService from '../../api/qualiteCertService';
+import { toast } from 'react-toastify';
+
+const CertifIntern = () => {
+    const [activeIso, setActiveIso] = useState('ISO 9001');
+    const [investment, setInvestment] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const isoTabs = ['ISO 9001', 'ISO 14001', 'ISO 45001', 'ISO 5001'];
+
+    const isoData = {
+        'ISO 9001': {
+            description: "Management de l'environnement",
+            totalInvestment: '1,000',
+            avancement: '10,000',
+            niveau: '2',
+            progression: '20%',
+            coutSuivant: '20,000',
+            valeurPrecedente: '1000'
+        },
+        'ISO 14001': {
+            description: 'Management de la qualité',
+            totalInvestment: '1,500',
+            avancement: '8,000',
+            niveau: '3',
+            progression: '45%',
+            coutSuivant: '15,000',
+            valeurPrecedente: '1200'
+        },
+        'ISO 45001': {
+            description: 'Santé et sécurité au travail',
+            totalInvestment: '2,000',
+            avancement: '5,000',
+            niveau: '1',
+            progression: '60%',
+            coutSuivant: '25,000',
+            valeurPrecedente: '1800'
+        },
+        'ISO 5001': {
+            description: "Management de l'énergie",
+            totalInvestment: '3,500',
+            avancement: '2,000',
+            niveau: '0',
+            progression: '0%',
+            coutSuivant: '30,000',
+            valeurPrecedente: '0'
+        }
+    };
+
+    const currentData = isoData[activeIso];
+
+    const tableData = [
+        { label: 'Total Investissement Certification', value: currentData.totalInvestment },
+        { label: 'Avancement pour Certification', value: currentData.avancement },
+        { label: 'Niveau', value: currentData.niveau },
+        { label: 'Progression niveau suivant', value: currentData.progression },
+        { label: 'Coût du passage niveau suivant', value: currentData.coutSuivant },
+    ];
+
+    const handleAnnuler = () => {
+        setInvestment('');
+        toast.info('Saisie annulée');
+    };
+
+    const handleConfirmer = async (isRenewal = false) => {
+        if (!isRenewal && (!investment || investment === '0')) {
+            toast.warning('Veuillez entrer un montant d\'investissement');
+            return;
+        }
+
+        try {
+            setLoading(true);
+            await qualiteCertService.addDecision({
+                category: 'International',
+                type: activeIso,
+                investment: isRenewal ? 0 : parseInt(investment),
+                isRenewal: isRenewal
+            });
+
+            toast.success(isRenewal ? `Renouvellement ${activeIso} enregistré !` : `Investissement ${activeIso} enregistré !`);
+            if (!isRenewal) setInvestment('');
+        } catch (error) {
+            toast.error(error.error || 'Erreur lors de l\'enregistrement');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="bg-white rounded-xl p-4 sm:p-6 space-y-6 animate-fadeIn">
+            {/* ISO Tabs */}
+            <div className="bg-gray-100 rounded-lg p-1 flex overflow-x-auto hide-scrollbar">
+                {isoTabs.map((tab) => (
+                    <button
+                        key={tab}
+                        onClick={() => setActiveIso(tab)}
+                        className={`flex-1 min-w-[100px] px-3 py-2 rounded-md text-sm font-medium transition-all ${activeIso === tab
+                            ? 'bg-[#1e73be] text-white shadow-sm'
+                            : 'text-gray-500 hover:text-gray-700'
+                            }`}
+                    >
+                        {tab}
+                    </button>
+                ))}
+            </div>
+
+            <p className="text-sm text-gray-700 font-medium">{currentData.description}</p>
+
+            {/* LOREM Table */}
+            <div className="rounded-xl overflow-hidden border border-blue-100 shadow-sm">
+                <div className="bg-[#1e73be] px-4 py-2.5">
+                    <h3 className="text-white font-bold text-sm tracking-wide">LOREM</h3>
+                </div>
+                <div className="divide-y divide-blue-50">
+                    {tableData.map((row, idx) => (
+                        <div key={idx} className="flex justify-between items-center px-4 py-3 bg-blue-50/20">
+                            <span className="text-xs sm:text-sm text-gray-600 font-medium">{row.label}</span>
+                            <span className="text-sm sm:text-base text-[#1e73be] font-bold">{row.value}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Investment Section */}
+            <div className="bg-blue-50/50 rounded-xl p-4 border border-blue-100/50">
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-3">
+                    Votre Investissement
+                    <FiInfo className="text-blue-400 w-4 h-4" />
+                </label>
+                <div className="relative">
+                    <input
+                        type="number"
+                        value={investment}
+                        onChange={(e) => setInvestment(e.target.value)}
+                        placeholder="Prix"
+                        className="w-full pl-4 pr-20 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent placeholder-gray-300"
+                    />
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                        <button
+                            onClick={() => setInvestment(prev => Math.max(0, (parseInt(prev) || 0) - 100).toString())}
+                            className="p-1.5 text-blue-500 hover:bg-blue-50 rounded border border-blue-200"
+                        >
+                            <FiMinus className="w-4 h-4" />
+                        </button>
+                        <button
+                            onClick={() => setInvestment(prev => ((parseInt(prev) || 0) + 100).toString())}
+                            className="p-1.5 text-blue-500 hover:bg-blue-50 rounded border border-blue-200"
+                        >
+                            <FiPlus className="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
+                <p className="text-[10px] text-gray-400 mt-2">Valeur précédente : {currentData.valeurPrecedente} BA</p>
+            </div>
+
+            {/* Renewal Section */}
+            <div className="flex items-center justify-between bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
+                <div>
+                    <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-1">
+                        Renouvellement
+                        <FiInfo className="text-blue-400 w-4 h-4" />
+                    </label>
+                    <p className="text-xs text-gray-500">{currentData.description}</p>
+                </div>
+                <button
+                    onClick={() => handleConfirmer(true)}
+                    disabled={loading}
+                    className={`p-2.5 bg-[#d8e9f5] text-[#1e73be] rounded-lg hover:bg-blue-200 transition-colors ${loading ? 'opacity-50' : ''}`}
+                >
+                    <FiRefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
+                </button>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                    onClick={handleAnnuler}
+                    className="w-full sm:flex-1 py-2.5 border-2 border-[#1e73be] text-[#1e73be] rounded-lg font-bold text-sm hover:bg-blue-50 transition-colors"
+                >
+                    Annuler
+                </button>
+                <button
+                    onClick={() => handleConfirmer(false)}
+                    disabled={loading}
+                    className={`w-full sm:flex-1 bg-[#1e73be] text-white rounded-lg font-bold text-sm hover:bg-blue-700 shadow-md transition-colors ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                >
+                    {loading ? 'Traitement...' : 'Confirmer'}
+                </button>
+            </div>
+        </div>
+    );
+};
+
+export default CertifIntern;

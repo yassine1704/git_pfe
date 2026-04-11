@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+/* =============================================
+   PRO DARK MODE DESIGN SYSTEM
+   Palette: Warm Slate (NOT pure black)
+   - Background:  #1A1D23 (warm charcoal)
+   - Surface:     #21252D (elevated cards)
+   - Surface2:    #272B35 (higher elevation)
+   - Border:      #2E3440 (subtle separator)
+   - Text-main:   #E8ECF0 (soft white, easy on eyes)
+   - Text-muted:  #8B95A5 (secondary text)
+   ============================================= */
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2E3440;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* === BASE === */
+/* === BASE RESPONSIVE SCALE ===
+   This perfectly zooms out all tailwind classes on standard desktops
+   so that large complex grids don't squish or overflow text. */
+html {
+  font-size: 16px; /* Base for mobile */
+}
+@media (min-width: 1024px) {
+  html { font-size: 14px; } /* ~12.5% global zoom out */
+}
+@media (min-width: 1536px) {
+  html { font-size: 15px; } /* Return to normal on huge screens */
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+* {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #1E2A3B;
+}
+
+/* =============================================
+   DARK MODE — GLOBAL OVERRIDES
+   Strategy: Override by Tailwind class name.
+   Using CSS custom properties for consistency.
+   ============================================= */
+
+html.dark {
+  --bg-page:     #1A1D23;
+  --bg-surface:  #21252D;
+  --bg-raised:   #272B35;
+  --border-color:#2E3440;
+  --text-primary:#E8ECF0;
+  --text-muted:  #8B95A5;
+  --text-subtle: #5A6478;
+}
+
+html.dark body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* ---- BACKGROUNDS ---- */
+html.dark .bg-white {
+  background-color: var(--bg-surface) !important;
+}
+html.dark .bg-gray-50 {
+  background-color: var(--bg-raised) !important;
+}
+html.dark .bg-gray-100 {
+  background-color: #2A2F3A !important;
+}
+
+/* ---- TEXT ---- */
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: var(--text-primary) !important;
+}
+html.dark .text-gray-700 {
+  color: #C4CDD8 !important;
+}
+html.dark .text-gray-600 {
+  color: var(--text-muted) !important;
+}
+html.dark .text-gray-500 {
+  color: var(--text-muted) !important;
+}
+html.dark .text-gray-400 {
+  color: var(--text-subtle) !important;
+}
+html.dark .text-black {
+  color: var(--text-primary) !important;
+}
+
+/* Headings: always light in dark mode */
+html.dark h1:not([class*="text-"]),
+html.dark h2:not([class*="text-"]),
+html.dark h3:not([class*="text-"]),
+html.dark h4:not([class*="text-"]) {
+  color: var(--text-primary);
+}
+
+/* ---- BORDERS ---- */
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: var(--border-color) !important;
+}
+html.dark .border {
+  border-color: var(--border-color) !important;
+}
+html.dark .divide-gray-100 > *,
+html.dark .divide-gray-200 > * {
+  border-color: var(--border-color) !important;
+}
+
+/* ---- INPUTS, SELECTS, TEXTAREAS ---- */
+html.dark input:not([class*="accent-"]),
+html.dark select,
+html.dark textarea {
+  background-color: var(--bg-raised) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: var(--text-subtle) !important;
+}
+
+/* ---- SHADOWS ---- */
+html.dark .shadow-sm,
+html.dark .shadow,
+html.dark .shadow-md,
+html.dark .shadow-lg {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 2px 8px rgba(0,0,0,0.4) !important;
+}
+
+/* ---- HOVER on generic containers ---- */
+html.dark .hover\:bg-gray-50:hover {
+  background-color: var(--bg-raised) !important;
+}
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #2A2F3A !important;
+}
