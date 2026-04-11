@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  ProductionIcon, 
-  RHIcon, 
-  QualiteIcon, 
-  RDIcon, 
-  LogistiqueIcon, 
-  AchatIcon, 
-  ComptabiliteIcon, 
-  MarketingIcon, 
-  DirectionCommercialeIcon 
+import {
+    ProductionIcon,
+    RHIcon,
+    QualiteIcon,
+    RDIcon,
+    LogistiqueIcon,
+    AchatIcon,
+    ComptabiliteIcon,
+    MarketingIcon,
+    DirectionCommercialeIcon
 } from './ModuleIcons';
 
 function DecisionPanel() {
@@ -106,12 +106,13 @@ function DecisionPanel() {
         {
             name: 'Marketing',
             icon: MarketingIcon,
-            path: '#',
+            path: '/marketing',
             details: [
+                { label: 'Marque', value: data?.marketing?.marqueName },
                 { label: 'Nombre de petits panneaux', value: data?.marketing?.nbPetitsPanneaux },
                 { label: 'Nombre de grands panneaux', value: data?.marketing?.nbGrandsPanneaux },
-                { label: 'Nombre de passages TV', value: data?.marketing?.nbPassagesTV },
-                { label: 'Budget total de Marketing', value: `${data?.marketing?.budgetMarketing} BA` },
+                { label: 'Nombre de passage TV', value: data?.marketing?.nbPassageTV },
+                { label: 'Budget total de marketing', value: data?.marketing?.totalMonthlyCost ? `${data?.marketing?.totalMonthlyCost} TND` : '0 TND' },
             ]
         },
         {
@@ -194,13 +195,13 @@ function DecisionPanel() {
                                         className="w-full flex items-center justify-between p-4 hover:bg-blue-50 dark:hover:bg-[#31364A] transition group"
                                     >
                                         <div className="flex items-center gap-4">
-                                        <div className="p-2 bg-gray-50 dark:bg-[#1A1D23] rounded-lg group-hover:bg-blue-100 dark:group-hover:bg-[#272B35] transition">
-                                            {typeof mod.icon === 'string' ? (
-                                                <img src={mod.icon} alt={mod.name} className="w-6 h-6 brightness-0 opacity-60 dark:opacity-40 group-hover:opacity-100 dark:group-hover:opacity-80 dark:invert transition-all" />
-                                            ) : (
-                                                <mod.icon className="w-6 h-6 text-blue-500 dark:text-blue-400 opacity-60 dark:opacity-50 group-hover:opacity-100 transition" />
-                                            )}
-                                        </div>
+                                            <div className="p-2 bg-gray-50 dark:bg-[#1A1D23] rounded-lg group-hover:bg-blue-100 dark:group-hover:bg-[#272B35] transition">
+                                                {typeof mod.icon === 'string' ? (
+                                                    <img src={mod.icon} alt={mod.name} className="w-6 h-6 brightness-0 opacity-60 dark:opacity-40 group-hover:opacity-100 dark:group-hover:opacity-80 dark:invert transition-all" />
+                                                ) : (
+                                                    <mod.icon className="w-6 h-6 text-blue-500 dark:text-blue-400 opacity-60 dark:opacity-50 group-hover:opacity-100 transition" />
+                                                )}
+                                            </div>
                                             <span className="text-gray-700 dark:text-[#C4CDD8] font-bold text-base transition-colors">{mod.name}</span>
                                         </div>
                                         <svg
@@ -210,7 +211,7 @@ function DecisionPanel() {
                                             <path d="M6 9l6 6 6-6" />
                                         </svg>
                                     </button>
- 
+
                                     {/* Expanded Details */}
                                     <div
                                         className={`overflow-hidden transition-all duration-300 ${expandedModule === mod.name ? 'max-h-[500px] border-t border-gray-100 dark:border-[#2E3440]' : 'max-h-0'}`}

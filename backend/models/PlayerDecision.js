@@ -19,20 +19,20 @@ const PlayerDecisionSchema = new mongoose.Schema({
         composant2: { type: String, default: 'NRK' },
         emballage: { type: String, default: 'NRK' },
         besoinsAchat: {
-            atelier1: { 
-                composant1: { type: Number, default: 0 }, 
-                composant2: { type: Number, default: 0 }, 
-                emballages: { type: Number, default: 0 } 
+            atelier1: {
+                composant1: { type: Number, default: 0 },
+                composant2: { type: Number, default: 0 },
+                emballages: { type: Number, default: 0 }
             },
-            atelier2: { 
-                composant1: { type: Number, default: 0 }, 
-                composant2: { type: Number, default: 0 }, 
-                emballages: { type: Number, default: 0 } 
+            atelier2: {
+                composant1: { type: Number, default: 0 },
+                composant2: { type: Number, default: 0 },
+                emballages: { type: Number, default: 0 }
             },
-            atelier3: { 
-                composant1: { type: Number, default: 0 }, 
-                composant2: { type: Number, default: 0 }, 
-                emballages: { type: Number, default: 0 } 
+            atelier3: {
+                composant1: { type: Number, default: 0 },
+                composant2: { type: Number, default: 0 },
+                emballages: { type: Number, default: 0 }
             }
         },
         gestionMachines: {
@@ -100,6 +100,14 @@ const PlayerDecisionSchema = new mongoose.Schema({
         espaceLibre: { type: Number, default: 0 }
     },
     marketing: {
+        marqueName: { type: String, default: '' },
+        logoUrl: { type: String, default: '' },
+        budgetTier: { type: String, enum: ['bas', 'moyenne', 'haut'], default: 'bas' },
+        selectedCampaigns: { type: Array, default: [] },
+        totalMonthlyCost: { type: Number, default: 0 },
+        nbPetitsPanneaux: { type: Number, default: 0 },
+        nbGrandsPanneaux: { type: Number, default: 0 },
+        nbPassageTV: { type: Number, default: 0 },
         prixVente: { type: Number, default: 0 },
         budgetPromotion: { type: Number, default: 0 },
         pointVente: { type: String, default: 'National' }

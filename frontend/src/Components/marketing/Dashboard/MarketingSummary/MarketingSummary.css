@@ -1,0 +1,280 @@
+.marketing-summary {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20px;
+}
+
+.summary-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.summary-header {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.summary-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-back, .btn-pdf {
+  padding: 10px 20px;
+  border: 2px solid white;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover, .btn-pdf:hover {
+  background: white;
+  color: #3b82f6;
+}
+
+.summary-content {
+  padding: 40px;
+}
+
+.summary-section {
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.summary-section:last-child {
+  border-bottom: none;
+}
+
+.summary-section h2 {
+  color: #1f2937;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Brand Summary */
+.brand-summary {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.brand-logo img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+}
+
+.brand-details {
+  flex: 1;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: flex-start;/*space-between; */
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.detail-row span:first-child {
+  font-weight: 500;
+  color: #374151;
+}
+
+.detail-row span:last-child {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.budget-tier {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.budget-tier.bas {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.budget-tier.moyenne {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.budget-tier.haut {
+  background: #e9d5ff;
+  color: #6b21a8;
+}
+
+/* Campaigns Summary */
+.campaigns-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.campaign-summary-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.campaign-summary-card h4 {
+  color: #1e40af;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.campaign-summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campaign-summary-details span {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Financial Summary */
+.financial-summary {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2px solid #10b981;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.financial-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #a7f3d0;
+}
+
+.financial-item:last-child {
+  border-bottom: none;
+}
+
+.financial-item.total {
+  font-size: 20px;
+  font-weight: 700;
+  color: #065f46;
+  border-top: 2px solid #10b981;
+  margin-top: 12px;
+  padding-top: 20px;
+}
+
+/* Results Summary */
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.result-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.result-card h4 {
+  color: #1e40af;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.result-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+/* Summary Footer */
+.summary-footer {
+  padding: 30px;
+  background: #f8fafc;
+  border-top: 2px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.summary-footer .btn-cancel,
+.summary-footer .btn-confirm {
+  flex: 1;
+  max-width: 200px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.summary-footer .btn-cancel {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 2px solid #d1d5db;
+}
+
+.summary-footer .btn-confirm {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: 2px solid #10b981;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .summary-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .brand-summary {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .campaigns-summary {
+    grid-template-columns: 1fr;
+  }
+  
+  .results-summary {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-footer {
+    flex-direction: column;
+  }
+}

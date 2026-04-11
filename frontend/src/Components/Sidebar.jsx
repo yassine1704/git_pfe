@@ -81,6 +81,7 @@ function Sidebar({ isMobileOpen, setIsMobileOpen }) {
 
   const adminItems = [
     { name: 'Dashboard super admin', icon: Widget, path: '/Dashboard-super-admin' },
+    { name: 'Marketing', icon: MarketingIcon, path: '/marketing' },
     { name: 'Add article', icon: Widget, path: '/add-article' },
     { name: 'List article', icon: Widget, path: '/list-article' },
     { name: 'List evenement', icon: Widget, path: '/List-Evenement' },

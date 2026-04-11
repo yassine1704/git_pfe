@@ -29,6 +29,10 @@ import rhRoutes from "./routes/rhRoutes.js";
 import memberRoutes from "./routes/memberRoutes.js";
 import statsRoutes from "./routes/statsRoutes.js";
 import productionRoutes from "./routes/productionRoutes.js";
+import marketingDecisionRoutes from "./routes/MarketingDecisionRoutes.js";
+import marketingKPIRoutes from "./routes/MarketingKPIRoutes.js";
+import marketingChatbotRoute from "./routes/MarketingChatbotRoute.js";
+import marketingPackRoutes from "./routes/MarketingPackRoutes.js";
 
 
 dotenv.config();
@@ -68,6 +72,10 @@ app.use('/api/rh', rhRoutes);
 app.use("/api/members", memberRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/production", productionRoutes);
+app.use("/api/marketing-decisions", marketingDecisionRoutes);
+app.use("/api/marketing-kpis", marketingKPIRoutes);
+app.use("/api/marketing-chatbot", marketingChatbotRoute);
+app.use("/api/marketing-packs", marketingPackRoutes);
 
 
 

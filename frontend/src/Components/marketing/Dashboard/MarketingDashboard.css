@@ -1,0 +1,383 @@
+.marketing-dashboard {
+  min-height: 100vh; 
+  background-color: #f5f5f5;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  /*display: flex;
+  align-items: stretch; */
+}
+
+.dashboard-container {
+  max-width: 1708px;
+  margin: 0 auto;
+  background-color: #CDE3F2;
+  border-radius: 14px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+/* Header Styles */
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 31.8px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: black;
+  margin: 0;
+}
+
+.dashboard-content-frame {
+  border-radius: 14px;
+  padding: 12px;
+  gap: 25px;
+  background-color: #FAFAFA;
+  opacity: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px; /* Space before action buttons */
+}
+
+/* Branding Section */
+
+.branding-section {
+  margin-bottom: 30px;
+  display: flex; /* Add flex to create 2 columns */
+  gap: 30px; /* Space between columns */
+  align-items: flex-start;
+}
+
+.branding-header {
+  flex: 0 0 400px; /* Fixed width for left column with label */
+  margin-bottom: 0; 
+}
+
+.branding-label {
+  width: 100%;
+  margin-bottom: 16px;
+  display: block;
+  background-color: #C2B65E;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 14px; 
+  font-size: 18px;
+  font-weight: 600;
+  height: 48px; 
+  text-align: center;
+  margin-bottom: 0;
+  box-sizing: border-box;
+  line-height: 32px;
+} 
+
+.branding-content {
+  flex: 1; /* Right column takes remaining space */
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  border-bottom: 1px solid #C2B65E; 
+  padding-bottom: 20px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.brand-input-group {
+  flex: 1;
+  max-width: 500px; 
+  min-width: 200px;
+}
+
+.brand-input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333; 
+  font-size: 14px;
+}
+
+.brand-input {
+  width: 100%; 
+  padding: 12px 16px;
+  border: 1.54px solid #E4E4E7;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.brand-input:focus {
+  outline: none;
+  border-color: #2196F3;
+}
+
+.logo-upload-group {
+  flex: 1 1 0%;
+}
+
+.logo-upload-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.logo-upload-area {
+  max-width: 180px; 
+  height: 100px;
+  border: 1.54px solid #E4E4E7;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo-upload-area:hover {
+  border-color: #2196F3;
+  background-color: #f0f8ff;
+}
+
+.upload-icon {
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.logo-upload-area:hover .upload-icon {
+  color: #2196F3;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.upload-text {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.logo-preview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Campaign Grid - Conditional display */
+.campaign-grid {
+  margin-bottom: 30px;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.option-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  margin-bottom: 8px;
+  background-color: #e3f2fd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.option-item:hover {
+  background-color: #bbdefb;
+}
+
+.option-item span:first-child {
+  color: #1976d2;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.option-arrow {
+  color: #1976d2;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.btn-cancel,
+.btn-confirm {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel {
+  background-color: #FFFFFF;
+  color: #126296;
+  font-size: 14px;
+  border: 1px solid #126296;
+}
+
+.btn-cancel:hover {
+  background-color: #eeeeee;
+  border-color: #ccc;
+}
+
+.btn-confirm {
+  background-color: #167ABC;
+  color: white;
+  font-size: 16px;
+}
+
+.btn-confirm:hover {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+/* Organization View Styles */
+.organization-wrapper {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.organization-header {
+  background: #f8fafc;
+  padding: 20px;
+  border-bottom: 2px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-back-dashboard {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-back-dashboard:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Admin Buttonnn */
+/* .header-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.admin-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-btn:hover {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+  transform: translateY(-1px);
+} */
+
+/* Organization Structure Button */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.org-structure-btn {
+  padding: 12px 20px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  text-align: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.org-structure-btn:hover {
+  transform: translateY(-2px);
+  background-color: #1976d2;
+  /* box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);} */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .marketing-dashboard {
+    padding: 10px;
+  }
+  
+  .dashboard-container {
+    padding: 20px;
+  }
+  
+  .budget-selector {
+    flex-direction: column;
+  }
+  
+  .branding-content {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+  
+  .logo-upload-area {
+    width: 100%;
+    max-width: 200px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-cancel,
+  .btn-confirm {
+    width: 100%;
+  }
+}
