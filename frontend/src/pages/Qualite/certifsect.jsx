@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FiInfo, FiMinus, FiPlus, FiRefreshCw } from 'react-icons/fi';
+import { FiInfo, FiMinus, FiPlus } from 'react-icons/fi';
 import qualiteCertService from '../../api/qualiteCertService';
 import { toast } from 'react-toastify';
 
@@ -45,57 +45,59 @@ const CertifSect = () => {
     };
 
     return (
-        <div className="bg-white rounded-xl p-4 sm:p-6 space-y-6 animate-fadeIn">
-            {/* Marquage CE Button */}
-            <button className="w-full bg-[#1e73be] text-white py-3 rounded-lg font-medium text-sm sm:text-base shadow-sm">
-                Marquage CE
-            </button>
+        <div className="bg-white rounded-xl px-4 sm:px-6 pb-4 sm:pb-6 pt-0 space-y-4 animate-fadeIn">
+            {/* Header Style (Unified with CertifIntern design) */}
+            <div className="pt-4 pb-2">
+                <button className="w-full bg-[#1e73be] text-white py-3 rounded-lg font-bold text-sm sm:text-base shadow-md uppercase tracking-wider">
+                    Marquage CE
+                </button>
+            </div>
 
             {/* LOREM Table */}
-            <div className="rounded-xl overflow-hidden border border-blue-100 shadow-sm">
-                <div className="bg-[#1b5e91] px-4 py-2.5">
+            <div className="rounded-xl overflow-hidden border border-[#dbeafe] shadow-sm">
+                <div className="bg-[#1e73be] px-4 py-3">
                     <h3 className="text-white font-bold text-sm tracking-wide uppercase">LOREM</h3>
                 </div>
-                <div className="bg-[#e7f1f9] divide-y divide-white/40">
+                <div className="divide-y-2 divide-white">
                     {tableData.map((row, idx) => (
-                        <div key={idx} className="flex justify-between items-center px-4 py-3">
-                            <span className="text-xs sm:text-sm text-gray-700 font-medium">{row.label}</span>
-                            <span className="text-sm sm:text-base text-[#1b5e91] font-bold">{row.value}</span>
+                        <div key={idx} className="flex justify-between items-center px-4 py-3.5 bg-[#dbeafe]">
+                            <span className="text-xs sm:text-sm text-[#4b5563] font-bold">{row.label}</span>
+                            <span className="text-sm sm:text-base text-[#004a7c] font-bold">{row.value}</span>
                         </div>
                     ))}
                 </div>
             </div>
 
             {/* Investment Section */}
-            <div className="bg-[#d7e9f7] rounded-xl p-4 border border-blue-100/50">
-                <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-3">
+            <div className="bg-[#dbeafe] rounded-xl p-4 sm:p-5">
+                <label className="flex items-center gap-2 text-sm font-bold text-[#1e293b] mb-3">
                     Votre Investissement
-                    <FiInfo className="text-[#1e73be] w-4 h-4 cursor-help" />
+                    <FiInfo className="text-[#3b82f6] w-4 h-4 cursor-help" />
                 </label>
-                <div className="relative bg-white rounded-lg overflow-hidden border border-gray-200 focus-within:ring-2 focus-within:ring-blue-400 transition-all">
+                <div className="relative">
                     <input
                         type="number"
                         value={investment}
                         onChange={(e) => setInvestment(e.target.value)}
                         placeholder="Prix"
-                        className="w-full pl-4 pr-20 py-2.5 text-sm focus:outline-none placeholder-gray-300"
+                        className="w-full pl-4 pr-24 py-3 bg-white border-none rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3b82f6] shadow-sm placeholder-gray-300"
                     />
-                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                         <button
                             onClick={() => setInvestment(prev => Math.max(0, (parseInt(prev) || 0) - 100).toString())}
-                            className="p-1 text-[#1e73be] hover:bg-blue-50 rounded border border-blue-100"
+                            className="w-7 h-7 flex items-center justify-center border border-[#3b82f6] text-[#3b82f6] hover:bg-blue-50 rounded-lg transition-all"
                         >
-                            <FiMinus className="w-4 h-4" />
+                            <FiMinus className="w-3.5 h-3.5" />
                         </button>
                         <button
                             onClick={() => setInvestment(prev => ((parseInt(prev) || 0) + 100).toString())}
-                            className="p-1 text-[#1e73be] hover:bg-blue-50 rounded border border-blue-100"
+                            className="w-7 h-7 flex items-center justify-center border border-[#3b82f6] text-[#3b82f6] hover:bg-blue-50 rounded-lg transition-all"
                         >
-                            <FiPlus className="w-4 h-4" />
+                            <FiPlus className="w-3.5 h-3.5" />
                         </button>
                     </div>
                 </div>
-                <p className="text-[10px] text-gray-500 mt-2 font-medium">Valeur précédente : 1000 BA</p>
+                <p className="text-xs text-[#64748b] mt-3 font-medium">Valeur précédente : 1000 BA</p>
             </div>
 
             {/* Renewal Section */}
@@ -105,14 +107,18 @@ const CertifSect = () => {
                         Renouvellement
                         <FiInfo className="text-[#1e73be] w-4 h-4 cursor-help" />
                     </label>
-                    <p className="text-xs text-gray-500">Nom du certification</p>
+                    <p className="text-xs text-gray-500 italic">Marquage CE</p>
                 </div>
                 <button
                     onClick={() => handleConfirmer(true)}
                     disabled={loading}
-                    className={`p-2.5 bg-[#dbeafe] text-[#1e73be] rounded-xl hover:bg-blue-100 transition-colors ${loading ? 'opacity-50' : ''}`}
+                    className={`transition-all active:scale-90 ${loading ? 'opacity-50' : ''}`}
                 >
-                    <FiRefreshCw className={`w-6 h-6 ${loading ? 'animate-spin' : ''}`} />
+                    <img 
+                        src="/src/assets/icons/renouv.png" 
+                        alt="Renouvellement" 
+                        className={`w-10 h-10 ${loading ? 'animate-spin' : ''}`} 
+                    />
                 </button>
             </div>
 
@@ -120,14 +126,14 @@ const CertifSect = () => {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                     onClick={handleAnnuler}
-                    className="w-full sm:flex-1 py-3 border-2 border-[#1e73be] text-[#1e73be] rounded-xl font-bold text-sm hover:bg-blue-50 transition-colors"
+                    className="w-full sm:flex-1 py-2.5 border border-[#1e73be] text-[#1e73be] rounded-lg font-bold text-sm hover:bg-blue-50 transition-colors"
                 >
                     Annuler
                 </button>
                 <button
                     onClick={() => handleConfirmer(false)}
                     disabled={loading}
-                    className={`w-full sm:flex-1 py-3 bg-[#1e73be] text-white rounded-xl font-bold text-sm hover:bg-[#165a94] shadow-md transition-colors ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className={`w-full sm:flex-1 py-2.5 bg-[#1e73be] text-white rounded-lg font-bold text-sm hover:bg-blue-700 shadow-md transition-colors ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                     {loading ? 'Traitement...' : 'Confirmer'}
                 </button>

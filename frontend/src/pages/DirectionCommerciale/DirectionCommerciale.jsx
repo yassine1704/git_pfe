@@ -11,6 +11,8 @@ import add from '../../assets/icons/addContent.png';
 import Bill from '../../assets/icons/Bill.png';
 import Unread from '../../assets/icons/Unread.png';
 import TutorielCommModal from "./TutorielCommModal";
+import ModuleChatbot from "../../Components/ModuleChatbot/ModuleChatbot";
+import Dashboard from "../../Components/dashboard/Dashboard";
 
 function DirectionCommerciale() {
   const [isTutorielOpen, setIsTutorielOpen] = useState(false);
@@ -296,178 +298,20 @@ function DirectionCommerciale() {
   return (
     <div className="w-full h-full flex flex-col pb-10">
 
-      {/* Header */}
-      <div className="px-4 md:px-6 lg:px-8 pt-4 md:pt-6 pb-5">
-        <h1 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white">
-          Direction Commerciale
-        </h1>
-      </div>
-
+      {/* Dashboard Commercial Centralisé */}
       <div className="px-4 md:px-6 lg:px-8 pb-6">
-        <div className="grid grid-cols-1 xl:grid-cols-4 gap-4 sm:gap-6">
-
-          {/* LEFT CONTENT */}
-          <div className="xl:col-span-3 space-y-4 sm:space-y-6">
-            {/* KPI CARDS */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {kpiData.map((kpi, i) => (
-                <div key={i} className="bg-white dark:bg-[#21252D] border border-gray-200 dark:border-[#2E3440] rounded-xl p-4 sm:p-5 hover:shadow-md transition-all duration-300">
-                  <div className="flex justify-between mb-2 relative">
-                    <h3 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-gray-100 leading-tight min-h-[2.5rem] flex items-center">{kpi.title}</h3>
-                    <div className="relative">
-                      <button
-                        onClick={(e) => { e.stopPropagation(); setOpenKpiMenu(openKpiMenu === i ? null : i); }}
-                        className="text-gray-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-400 transition-colors p-1"
-                      >
-                        <span className="text-xl leading-none block h-4">…</span>
-                      </button>
-
-                      {openKpiMenu === i && (
-                        <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#21252D] border border-gray-100 dark:border-[#2E3440] rounded-xl shadow-xl z-50 py-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
-                          <button
-                            onClick={() => { setActiveModal({ type: 'history', kpi }); setOpenKpiMenu(null); }}
-                            className="w-full px-4 py-2 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2.5 transition-colors"
-                          >
-                            <BarChart2 className="w-4 h-4" /> Historique détaillé
-                          </button>
-                          <button
-                            onClick={() => { setActiveModal({ type: 'advice', kpi }); setOpenKpiMenu(null); }}
-                            className="w-full px-4 py-2 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2.5 transition-colors"
-                          >
-                            <Lightbulb className="w-4 h-4" /> Conseils stratégiques
-                          </button>
-                          <div className="my-1 border-t border-gray-200 dark:border-[#2E3440]"></div>
-                          <button
-                            onClick={() => { setPrintingKpi(kpi); setOpenKpiMenu(null); }}
-                            className="w-full px-4 py-2 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2.5 transition-colors"
-                          >
-                            <Download className="w-4 h-4" /> Exporter le KPI (PDF)
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white">{kpi.value}</span>
-                    <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full font-semibold whitespace-nowrap">▲ 3.3%</span>
-                  </div>
-                  <div className="flex flex-row items-start gap-3 sm:gap-4">
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0">
-                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="40" fill="none" strokeWidth="10" className={`${colors[kpi.color].bg} dark:stroke-slate-800`} />
-                        <circle cx="50" cy="50" r="40" fill="none" strokeWidth="10" strokeDasharray="251.2" strokeDashoffset="62.8" strokeLinecap="round" className={colors[kpi.color].ring} />
-                      </svg>
-                    </div>
-                    <ul className="text-[10px] sm:text-xs space-y-2 flex-grow min-w-0">
-                      {kpi.workshops.map((workshop, j) => (
-                        <li key={j} className="flex items-center justify-between gap-1 border-b border-gray-50 dark:border-[#2E3440]/10 pb-1 last:border-0 last:pb-0 min-w-0">
-                          <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                            <span className={`w-1.5 h-1.5 rounded-full ${colors[kpi.color].dot} flex-shrink-0`}></span>
-                            <span className="text-gray-500 dark:text-slate-400 truncate leading-tight">{workshop.name}</span>
-                          </div>
-                          <span className="font-bold text-gray-900 dark:text-gray-200 whitespace-nowrap ml-1 flex-shrink-0">{workshop.value}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* CHART */}
-            <div className="bg-white dark:bg-[#21252D] rounded-xl border border-gray-200 dark:border-[#2E3440] p-4 sm:p-6 transition-all duration-300">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="font-semibold text-gray-800 dark:text-gray-100 text-sm sm:text-base">Statistiques de Vente</h2>
-
-                {/* New Filter Button */}
-                <div className="h-9 px-3.5 bg-gray-100 dark:bg-[#272B35] rounded-lg inline-flex justify-center items-center gap-3.5 cursor-pointer hover:bg-gray-200 dark:hover:bg-[#31364A] transition-colors">
-                  <img
-                    src={tuningIcon}
-                    alt="filter"
-                    className="w-5 h-5 object-contain opacity-70"
-                  />
-                  <div className="text-gray-800 dark:text-gray-200 text-sm font-semibold leading-5">
-                    Filtrer
-                  </div>
-                  <img
-                    src={arrowDown}
-                    alt="arrow down"
-                    className="w-5 h-5 object-contain opacity-70"
-                  />
-                </div>
-              </div>
-
-              {/* Chart with shadow */}
-              <div className="w-full h-64 sm:h-72 md:h-80 relative">
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-50/30 dark:from-blue-900/10 to-transparent rounded-lg pointer-events-none"></div>
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart
-                    data={chartData}
-                    margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
-                  >
-                    <defs>
-                      <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.1" />
-                        <stop offset="100%" stopColor="#3B82F6" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" className="dark:stroke-slate-800" vertical={false} />
-                    <XAxis dataKey="date" tick={{ fill: '#9CA3AF', fontSize: 12 }} axisLine={{ stroke: '#E5E7EB' }} className="dark:axis-line-slate" tickLine={false} interval="preserveStartEnd" />
-                    <YAxis tick={{ fill: '#9CA3AF', fontSize: 12 }} axisLine={false} tickLine={false} domain={[0, 300]} ticks={[0, 100, 150, 200, 250, 300]} />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: 'rgba(33,37,45,0.96)',
-                        border: '1px solid #2E3440',
-                        borderRadius: '8px',
-                        padding: '8px 12px',
-                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.3)'
-                      }}
-                      labelStyle={{ color: '#E8ECF0', fontWeight: 600 }}
-                    />
-                    {/* Changed type to 'linear' to make the line sharp */}
-                    <Line
-                      type="linear"  // This makes the line sharp, not smooth
-                      dataKey="value"
-                      stroke="#3B82F6"
-                      strokeWidth={2.5}
-                      strokeLinecap="butt"  // Sharp line ends
-                      strokeLinejoin="miter"  // Sharp corners
-                      dot={false}  // No dots, just a sharp line
-                      activeDot={{ r: 5, fill: '#3B82F6', strokeWidth: 2, stroke: '#fff' }}
-                      fill="url(#blueGradient)"
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT SIDEBAR */}
-          <aside className="bg-white dark:bg-[#21252D] border border-gray-200 dark:border-[#2E3440] rounded-xl p-5 space-y-6 h-fit transition-all duration-300">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">Conseils de l'expert</h2>
-            {adviceItems.map((advice, i) => {
-              const isSuccess = advice.type === "success";
-              const styles = isSuccess
-                ? "bg-green-50 dark:bg-green-950/20 text-green-800 dark:text-green-400 border-green-100 dark:border-green-900/30"
-                : "bg-red-50 dark:bg-red-950/20 text-red-800 dark:text-red-400 border-red-100 dark:border-red-900/30";
-              return (
-                <div key={i} className={`border rounded-lg p-3 sm:p-4 text-xs sm:text-sm flex items-start gap-2 sm:gap-3 transition-colors ${styles}`}>
-                  <div className={`flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center ${isSuccess ? 'bg-green-200 dark:bg-green-900/40' : 'bg-red-200 dark:bg-red-900/40'}`}>
-                    {isSuccess ? <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-700 dark:text-green-400" /> : <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-700 dark:text-red-400" />}
-                  </div>
-                  <p className="leading-relaxed flex-1 font-medium mt-0.5">{advice.text}</p>
-                </div>
-              );
-            })}
-            <div className="h-40 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center ">
-              <img
-                src={Group}
-                alt="Group"
-              />
-            </div>
-          </aside>
-        </div>
+        <Dashboard
+          title="Direction Commerciale"
+          chartTitle="Statistiques de Vente"
+          kpiData={kpiData}
+          chartData={chartData}
+          adviceItems={adviceItems}
+          activeFilter="Tous"
+          filterOptions={["Tous"]}
+          onFilterChange={() => {}}
+          loading={false}
+        />
+      </div>
 
         <br />
 
@@ -1393,9 +1237,15 @@ function DirectionCommerciale() {
         </div>
 
         <br />
-      </div>
       <KpiModal isOpen={!!activeModal} onClose={() => setActiveModal(null)} type={activeModal?.type} kpi={activeModal?.kpi} />
       <TutorielCommModal isOpen={isTutorielOpen} onClose={() => setIsTutorielOpen(false)} />
+      
+      <ModuleChatbot 
+        moduleName="commercial" 
+        title="Expert Commercial Support" 
+        accentColor="#167ABC" 
+        greeting="Bonjour ! Je suis votre conseiller Commercial. Besoin d'aide pour vos objectifs de vente ou la gestion de votre force de vente ?" 
+      />
     </div>
   );
 }

@@ -165,3 +165,13 @@ html.dark .hover\:bg-gray-50:hover {
 html.dark .hover\:bg-gray-100:hover {
   background-color: #2A2F3A !important;
 }
+
+/* Hide spin buttons in number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}

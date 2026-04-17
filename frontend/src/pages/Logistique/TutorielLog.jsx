@@ -8,11 +8,11 @@ const TutorielLog = () => {
             <div className="inline-flex justify-center items-center gap-3.5">
                 {/* Icône de gauche (Bill) */}
                 <img src={Bill} alt="Bill icon" className="w-6 h-6 object-contain" />
-                
+
                 <div className="flex justify-center items-center gap-2">
                     <div className="justify-center text-[#FFFFFF] text-xl font-bold font-['Inter'] leading-6 uppercase tracking-wider">Tutoriel Logistique</div>
                 </div>
-                
+
                 {/* Icône de droite (Unread) */}
                 <img src={Unread} alt="Unread icon" className="w-7 h-7 object-contain" />
             </div>

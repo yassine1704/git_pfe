@@ -12,6 +12,7 @@ import RecettesDepenses from "../pages/Finance/RecettesDepenses";
 import BilanFinancier from "../pages/Finance/BilanFinancier";
 import CompteResultat from "../pages/Finance/CompteResultat";
 import Banque from "../pages/Banque/Banque";
+import Bourse from "../pages/Bourse/Bourse";
 import PageRH from "../pages/ACTIVITeSDESOUTIEN/DirectionGenerale";
 
 import ProductionDecision from "../pages/Production/ProductionDecision";
@@ -19,6 +20,10 @@ import PurchaseDepartment from "../pages/Production/PurchaseDepartment";
 import RDDecision from "../pages/ACTIVITeSDESOUTIEN/RDDecision";
 import GraphFinancier from "../pages/GraphFinancier";
 import Comptabilite from "../pages/Comptabilite";
+import Bilan from "../pages/Banque/Bilan";
+import Budgetisation from "../pages/Banque/Budgetisation";
+import SoldeInntermediaire from "../pages/Banque/SoldeInntermediaire";
+import FinanceDash from "../pages/Banque/financeDash";
 import FournisseurMachine from "../pages/FournisseurMachine";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import DashboardSuperAdmin from "../pages/SuperAdmin/Dashboard/Dashboard";
@@ -96,8 +101,13 @@ function AppRoutes() {
               <Route path="BilanFinancier" element={<BilanFinancier />} />
               <Route path="CompteResultat" element={<CompteResultat />} />
               <Route path="Banque" element={<Banque />} />
+              <Route path="Bourse" element={<Bourse />} />
               <Route path="rnCardfinanced" element={<GraphFinancier />} />
               <Route path="Comptabilite" element={<Comptabilite />} />
+              <Route path="Bilan" element={<Bilan />} />
+              <Route path="Budgetisation" element={<Budgetisation />} />
+              <Route path="SIG" element={<SoldeInntermediaire />} />
+              <Route path="FinanceDash" element={<FinanceDash />} />
               <Route path="marketing" element={<Marketing />} />
               <Route path="FournisseurMachine" element={<FournisseurMachine />} />
               <Route path="achat" element={<Achat />} />

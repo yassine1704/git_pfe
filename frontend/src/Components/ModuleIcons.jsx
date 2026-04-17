@@ -1,13 +1,13 @@
 import React from 'react';
 
 const BaseIcon = ({ children, className = "w-5 h-5", ...props }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className={className}
     {...props}
   >
@@ -88,5 +88,25 @@ export const DirectionCommercialeIcon = (props) => (
   <BaseIcon {...props}>
     <path d="M3 3v18h18" />
     <path d="m19 9-5 5-4-4-3 3" />
+  </BaseIcon>
+);
+
+export const BankIcon = (props) => (
+  <BaseIcon {...props}>
+    <path d="M3 21h18" />
+    <path d="M3 10h18" />
+    <path d="M5 6l7-3 7 3" />
+    <path d="M4 10v11" />
+    <path d="M20 10v11" />
+    <path d="M8 14v3" />
+    <path d="M12 14v3" />
+    <path d="M16 14v3" />
+  </BaseIcon>
+);
+
+export const BourseIcon = (props) => (
+  <BaseIcon {...props}>
+    <path d="M12 2v20" />
+    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
   </BaseIcon>
 );

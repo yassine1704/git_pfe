@@ -33,6 +33,14 @@ import marketingDecisionRoutes from "./routes/MarketingDecisionRoutes.js";
 import marketingKPIRoutes from "./routes/MarketingKPIRoutes.js";
 import marketingChatbotRoute from "./routes/MarketingChatbotRoute.js";
 import marketingPackRoutes from "./routes/MarketingPackRoutes.js";
+import bourseChatbotRoute from "./routes/BourseChatbotRoute.js";
+import banqueRouter from "./routes/BanqueRouter.js";
+import empruntRoutes from "./routes/empruntRoutes.js";
+import banqueChatbotRoute from "./routes/chatbotRoute.js";
+import commonChatbotRoute from "./routes/commonChatbotRoute.js";
+
+// ... skipping other imports to inject properly ...
+
 
 
 dotenv.config();
@@ -76,6 +84,11 @@ app.use("/api/marketing-decisions", marketingDecisionRoutes);
 app.use("/api/marketing-kpis", marketingKPIRoutes);
 app.use("/api/marketing-chatbot", marketingChatbotRoute);
 app.use("/api/marketing-packs", marketingPackRoutes);
+app.use("/api/bourse-chatbot", bourseChatbotRoute);
+app.use("/api/banques", banqueRouter);
+app.use("/api/emprunts", empruntRoutes);
+app.use("/api/banque-chatbot", banqueChatbotRoute);
+app.use("/api/chatbot", commonChatbotRoute);
 
 
 

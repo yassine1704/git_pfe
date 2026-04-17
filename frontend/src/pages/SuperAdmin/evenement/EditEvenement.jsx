@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../../api/axios';
 import { toast } from 'react-toastify';
 
 const UpdateEvent = ({ event: eventToEdit, existingImpacts, onSuccess, onCancel }) => {
@@ -91,7 +91,7 @@ const UpdateEvent = ({ event: eventToEdit, existingImpacts, onSuccess, onCancel 
 
   const handleCreateImpact = async () => {
     try {
-      const response = await axios.post('http://localhost:5000/api/impacts', {
+      const response = await api.post('/impacts', {
         typeImpact: newImpact
       });
       setImpacts([...impacts, response.data.data]);
@@ -185,8 +185,8 @@ const UpdateEvent = ({ event: eventToEdit, existingImpacts, onSuccess, onCancel 
         formData.append('image', selectedFile);
       }
 
-      const eventResponse = await axios.put(
-        `http://localhost:5000/api/events/${eventToEdit._id}`,
+      const eventResponse = await api.put(
+        `/events/${eventToEdit._id}`,
         formData,
         {
           headers: { 'Content-Type': 'multipart/form-data' }
@@ -204,12 +204,12 @@ const UpdateEvent = ({ event: eventToEdit, existingImpacts, onSuccess, onCancel 
         );
 
         // D'abord supprimer les anciens impacts
-        await axios.delete(`http://localhost:5000/api/events/${eventToEdit._id}/impacts`);
+        await api.delete(`/events/${eventToEdit._id}/impacts`);
         
         // Puis ajouter les nouveaux
         if (impactAssociations.length > 0) {
-          await axios.post(
-            `http://localhost:5000/api/events/${eventToEdit._id}/impacts`,
+          await api.post(
+            `/events/${eventToEdit._id}/impacts`,
             { impacts: impactAssociations }
           );
         }

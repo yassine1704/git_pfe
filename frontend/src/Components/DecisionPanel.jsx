@@ -9,7 +9,8 @@ import {
     AchatIcon,
     ComptabiliteIcon,
     MarketingIcon,
-    DirectionCommercialeIcon
+    DirectionCommercialeIcon,
+    BourseIcon
 } from './ModuleIcons';
 
 function DecisionPanel() {

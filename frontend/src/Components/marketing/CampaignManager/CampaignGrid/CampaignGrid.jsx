@@ -23,7 +23,7 @@ const CampaignGrid = ({
     setLoading(true);
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/marketing-packs?tier=${selectedBudget}`
+        `${import.meta.env.VITE_API_URL}/api/marketing-packs?tier=${selectedBudget}`
       );
       
       if (response.data.success) {

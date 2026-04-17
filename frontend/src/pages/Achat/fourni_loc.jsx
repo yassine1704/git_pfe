@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FiSearch, FiChevronDown, FiMinus, FiPlus, FiLoader, FiInfo } from 'react-icons/fi';
 import fournisseurService from '../../api/fournisseurService';
 
-const BACKEND_URL = 'http://localhost:5000';
+const BACKEND_URL = import.meta.env.VITE_API_URL;
 
 const FournisseurLoc = ({ selectedSupplierId, onSelect, quantities, onQuantityChange }) => {
     const [qualificationFilter, setQualificationFilter] = useState(null);

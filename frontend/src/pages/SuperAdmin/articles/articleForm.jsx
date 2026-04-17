@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../../../api/axios';
 
 // Ajouter l'import de useNavigate
 import { useNavigate } from 'react-router-dom';
@@ -115,8 +115,8 @@ const AjoutArticle = () => {
       }
 
       // Vérifier si l'article existe déjà
-      const checkResponse = await axios.post(
-        'http://localhost:5000/articles/api/check-article',
+      const checkResponse = await api.post(
+        '/articles/api/check-article',
         { nom: articleData.nom.trim() }
       );
 
@@ -163,8 +163,8 @@ const AjoutArticle = () => {
         }
       });
 
-      const response = await axios.post(
-        'http://localhost:5000/articles/api/create-with-gammes',
+      const response = await api.post(
+        '/articles/api/create-with-gammes',
         formData,
         {
           headers: {

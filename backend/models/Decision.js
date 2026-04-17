@@ -7,7 +7,7 @@ const DecisionSchema = new mongoose.Schema({
     department: {
         type: String,
         required: true,
-        enum: ['Achat', 'Qualite', 'Logistique', 'RH', 'Production', 'Marketing', 'Comptabilite', 'R&D', 'Direction Commerciale']
+        enum: ['Achat', 'Qualite', 'Logistique', 'RH', 'Production', 'Marketing', 'Comptabilite', 'R&D', 'Direction Commerciale', 'Bourse', 'Banque']
     },
     userId: {
         type: mongoose.Schema.Types.ObjectId,

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from '../../../api/axios';
 
 const EditArticle = () => {
   const { id } = useParams();
@@ -32,7 +32,7 @@ const EditArticle = () => {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/articles/api/${id}`);
+      const res = await api.get(`/articles/api/${id}`);
       if (res.data.success) {
         const { article, gammes } = res.data.data;
 
@@ -117,8 +117,8 @@ const EditArticle = () => {
         }
       });
 
-      const res = await axios.put(
-        `http://localhost:5000/articles/api/update/${id}`,
+      const res = await api.put(
+        `/articles/api/update/${id}`,
         formData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );

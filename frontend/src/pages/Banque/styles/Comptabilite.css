@@ -1,0 +1,177 @@
+.banking-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  display: flex;
+}
+
+/* Left Sidebar */
+.sidebar {
+  width: 48px;
+  background-color: #2b3440;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.sidebar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-nav-item {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.sidebar-nav-item.active {
+  background-color: #3b82f6;
+}
+
+.sidebar-nav-item:hover:not(.active) {
+  background-color: #374151;
+}
+
+.sidebar-nav-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebar-nav-item.active svg {
+  color: white;
+}
+
+.sidebar-nav-item:not(.active) svg {
+  color: #9ca3af;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background-color: white;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 24px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.header-nav-item:hover {
+  color: #111827;
+}
+
+.header-nav-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Section principale */
+.finance-section {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  background-color: #dbeafe;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.section-title {
+  font-size: 16px;
+}
+
+.section-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #fefce8;
+  border-top: 1px solid #f3f4f6;
+  font-size: 14px;
+}
+
+.intermediate-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 2rem 0 1rem 0;
+  color: #111827;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-item.active {
+  font-weight: 600;
+  color: #111827;
+}

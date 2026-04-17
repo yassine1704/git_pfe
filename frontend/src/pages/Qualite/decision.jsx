@@ -88,17 +88,19 @@ const Decision = ({ onRefresh }) => {
             </h2>
 
             {/* Certification Options */}
-            <div className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+            <div className="space-y-2 mb-6 sm:mb-8">
                 {certifications.map((cert) => (
-                    <div key={cert.id} className="space-y-2">
+                    <div 
+                        key={cert.id} 
+                        className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 border-2 ${
+                            expandedId === cert.id ? 'border-transparent shadow-lg' : 'border-transparent shadow-sm'
+                        }`}
+                    >
                         <button
                             onClick={() => handleCertificationClick(cert.id)}
-                            className={`w-full bg-white rounded-xl sm:rounded-2xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between transition-all hover:shadow-md ${selectedCertifications.includes(cert.id)
-                                ? 'ring-2 ring-blue-500 shadow-md'
-                                : 'shadow-sm'
-                                }`}
+                            className="w-full px-4 sm:px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
                         >
-                            <span className="text-sm sm:text-base font-medium text-gray-900">
+                            <span className="text-sm sm:text-base font-bold text-gray-900">
                                 {cert.name}
                             </span>
                             {expandedId === cert.id ? (
@@ -108,9 +110,9 @@ const Decision = ({ onRefresh }) => {
                             )}
                         </button>
 
-                        {/* Expanded Content */}
+                        {/* Expanded Content Inside the same card */}
                         {expandedId === cert.id && (
-                            <div className="mt-2">
+                            <div className="animate-fadeIn">
                                 {cert.id === 1 && <CertifIntern />}
                                 {cert.id === 2 && <CertifSect />}
                                 {cert.id === 3 && <CertifEco />}
@@ -124,7 +126,7 @@ const Decision = ({ onRefresh }) => {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <button
                     onClick={handleAnnuler}
-                    className="w-full sm:w-auto sm:flex-1 px-6 sm:px-8 py-2.5 sm:py-3 bg-white border-2 border-blue-600 text-blue-600 rounded-lg sm:rounded-xl hover:bg-blue-50 transition-colors font-medium text-sm sm:text-base"
+                    className="w-full sm:w-auto sm:flex-1 px-6 sm:px-8 py-2.5 sm:py-3 bg-white border border-blue-600 text-blue-600 rounded-lg sm:rounded-xl hover:bg-blue-50 transition-colors font-medium text-sm sm:text-base"
                     type="button"
                 >
                     Annuler

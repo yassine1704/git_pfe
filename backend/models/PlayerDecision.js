@@ -157,6 +157,26 @@ const PlayerDecisionSchema = new mongoose.Schema({
             },
             formations: { type: [String], default: [] }
         }
+    },
+    bourse: {
+        entreprises: {
+            nature: { type: String, enum: ['vendre', 'acheter'], default: 'vendre' },
+            nbActions: { type: Number, default: 0 },
+            prixUnitaire: { type: Number, default: 0 },
+            tauxDividendes: { type: Number, default: 0 }
+        },
+        fournisseurs: {
+            nature: { type: String, enum: ['vendre', 'acheter'], default: 'vendre' },
+            nbActions: { type: Number, default: 0 },
+            prixUnitaire: { type: Number, default: 0 },
+            tauxDividendes: { type: Number, default: 0 }
+        },
+        startups: {
+            nature: { type: String, enum: ['vendre', 'acheter'], default: 'vendre' },
+            nbActions: { type: Number, default: 0 },
+            prixUnitaire: { type: Number, default: 0 },
+            tauxDividendes: { type: Number, default: 0 }
+        }
     }
 }, { timestamps: true });
 

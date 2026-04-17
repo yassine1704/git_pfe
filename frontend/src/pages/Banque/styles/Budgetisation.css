@@ -1,0 +1,51 @@
+.bilan-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+
+.bilan-table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fffbeb;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bilan-header {
+  background-color: #dbeafe;
+  font-weight: 600;
+  color: #000;
+}
+
+.bilan-row {
+  display: table-row;
+  transition: background 0.2s ease;
+}
+
+.bilan-row:hover {
+  background-color: #f8fafc;
+}
+
+.bilan-cell {
+  display: table-cell;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  font-size: 0.95rem;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.bilan-total {
+  background-color: #e2e8f0;
+  font-weight: bold;
+}
+
+.bilan-total .bilan-cell {
+  border-bottom: none;
+}

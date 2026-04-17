@@ -1,5 +1,6 @@
 // src/components/marketing/KPIs/MarketingKPIDisplay.jsx
 import React, { useState, useEffect } from 'react';
+import api from '../../../api/axios';
 import './MarketingKPIDisplay.css';
 
 const MarketingKPIDisplay = ({ decisionId, campaigns, marketingData }) => {
@@ -18,26 +19,17 @@ const MarketingKPIDisplay = ({ decisionId, campaigns, marketingData }) => {
     setError(null);
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/marketing-kpis/calculate`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            selectedCampaigns: campaigns,
-            marketingData: marketingData || {},
-            organizationCosts: {},
-            totalRevenue: 0
-          })
-        }
-      );
-
-      const data = await response.json();
+      const response = await api.post('/marketing-kpis/calculate', {
+        selectedCampaigns: campaigns,
+        marketingData: marketingData || {},
+        organizationCosts: {},
+        totalRevenue: 0
+      });
       
-      if (data.success) {
-        setKpis(data.data);
+      if (response.data.success) {
+        setKpis(response.data.data);
       } else {
-        setError(data.message);
+        setError(response.data.message);
       }
     } catch (err) {
       console.error('Error calculating KPIs:', err);

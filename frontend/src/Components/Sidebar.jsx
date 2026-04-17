@@ -26,7 +26,9 @@ import {
   AchatIcon, 
   ComptabiliteIcon, 
   MarketingIcon, 
-  DirectionCommercialeIcon 
+  DirectionCommercialeIcon,
+  BourseIcon,
+  BankIcon 
 } from './ModuleIcons';
 
 function Sidebar({ isMobileOpen, setIsMobileOpen }) {
@@ -73,7 +75,8 @@ function Sidebar({ isMobileOpen, setIsMobileOpen }) {
       ]
     },
     { name: 'Sales', icon: Dollar, path: '/BilanFinancier' },
-    { name: 'Bourse', icon: Graph, path: '/Banque' },
+    { name: 'Bank', icon: BankIcon, path: '/Banque' },
+    { name: 'Bourse', icon: Graph, path: '/Bourse' },
     { name: 'Jeux', icon: Gamepad, path: '/ListGames' },
     { name: 'Calculatrice', icon: CalculatorIcon, path: '/Calculator' },
     { name: 'Chat', icon: Chat, path: '/chat' },
@@ -229,11 +232,17 @@ function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                   ${isExpanded ? 'px-3' : 'justify-center px-2'}
                   ${isActive ? 'bg-[#F3F0DF] dark:bg-[#272B35] text-[#746D38] dark:text-[#E2E8F0]' : 'hover:bg-white/30 dark:hover:bg-[#272B35]/60 text-black dark:text-[#8B95A5] dark:hover:text-[#C4CDD8]'}`}
               >
-                <img
-                  src={item.icon}
-                  alt={item.name}
-                  className={`w-5 h-5 flex-shrink-0 transition ${isActive ? '' : 'brightness-0 opacity-70 dark:opacity-50 dark:invert'}`}
-                />
+                {typeof item.icon === 'string' ? (
+                  <img
+                    src={item.icon}
+                    alt={item.name}
+                    className={`w-5 h-5 flex-shrink-0 transition ${isActive ? '' : 'brightness-0 opacity-70 dark:opacity-50 dark:invert'}`}
+                  />
+                ) : (
+                  <item.icon 
+                    className={`w-5 h-5 flex-shrink-0 transition ${isActive ? 'text-[#746D38] dark:text-[#E2E8F0]' : 'text-black dark:text-[#8B95A5]'}`}
+                  />
+                )}
 
                 {isExpanded && (
                   <span className={`text-sm ${isActive ? 'font-medium' : 'font-normal'}`}>

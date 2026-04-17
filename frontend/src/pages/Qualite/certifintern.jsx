@@ -90,15 +90,15 @@ const CertifIntern = () => {
 
     return (
         <div className="bg-white rounded-xl p-4 sm:p-6 space-y-6 animate-fadeIn">
-            {/* ISO Tabs */}
-            <div className="bg-gray-100 rounded-lg p-1 flex overflow-x-auto hide-scrollbar">
+            {/* ISO Tabs Pills Single Row */}
+            <div className="bg-[#f3f4f6] rounded-xl p-1.5 flex flex-nowrap gap-1 mb-6 shadow-sm overflow-x-auto hide-scrollbar">
                 {isoTabs.map((tab) => (
                     <button
                         key={tab}
                         onClick={() => setActiveIso(tab)}
-                        className={`flex-1 min-w-[100px] px-3 py-2 rounded-md text-sm font-medium transition-all ${activeIso === tab
-                            ? 'bg-[#1e73be] text-white shadow-sm'
-                            : 'text-gray-500 hover:text-gray-700'
+                        className={`flex-1 min-w-[80px] px-2 sm:px-4 py-2 rounded-lg text-[10px] sm:text-xs font-bold transition-all uppercase tracking-wider whitespace-nowrap ${activeIso === tab
+                            ? 'bg-[#1e73be] text-white shadow-md'
+                            : 'text-gray-400 hover:text-gray-600'
                             }`}
                     >
                         {tab}
@@ -109,25 +109,25 @@ const CertifIntern = () => {
             <p className="text-sm text-gray-700 font-medium">{currentData.description}</p>
 
             {/* LOREM Table */}
-            <div className="rounded-xl overflow-hidden border border-blue-100 shadow-sm">
-                <div className="bg-[#1e73be] px-4 py-2.5">
-                    <h3 className="text-white font-bold text-sm tracking-wide">LOREM</h3>
+            <div className="rounded-xl overflow-hidden border border-[#dbeafe] shadow-sm">
+                <div className="bg-[#1e73be] px-4 py-3">
+                    <h3 className="text-white font-bold text-sm tracking-wide uppercase">LOREM</h3>
                 </div>
-                <div className="divide-y divide-blue-50">
+                <div className="divide-y-2 divide-white">
                     {tableData.map((row, idx) => (
-                        <div key={idx} className="flex justify-between items-center px-4 py-3 bg-blue-50/20">
-                            <span className="text-xs sm:text-sm text-gray-600 font-medium">{row.label}</span>
-                            <span className="text-sm sm:text-base text-[#1e73be] font-bold">{row.value}</span>
+                        <div key={idx} className="flex justify-between items-center px-4 py-3.5 bg-[#dbeafe]">
+                            <span className="text-xs sm:text-sm text-[#4b5563] font-bold">{row.label}</span>
+                            <span className="text-sm sm:text-base text-[#004a7c] font-bold">{row.value}</span>
                         </div>
                     ))}
                 </div>
             </div>
 
             {/* Investment Section */}
-            <div className="bg-blue-50/50 rounded-xl p-4 border border-blue-100/50">
-                <label className="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-3">
+            <div className="bg-[#dbeafe] rounded-xl p-4 sm:p-5">
+                <label className="flex items-center gap-2 text-sm font-bold text-[#1e293b] mb-3">
                     Votre Investissement
-                    <FiInfo className="text-blue-400 w-4 h-4" />
+                    <FiInfo className="text-[#3b82f6] w-4 h-4 cursor-help" />
                 </label>
                 <div className="relative">
                     <input
@@ -135,24 +135,24 @@ const CertifIntern = () => {
                         value={investment}
                         onChange={(e) => setInvestment(e.target.value)}
                         placeholder="Prix"
-                        className="w-full pl-4 pr-20 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent placeholder-gray-300"
+                        className="w-full pl-4 pr-24 py-3 bg-white border-none rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3b82f6] shadow-sm placeholder-gray-300"
                     />
-                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                    <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                         <button
                             onClick={() => setInvestment(prev => Math.max(0, (parseInt(prev) || 0) - 100).toString())}
-                            className="p-1.5 text-blue-500 hover:bg-blue-50 rounded border border-blue-200"
+                            className="w-7 h-7 flex items-center justify-center border border-[#3b82f6] text-[#3b82f6] hover:bg-blue-50 rounded-lg transition-all"
                         >
-                            <FiMinus className="w-4 h-4" />
+                            <FiMinus className="w-3.5 h-3.5" />
                         </button>
                         <button
                             onClick={() => setInvestment(prev => ((parseInt(prev) || 0) + 100).toString())}
-                            className="p-1.5 text-blue-500 hover:bg-blue-50 rounded border border-blue-200"
+                            className="w-7 h-7 flex items-center justify-center border border-[#3b82f6] text-[#3b82f6] hover:bg-blue-50 rounded-lg transition-all"
                         >
-                            <FiPlus className="w-4 h-4" />
+                            <FiPlus className="w-3.5 h-3.5" />
                         </button>
                     </div>
                 </div>
-                <p className="text-[10px] text-gray-400 mt-2">Valeur précédente : {currentData.valeurPrecedente} BA</p>
+                <p className="text-xs text-[#64748b] mt-3 font-medium">Valeur précédente : {currentData.valeurPrecedente} BA</p>
             </div>
 
             {/* Renewal Section */}
@@ -167,9 +167,13 @@ const CertifIntern = () => {
                 <button
                     onClick={() => handleConfirmer(true)}
                     disabled={loading}
-                    className={`p-2.5 bg-[#d8e9f5] text-[#1e73be] rounded-lg hover:bg-blue-200 transition-colors ${loading ? 'opacity-50' : ''}`}
+                    className={`transition-all active:scale-90 ${loading ? 'opacity-50' : ''}`}
                 >
-                    <FiRefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
+                    <img 
+                        src="/src/assets/icons/renouv.png" 
+                        alt="Renouvellement" 
+                        className={`w-10 h-10 ${loading ? 'animate-spin' : ''}`} 
+                    />
                 </button>
             </div>
 
@@ -177,7 +181,7 @@ const CertifIntern = () => {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                     onClick={handleAnnuler}
-                    className="w-full sm:flex-1 py-2.5 border-2 border-[#1e73be] text-[#1e73be] rounded-lg font-bold text-sm hover:bg-blue-50 transition-colors"
+                    className="w-full sm:flex-1 py-2.5 border border-[#1e73be] text-[#1e73be] rounded-lg font-bold text-sm hover:bg-blue-50 transition-colors"
                 >
                     Annuler
                 </button>

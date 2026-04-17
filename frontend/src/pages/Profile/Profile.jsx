@@ -29,7 +29,7 @@ const Profile = () => {
   const [message, setMessage] = useState({ type: "", text: "" });
   const [avatarPreview, setAvatarPreview] = useState("https://placehold.co/174x171");
 
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+  const API_URL = import.meta.env.VITE_API_URL;
 
   // Load initial data from localStorage
   useEffect(() => {

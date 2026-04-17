@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import factoryIcon from "../../assets/images/pro.png";
 import ProductionNeeds from "./ProductionNeeds";
 import MachineManagement from "./MachineManagement";
 import { Info, Plus, Minus } from "lucide-react";
 import api from "../../api/axios";
-import DashboardProduction from "./DashboardProduction";
+import Dashboard from "../../Components/dashboard/Dashboard";
 import TutorielProdModal from "./TutorielProdModal";
-
+import ModuleChatbot from '../../Components/ModuleChatbot/ModuleChatbot';
+import productionService from "../../api/productionService";
 
 const options = ["NRK", "PYK", "MAK"];
 
@@ -21,6 +22,114 @@ const ProductionDecision = () => {
     const [refreshTrigger, setRefreshTrigger] = useState(0);
     const [isTutorielOpen, setIsTutorielOpen] = useState(false);
 
+    // --- Dashboard logic starts here ---
+    const [stats, setStats] = useState(null);
+    const [history, setHistory] = useState([]);
+    const [activeFilter, setActiveFilter] = useState("Tous");
+    const [dashboardLoading, setDashboardLoading] = useState(true);
+
+    useEffect(() => {
+        const load = async () => {
+            try {
+                setDashboardLoading(true);
+                const [statsData, historyData] = await Promise.all([
+                    productionService.getStats(),
+                    productionService.getHistory()
+                ]);
+                setStats(statsData);
+                setHistory(historyData || []);
+            } catch (error) {
+                console.error("Erreur chargement Dashboard Production:", error);
+            } finally {
+                setDashboardLoading(false);
+            }
+        };
+        load();
+    }, [refreshTrigger]);
+
+    const dashboardData = useMemo(() => {
+        const fixedLabels = ["1 FEB", "14 FEB", "28 FEB", "1 MAR", "7 MAR", "14 MAR", "30 MAR"];
+        const rawData = history.length > 0 ? history : fixedLabels.map(label => ({
+            date: label,
+            value: 150 + Math.random() * 100
+        }));
+
+        const cData = rawData.map(item => {
+            let val = item.value || 0;
+            let dateStr = item.date;
+            if (typeof dateStr === 'string' && !isNaN(Date.parse(dateStr))) {
+                dateStr = new Date(dateStr).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase();
+            } else if (dateStr instanceof Date) {
+                dateStr = dateStr.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase();
+            }
+            if (activeFilter === "Atelier 1") val = val * 0.45;
+            else if (activeFilter === "Atelier 2") val = val * 0.25;
+            else if (activeFilter === "Atelier 3") val = val * 0.30;
+            return { date: dateStr, value: Math.round(val) };
+        });
+
+        const kpis = [
+            {
+                title: "Quantités produites",
+                value: stats ? stats.quantite.total.toLocaleString() : "0",
+                trend: "▲ 5.2%",
+                color: "blue",
+                workshops: stats ? stats.quantite.ateliers : [
+                    { name: "Atelier 1", value: "0" },
+                    { name: "Atelier 2", value: "0" },
+                    { name: "Atelier 3", value: "0" },
+                ],
+                progress: stats ? stats.usage.total : 0
+            },
+            {
+                title: "Taux d'utilisation des capacités",
+                value: stats ? `${stats.usage.total}%` : "0%",
+                trend: "▲ 2.1%",
+                color: "yellow",
+                workshops: stats ? stats.usage.ateliers : [
+                    { name: "Atelier 1", value: "0%" },
+                    { name: "Atelier 2", value: "0%" },
+                    { name: "Atelier 3", value: "0%" },
+                ],
+                progress: stats ? stats.usage.total : 0
+            },
+            {
+                title: "Coût de production par unité",
+                value: stats ? `$${stats.cost.total}` : "$0.00",
+                trend: "▼ 1.5%",
+                color: "indigo",
+                workshops: stats ? stats.cost.ateliers : [
+                    { name: "Atelier 1", value: "$0.00" },
+                    { name: "Atelier 2", value: "$0.00" },
+                    { name: "Atelier 3", value: "$0.00" },
+                ],
+                progress: stats ? stats.machineHealth : 100
+            },
+        ];
+
+        const adviceItems = [];
+        if (stats) {
+            if (stats.usage.total < 30) adviceItems.push({ type: "danger", text: "Attention ! Votre capacité de production est largement sous-utilisée." });
+            else if (stats.usage.total > 90) adviceItems.push({ type: "success", text: "Performance optimale ! Vous utilisez presque toute votre capacité." });
+            else adviceItems.push({ type: "success", text: "Votre niveau de production est équilibré par rapport à vos capacités." });
+            if (stats.machineHealth < 60) adviceItems.push({ type: "danger", text: "Alerte maintenance : L'état moyen de vos machines se dégrade." });
+            else adviceItems.push({ type: "success", text: "Félicitations ! Vos machines sont en excellent état." });
+        } else {
+            adviceItems.push({ type: "danger", text: "En attente des premières décisions de production." });
+        }
+
+        return {
+            title: "Production",
+            chartTitle: "Production Historique",
+            kpiData: kpis,
+            chartData: cData,
+            adviceItems,
+            activeFilter,
+            filterOptions: ["Tous", "Atelier 1", "Atelier 2", "Atelier 3"],
+            onFilterChange: setActiveFilter,
+            loading: dashboardLoading
+        };
+    }, [stats, history, activeFilter, dashboardLoading]);
 
     const API_URL = import.meta.env.VITE_API_URL;
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
@@ -102,7 +211,11 @@ const ProductionDecision = () => {
         <div className="w-full max-w-[1700px] mx-auto p-2 sm:p-6 bg-transparent space-y-6 flex flex-col min-h-full">
             <div className="flex-grow space-y-6">
                 {/* PART 0: DASHBOARD */}
-                <DashboardProduction refreshTrigger={refreshTrigger} />
+                {dashboardData.loading ? (
+                    <div className="p-10 text-center text-gray-500">Chargement du Dashboard Production...</div>
+                ) : (
+                    <Dashboard {...dashboardData} />
+                )}
 
                 <div className="flex flex-col xl:flex-row gap-4 sm:gap-8 items-stretch">
 
@@ -254,6 +367,13 @@ const ProductionDecision = () => {
                 }
                 .animate-float { animation: float 6s ease-in-out infinite; }
             `}} />
+
+            <ModuleChatbot 
+                moduleName="production" 
+                title="Expert Production Support" 
+                accentColor="#10b981" 
+                greeting="Bonjour ! Je vous aide à optimiser vos ateliers et vos capacités machines." 
+            />
         </div>
     );
 };

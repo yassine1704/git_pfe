@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from '../../../api/axios';
 
 const ArticlesList = () => {
   const [articles, setArticles] = useState([]);
@@ -14,7 +14,7 @@ const ArticlesList = () => {
     setError("");
     try {
       // Utiliser la nouvelle route qui récupère tout en une seule requête
-      const response = await axios.get("http://localhost:5000/articles/api/all-with-gammes");
+      const response = await api.get("/articles/api/all-with-gammes");
       setArticles(response.data.data);
     } catch (err) {
       setError("Impossible de charger les articles");
@@ -27,7 +27,7 @@ const ArticlesList = () => {
   const deleteArticle = async (id) => {
     if (window.confirm("Voulez-vous vraiment supprimer cet article et toutes ses gammes ?")) {
       try {
-        await axios.delete(`http://localhost:5000/articles/api/delete/${id}`);
+        await api.delete(`/articles/api/delete/${id}`);
         setArticles(prev => prev.filter(article => article._id !== id));
         setSuccessMsg("Article et ses gammes supprimés avec succès");
         setTimeout(() => setSuccessMsg(""), 3000);

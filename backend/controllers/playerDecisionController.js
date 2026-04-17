@@ -119,6 +119,18 @@ export const updatePlayerDecisions = async (req, res) => {
             await marketingDecision.save();
         }
 
+        // 4. Bourse
+        if (req.body.bourse) {
+            const bourseDecision = new Decision({
+                department: 'Bourse',
+                category: 'InvestmentDecision',
+                userId: userId,
+                details: req.body.bourse,
+                status: 'CONFIRMED'
+            });
+            await bourseDecision.save();
+        }
+
         res.status(200).json({ success: true, decisions: updatedDecisions });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });

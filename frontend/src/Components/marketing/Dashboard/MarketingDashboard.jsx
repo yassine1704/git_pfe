@@ -1,5 +1,6 @@
 // src/components/marketing/Dashboard/MarketingDashboard.jsx
 import React, { useState } from 'react';
+import api from '../../../api/axios';
 import BudgetSelector from '../BudgetSelector/BudgetSelector';
 import CampaignTypeSelector from '../CampaignManager/CampaignTypeSelector/CampaignTypeSelector';
 import OrganizationViewer from '../../Organization/OrganizationViewer';
@@ -147,25 +148,14 @@ const MarketingDashboard = () => {
     };
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/marketing-decisions`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(decisionData)
-        }
-      );
-
-      const data = await response.json();
-
-      if (data.success) {
-        console.log('Decision saved:', data.data);
-        localStorage.setItem('currentDecisionId', data.data._id);
+      const response = await api.post('/marketing-decisions', decisionData);
+      
+      if (response.data.success) {
+        console.log('Decision saved:', response.data.data);
+        localStorage.setItem('currentDecisionId', response.data.data._id);
         setCurrentView('summary');
       } else {
-        alert('Erreur lors de la sauvegarde: ' + data.message);
+        alert('Erreur lors de la sauvegarde: ' + response.data.message);
       }
     } catch (error) {
       console.error('Error saving decision:', error);
@@ -210,30 +200,19 @@ const MarketingDashboard = () => {
     };
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/marketing-decisions/status`,
-        {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            status: 'confirmed',
-            userId,
-            decisionDetails
-          })
-        }
-      );
+      const response = await api.patch('/marketing-decisions/status', {
+        status: 'confirmed',
+        userId,
+        decisionDetails
+      });
 
-      const data = await response.json();
-
-      if (data.success) {
+      if (response.data.success) {
         alert('✅ Plan marketing validé avec succès!');
-        console.log('Decision confirmed:', data.data);
+        console.log('Decision confirmed:', response.data.data);
         // Optionally reset or navigate
         handleCancel(); // Reset everything
       } else {
-        alert('Erreur: ' + data.message);
+        alert('Erreur: ' + response.data.message);
       }
     } catch (error) {
       console.error('Error confirming decision:', error);

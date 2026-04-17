@@ -37,15 +37,15 @@ function Dashboard() {
         { date: "2 MAY", value: 170 },
         { date: "9 MAY", value: 120 },
         { date: "16 MAY", value: 150 },
-        { date: "23 MAY", value: 180 },
+        { date: "23 MAY", value: 10},
         { date: "30 MAY", value: 160 },
         { date: "6 JUN", value: 140 },
         { date: "13 JUN", value: 130 },
-        { date: "20 JUN", value: 150 },
-        { date: "27 JUN", value: 120 },
-        { date: "4 JUL", value: 110 },
-        { date: "11 JUL", value: 100 },
-        { date: "18 JUL", value: 90 },
+        { date: "20 JUN", value: 0 },
+        { date: "27 JUN", value: 0 },
+        { date: "4 JUL", value: 0 },
+        { date: "11 JUL", value: 0 },
+        { date: "18 JUL", value: 0 },
     ];
 
     const kpiData = [

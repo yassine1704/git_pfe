@@ -41,7 +41,7 @@ const MarketingChatBot = () => {
     const startTime = Date.now();
   
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/marketing-chatbot`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/marketing-chatbot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userText }),

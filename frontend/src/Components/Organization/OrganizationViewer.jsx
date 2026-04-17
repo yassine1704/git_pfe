@@ -10,7 +10,7 @@ const OrganizationViewer = () => {
 
   // Fetch available revenue ranges
   useEffect(() => {
-    fetch('http://localhost:5000/api/organization/ranges')
+    fetch(`${import.meta.env.VITE_API_URL}/api/organization/ranges`)
       .then(res => res.json())
       .then(data => setRanges(data))
       .catch(err => console.error('Error fetching ranges:', err));
@@ -23,12 +23,12 @@ const OrganizationViewer = () => {
     
     try {
       // Fetch structure
-      const structureRes = await fetch(`http://localhost:5000/api/organization/structure/${range}`);
+      const structureRes = await fetch(`${import.meta.env.VITE_API_URL}/api/organization/structure/${range}`);
       const structureData = await structureRes.json();
       setStructure(structureData);
       
       // Fetch costs
-      const costsRes = await fetch(`http://localhost:5000/api/organization/costs/${range}`);
+      const costsRes = await fetch(`${import.meta.env.VITE_API_URL}/api/organization/costs/${range}`);
       const costsData = await costsRes.json();
       setCosts(costsData);
     } catch (error) {

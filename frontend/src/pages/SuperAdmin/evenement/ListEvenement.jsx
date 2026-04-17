@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../../api/axios';
 import { toast } from 'react-toastify';
 import AddEvent from './AddEvenement';
 import UpdateEvent from './EditEvenement';
@@ -19,11 +19,11 @@ const EventList = () => {
   const fetchEvents = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('http://localhost:5000/api/events');
+      const response = await api.get('/events');
       const eventsWithImpacts = await Promise.all(
         response.data.data.map(async (event) => {
           try {
-            const impactsResponse = await axios.get(`http://localhost:5000/api/events/${event._id}/impacts`);
+            const impactsResponse = await api.get(`/events/${event._id}/impacts`);
             return {
               ...event,
               impacts: impactsResponse.data.data.map(impact => ({
@@ -52,7 +52,7 @@ const EventList = () => {
 
   const fetchImpacts = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/impacts');
+      const response = await api.get('/impacts');
       setExistingImpacts(response.data.data);
     } catch (error) {
       toast.error('Erreur lors du chargement des impacts');
@@ -62,7 +62,7 @@ const EventList = () => {
   const handleDeleteEvent = async (eventId) => {
     if (window.confirm('Voulez-vous vraiment supprimer cet événement ?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/events/${eventId}`);
+        await api.delete(`/events/${eventId}`);
         toast.success('Événement supprimé avec succès');
         fetchEvents();
       } catch (error) {

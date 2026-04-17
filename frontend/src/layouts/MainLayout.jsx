@@ -40,10 +40,10 @@ function MainLayout() {
       {/* Main area */}
       <div className="flex flex-1 flex-col overflow-hidden relative">
         {/* Navbar */}
-        <Navbar 
+        <Navbar
           isDarkMode={isDarkMode}
           onToggleDarkMode={toggleDarkMode}
-          onEventsClick={() => setIsEventsModalOpen(true)} 
+          onEventsClick={() => setIsEventsModalOpen(true)}
           onMenuClick={() => setIsMobileOpen(!isMobileOpen)}
         />
 
@@ -55,9 +55,9 @@ function MainLayout() {
         </div>
 
         {/* Global Modals */}
-        <EventsModal 
-          isOpen={isEventsModalOpen} 
-          onClose={() => setIsEventsModalOpen(false)} 
+        <EventsModal
+          isOpen={isEventsModalOpen}
+          onClose={() => setIsEventsModalOpen(false)}
         />
 
         {/* Decision Panel (Only for players) */}

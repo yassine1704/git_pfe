@@ -70,14 +70,14 @@ const Besoin = () => {
                             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex gap-2">
                                 <button
                                     onClick={() => setEffectif(prev => Math.max(0, parseInt(prev || 0) - 1).toString())}
-                                    className="border-2 border-blue-500 text-blue-500 hover:bg-blue-50 p-0.5 rounded-lg transition-all"
+                                    className="border border-blue-500 text-blue-500 hover:bg-blue-50 p-1 rounded-lg transition-all"
                                     type="button"
                                 >
                                     <FiMinus className="w-4 h-4" />
                                 </button>
                                 <button
                                     onClick={() => setEffectif(prev => (parseInt(prev || 0) + 1).toString())}
-                                    className="border-2 border-blue-500 text-blue-500 hover:bg-blue-50 p-0.5 rounded-lg transition-all"
+                                    className="border border-blue-500 text-blue-500 hover:bg-blue-50 p-1 rounded-lg transition-all"
                                     type="button"
                                 >
                                     <FiPlus className="w-4 h-4" />
@@ -99,7 +99,7 @@ const Besoin = () => {
                                 onChange={(e) => setQualification(e.target.value)}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 appearance-none bg-white text-gray-400"
                                 style={{
-                                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
+                                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
                                     backgroundPosition: 'right 0.5rem center',
                                     backgroundRepeat: 'no-repeat',
                                     backgroundSize: '1.5em 1.5em',

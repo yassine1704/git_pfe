@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../../api/axios';
 import { toast } from 'react-toastify';
 
 const AddEvent = ({ existingImpacts, onSuccess, onCancel }) => {
@@ -33,7 +33,7 @@ const AddEvent = ({ existingImpacts, onSuccess, onCancel }) => {
 
   const handleCreateImpact = async () => {
     try {
-      const response = await axios.post('http://localhost:5000/api/impacts', {
+      const response = await api.post('/impacts', {
         typeImpact: newImpact
       });
       setImpacts([...impacts, response.data.data]);
@@ -131,8 +131,8 @@ const AddEvent = ({ existingImpacts, onSuccess, onCancel }) => {
       formData.append('description', event.description);
       formData.append('image', selectedFile);
 
-      const eventResponse = await axios.post(
-        'http://localhost:5000/api/events',
+      const eventResponse = await api.post(
+        '/events',
         formData,
         {
           headers: { 'Content-Type': 'multipart/form-data' }
@@ -152,8 +152,8 @@ const AddEvent = ({ existingImpacts, onSuccess, onCancel }) => {
         );
 
         if (impactAssociations.length > 0) {
-          await axios.post(
-            `http://localhost:5000/api/events/${eventId}/impacts`,
+          await api.post(
+            `/events/${eventId}/impacts`,
             { impacts: impactAssociations }
           );
         }

@@ -276,7 +276,7 @@ const LivraisonView = ({ camions = [], onRefresh }) => {
             const truck = filteredCamions[indexInFiltered];
             if (!truck) return;
             const truckId = truck._safeId;
-            
+
             setSelectedTrucks(prev => {
                 const isSelected = prev.some(t => t.id === truckId);
                 if (isSelected) {
@@ -302,7 +302,7 @@ const LivraisonView = ({ camions = [], onRefresh }) => {
 
     const handleAnnuler = () => {
         setDeliveryMode('own');
-        setEnergyType('electrique'); 
+        setEnergyType('electrique');
         setSelectedTrucks([]);
         setZone('Zone Nord');
         setNbCamion(10);
@@ -393,18 +393,18 @@ const LivraisonView = ({ camions = [], onRefresh }) => {
                                     const selectedObject = selectedTrucks.find(t => t.id === truck._safeId);
                                     const isSelectedObject = !!selectedObject;
                                     const absoluteIndex = currentPage * itemsPerPage + localIndex;
-                                    
+
                                     return (
-                                        <div 
-                                            key={truck._safeId} 
+                                        <div
+                                            key={truck._safeId}
                                             onClick={() => toggleTruck(absoluteIndex)}
                                             className={`bg-[#F9F9F9] rounded-[18px] flex overflow-hidden border transition-all cursor-pointer relative group ${isSelectedObject ? 'border-[#746D38] shadow-md ring-1 ring-[#746D38]/20' : 'border-gray-100 hover:border-gray-200'}`}
                                         >
                                             <div className="w-[100px] shrink-0 bg-[#E5E7EB] relative flex items-center justify-center p-1">
-                                                <img 
-                                                    src={camionImage} 
-                                                    alt="Truck" 
-                                                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" 
+                                                <img
+                                                    src={camionImage}
+                                                    alt="Truck"
+                                                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
                                                 />
                                             </div>
                                             <div className="flex-grow p-3 space-y-2 bg-white min-w-0">
@@ -418,18 +418,18 @@ const LivraisonView = ({ camions = [], onRefresh }) => {
                                                 <div className="grid grid-cols-[115px_1fr] gap-x-1 gap-y-1 items-center">
                                                     <div className="text-[10px] xl:text-[11px] font-bold text-[#444444] whitespace-nowrap">Transporteur :</div>
                                                     <div className="text-[10px] xl:text-[11px] text-gray-600 whitespace-nowrap">{truck.transporteur}</div>
-                                                    
+
                                                     <div className="text-[10px] xl:text-[11px] font-bold text-[#444444] whitespace-nowrap">Energie :</div>
                                                     <div className="text-[10px] xl:text-[11px] text-gray-600 whitespace-nowrap">{getEnergyLabel(truck.energie)}</div>
-                                                    
+
                                                     <div className="text-[10px] xl:text-[11px] font-bold text-[#444444] whitespace-nowrap">frais maintenance :</div>
                                                     <div className="text-[10px] xl:text-[11px] text-gray-600 whitespace-nowrap">{truck.maintenance}</div>
-                                                    
+
                                                     <div className="text-[10px] xl:text-[11px] font-bold text-[#746D38] whitespace-nowrap">Quantité :</div>
                                                     <div className="flex items-center gap-1.5 min-w-0">
                                                         {isSelectedObject && truck.quantity > 1 ? (
                                                             <div className="flex items-center gap-1 bg-[#F3F0DF] border border-[#746D38]/20 rounded-lg px-1 py-0.5 shrink-0">
-                                                                <button 
+                                                                <button
                                                                     onClick={(e) => { e.stopPropagation(); updateTruckQuantity(truck._safeId, -1, truck.quantity); }}
                                                                     className="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center bg-white rounded-md text-[#746D38] hover:bg-[#746D38] hover:text-white transition-all shadow-sm"
                                                                 >
@@ -438,7 +438,7 @@ const LivraisonView = ({ camions = [], onRefresh }) => {
                                                                 <span className="text-[10px] xl:text-[11px] font-black text-[#746D38] min-w-[12px] text-center">
                                                                     {selectedObject.quantity}
                                                                 </span>
-                                                                <button 
+                                                                <button
                                                                     onClick={(e) => { e.stopPropagation(); updateTruckQuantity(truck._safeId, 1, truck.quantity); }}
                                                                     className="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center bg-white rounded-md text-[#746D38] hover:bg-[#746D38] hover:text-white transition-all shadow-sm"
                                                                 >
@@ -460,8 +460,8 @@ const LivraisonView = ({ camions = [], onRefresh }) => {
                                                         <span className="text-[#746D38]">{truck.capacite}</span>
                                                     </div>
                                                     <div className="h-[5px] w-full bg-[#E5E7EB] rounded-full overflow-hidden">
-                                                        <div 
-                                                            className="h-full bg-[#746D38] rounded-full transition-all duration-700 ease-out" 
+                                                        <div
+                                                            className="h-full bg-[#746D38] rounded-full transition-all duration-700 ease-out"
                                                             style={{ width: truck.capacite || '50%' }}
                                                         ></div>
                                                     </div>

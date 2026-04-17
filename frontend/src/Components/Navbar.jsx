@@ -111,7 +111,6 @@ function Navbar({ isDarkMode, onToggleDarkMode, onEventsClick, onMenuClick }) {
                             className="w-full h-full object-cover"
                         />
                     </div>
-                    <FiChevronDown className="text-gray-400 hidden lg:block group-hover:text-blue-500 transition-colors" />
                 </div>
             </div>
         </nav>
