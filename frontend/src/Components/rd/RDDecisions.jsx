@@ -39,6 +39,8 @@ const RDDecisions = () => {
     const [expandedDesignIds, setExpandedDesignIds] = useState([]);
     const [investment, setInvestment] = useState(1000);
     const [previousInvestment, setPreviousInvestment] = useState(1000);
+    const [incubationBudget, setIncubationBudget] = useState(1000);
+    const [startupBudget, setStartupBudget] = useState(1000);
     const [loading, setLoading] = useState(false);
 
     const getToken = () => localStorage.getItem('token') || sessionStorage.getItem('token');
@@ -161,7 +163,7 @@ const RDDecisions = () => {
                         onClick={() => setActiveMainTab(tab)}
                         className={`flex-1 min-w-[120px] p-2 rounded-2xl cursor-pointer transition-all flex justify-center items-center
                             ${activeMainTab === tab
-                                ? 'bg-[#167ABC] text-white font-semibold'
+                                ? 'bg-blue-600 text-white font-semibold'
                                 : 'text-zinc-500 hover:bg-gray-50'
                             }`}
                     >
@@ -179,7 +181,7 @@ const RDDecisions = () => {
                         <StatsTable stats={stats} />
                         <div className="flex flex-col gap-2">
                             <div className="flex items-center gap-1">
-                                <span className="text-[#167ABC] font-semibold">Investissement dans les composants et l'emballage</span>
+                                <span className="text-blue-600 font-semibold">Investissement dans les composants et l'emballage</span>
                                 <InfoIcon />
                             </div>
                             <div className="bg-gray-50 rounded-xl border border-gray-200 p-4 flex flex-col gap-4">
@@ -190,11 +192,11 @@ const RDDecisions = () => {
                                             key={tab}
                                             onClick={() => setActiveMaterialSubTab(tab)}
                                             className={`flex-1 py-3 text-[15px] transition-all relative ${activeMaterialSubTab === tab
-                                                ? 'text-[#167ABC] font-bold'
+                                                ? 'text-blue-600 font-bold'
                                                 : 'text-gray-500 hover:text-gray-700'}`}
                                         >
                                             {tab}
-                                            {activeMaterialSubTab === tab && <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-[#167ABC]" />}
+                                            {activeMaterialSubTab === tab && <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-blue-600" />}
                                         </button>
                                     ))}
                                 </div>
@@ -210,7 +212,7 @@ const RDDecisions = () => {
                                                 selected={selectedAttributes}
                                                 onToggle={toggleAttribute} />
                                         </div>
-                                        <button className="w-full mt-4 py-2 bg-[#D9EAF5] text-[#167ABC] font-bold rounded-lg text-sm hover:bg-blue-100 transition-colors">
+                                        <button className="w-full mt-4 py-2 bg-blue-50 text-blue-600 font-bold rounded-lg text-sm hover:bg-blue-100 transition-colors">
                                             Appliquer
                                         </button>
                                     </div>
@@ -264,11 +266,11 @@ const RDDecisions = () => {
                                     key={tab}
                                     onClick={() => setActiveTechSubTab(tab)}
                                     className={`flex-1 py-3 text-sm sm:text-base transition-all relative font-medium ${activeTechSubTab === tab
-                                        ? 'text-[#167ABC] font-bold'
+                                        ? 'text-blue-600 font-bold'
                                         : 'text-gray-400 hover:text-gray-600'}`}
                                 >
                                     {tab}
-                                    {activeTechSubTab === tab && <div className="absolute bottom-[-2px] left-0 w-full h-[3px] bg-[#167ABC]" />}
+                                    {activeTechSubTab === tab && <div className="absolute bottom-[-2px] left-0 w-full h-[3px] bg-blue-600" />}
                                 </button>
                             ))}
                         </div>
@@ -317,7 +319,7 @@ const RDDecisions = () => {
                     <div className="flex flex-col gap-6">
                         <StatsTable stats={stats} />
                         <div className="flex items-center gap-1">
-                            <span className="text-[#167ABC] font-semibold">Investissement dans le design des produits</span>
+                            <span className="text-blue-600 font-semibold">Investissement dans le design des produits</span>
                             <InfoIcon />
                         </div>
                         {/* Unified Layout Container */}
@@ -334,7 +336,7 @@ const RDDecisions = () => {
                                             selected={designAttributes}
                                             onToggle={toggleDesignAttribute} />
                                     </div>
-                                    <button className="w-full mt-4 py-3 bg-[#D9EAF5] text-[#167ABC] font-bold rounded-xl text-sm hover:bg-blue-100 transition-colors">
+                                    <button className="w-full mt-4 py-3 bg-blue-50 text-blue-600 font-bold rounded-xl text-sm hover:bg-blue-100 transition-colors">
                                         Appliquer
                                     </button>
                                 </div>
@@ -402,7 +404,7 @@ const RDDecisions = () => {
                                             selected={funcAttributes}
                                             onToggle={toggleFuncAttribute} />
                                     </div>
-                                    <button className="w-full mt-4 py-3 bg-[#D9EAF5] text-[#167ABC] font-bold rounded-xl text-sm hover:bg-blue-100 transition-colors">
+                                    <button className="w-full mt-4 py-3 bg-blue-50 text-blue-600 font-bold rounded-xl text-sm hover:bg-blue-100 transition-colors">
                                         Appliquer
                                     </button>
                                 </div>
@@ -440,7 +442,7 @@ const RDDecisions = () => {
                                     <span className="text-gray-900 font-bold text-[15px]">Votre Investissement</span>
                                     <InfoIcon />
                                 </div>
-                                <div className="w-full h-[50px] rounded-xl border border-gray-200 bg-white flex items-center px-2 focus-within:border-[#167ABC] transition-colors">
+                                <div className="w-full h-[50px] rounded-xl border border-gray-200 bg-white flex items-center px-2 focus-within:border-blue-600 transition-colors">
                                     <NumericStepper
                                         value={investment}
                                         onChange={handleInvestmentChange}
@@ -455,13 +457,13 @@ const RDDecisions = () => {
 
                 {/* Actions */}
                 <div className="flex flex-col sm:flex-row gap-4 pt-2">
-                    <button className="flex-1 sm:flex-none sm:w-[50%] px-6 py-3.5 bg-white border border-[#167ABC] text-[#167ABC] font-bold rounded-xl hover:bg-blue-50 transition-colors">
+                    <button className="flex-1 sm:flex-none sm:w-[50%] px-6 py-3.5 bg-white border border-blue-600 text-blue-600 font-bold rounded-xl hover:bg-blue-50 transition-colors">
                         Annuler
                     </button>
                     <button
                         onClick={handleConfirm}
                         disabled={loading}
-                        className={`flex-1 px-6 py-3.5 bg-[#167ABC] text-white font-bold rounded-xl transition-colors shadow-lg ${loading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#126296]'}`}
+                        className={`flex-1 px-6 py-3.5 bg-blue-600 text-white font-bold rounded-xl transition-colors shadow-lg ${loading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-700'}`}
                     >
                         {loading ? 'Traitement...' : 'Confirmer'}
                     </button>
@@ -475,13 +477,13 @@ const RDDecisions = () => {
 
 const StatsTable = ({ stats }) => (
     <div className="flex flex-col rounded-[4px] overflow-hidden shadow-sm border border-gray-100">
-        <div className="p-3 bg-[#165682] flex justify-between items-center">
+        <div className="p-3 bg-blue-800 flex justify-between items-center">
             <span className="text-white text-[15px] font-bold uppercase tracking-wide">Récapitulatif des investissements</span>
         </div>
         {stats.map((stat, index) => (
-            <div key={index} className={`p-3 bg-[#D9EAF5] border-b border-white flex justify-between items-center ${index === stats.length - 1 ? 'border-b-0' : ''}`}>
+            <div key={index} className={`p-3 bg-blue-50 border-b border-white flex justify-between items-center ${index === stats.length - 1 ? 'border-b-0' : ''}`}>
                 <span className="text-[#3f3f46] text-sm font-semibold">{stat.label}</span>
-                <span className="text-[#165682] text-sm sm:text-base font-bold whitespace-nowrap">{stat.value}</span>
+                <span className="text-blue-800 text-sm sm:text-base font-bold whitespace-nowrap">{stat.value}</span>
             </div>
         ))}
     </div>
@@ -504,7 +506,7 @@ const ProductCard = ({ title, image, config, investmentValue, onInvestmentChange
                 <span className="text-gray-800 font-bold text-sm">Votre Investissement</span>
                 <InfoIcon />
             </div>
-            <div className="flex items-center h-[50px] bg-white border border-[#4494C9] rounded-lg px-2 w-full">
+            <div className="flex items-center h-[50px] bg-white border border-blue-400 rounded-lg px-2 w-full">
                 <NumericStepper
                     value={investmentValue}
                     onChange={(val) => onInvestmentChange({ target: { value: String(val) } })}
@@ -533,7 +535,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                         <div className="flex flex-col gap-3">
                             {types.map(type => (
                                 <div key={type} onClick={() => onToggle(type)} className="flex items-center gap-2.5 cursor-pointer">
-                                    <div className={`w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center flex-shrink-0 transition-colors ${selected.includes(type) ? 'bg-[#167ABC] border-[#167ABC]' : 'border-gray-200 bg-white'}`}>
+                                    <div className={`w-5 h-5 rounded-full border-[1.5px] flex items-center justify-center flex-shrink-0 transition-colors ${selected.includes(type) ? 'bg-blue-600 border-blue-600' : 'border-gray-200 bg-white'}`}>
                                         {selected.includes(type) && <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                                     </div>
                                     <span className="text-gray-600 text-[13px]">{type}</span>
@@ -541,7 +543,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                             ))}
                         </div>
                     </div>
-                    <button className="w-full mt-4 py-2.5 bg-[#D9EAF5] text-[#167ABC] font-bold rounded-lg text-sm hover:bg-blue-100 transition-colors">
+                    <button className="w-full mt-4 py-2.5 bg-blue-50 text-blue-600 font-bold rounded-lg text-sm hover:bg-blue-100 transition-colors">
                         Search
                     </button>
                 </div>
@@ -551,9 +553,9 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                     <div className="flex border-b border-gray-100 overflow-x-auto whitespace-nowrap hide-scrollbar">
                         {['Partenariats en collaboration', 'Partenariats disponibles'].map(tab => (
                             <div key={tab} onClick={() => setActiveTab(tab)}
-                                className={`flex-1 py-3 px-2 text-[13px] sm:text-sm text-center cursor-pointer font-bold transition-all relative ${activeTab === tab ? 'text-[#167ABC]' : 'text-gray-500 hover:text-gray-700'}`}>
+                                className={`flex-1 py-3 px-2 text-[13px] sm:text-sm text-center cursor-pointer font-bold transition-all relative ${activeTab === tab ? 'text-blue-600' : 'text-gray-500 hover:text-gray-700'}`}>
                                 {tab}
-                                {activeTab === tab && <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-[#167ABC]" />}
+                                {activeTab === tab && <div className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-blue-600" />}
                             </div>
                         ))}
                     </div>
@@ -572,10 +574,10 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                     <span className="text-gray-900 font-bold text-[14px] truncate">{item.title}</span>
                                                 </div>
                                                 <div className="flex items-center gap-2 flex-shrink-0 ml-1">
-                                                    <div className="px-2.5 py-1 bg-[#D1E6F3] text-[#167ABC] text-[12px] font-bold rounded-full whitespace-nowrap">
+                                                    <div className="px-2.5 py-1 bg-blue-100 text-blue-600 text-[12px] font-bold rounded-full whitespace-nowrap">
                                                         20,000 $
                                                     </div>
-                                                    <div onClick={(e) => { e.stopPropagation(); onToggleItem(item.id); }} className={`w-5 h-5 rounded border-[1.5px] flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-[#167ABC] border-[#167ABC]' : 'border-gray-300'}`}>
+                                                    <div onClick={(e) => { e.stopPropagation(); onToggleItem(item.id); }} className={`w-5 h-5 rounded border-[1.5px] flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-blue-600 border-blue-600' : 'border-gray-300'}`}>
                                                     </div>
                                                     <AccordionChevronIcon expand={expandedIds.includes(item.id)} />
                                                 </div>
@@ -586,11 +588,11 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                 <div className="flex flex-col px-4 pb-4 bg-white border-t border-gray-50 gap-4 pt-4">
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-gray-600 text-[13px]">Durée d'incubation</span>
-                                                        <div className="px-3 py-1 bg-[#D9EAF5] text-[#167ABC] text-[12px] font-bold rounded-full">5 TRI</div>
+                                                        <div className="px-3 py-1 bg-blue-50 text-blue-600 text-[12px] font-bold rounded-full">5 TRI</div>
                                                     </div>
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-gray-600 text-[13px]">Nombre de startups</span>
-                                                        <div className="px-3 py-1 bg-[#D9EAF5] text-[#167ABC] text-[12px] font-bold rounded-full">5</div>
+                                                        <div className="px-3 py-1 bg-blue-50 text-blue-600 text-[12px] font-bold rounded-full">5</div>
                                                     </div>
 
                                                     <div className="flex flex-col gap-2 mt-2">
@@ -598,15 +600,17 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                             <span className="text-gray-800 text-[13px] font-bold">Budget</span>
                                                             <InfoIcon />
                                                         </div>
-                                                        <div className="flex items-center bg-white h-[42px] px-3 rounded-lg border border-gray-200">
-                                                            <input type="text" placeholder="Prix" className="flex-1 bg-transparent border-none outline-none text-[13px]" />
-                                                            <div className="flex gap-1">
-                                                                <div className="w-6 h-6 border border-[#167ABC] rounded text-[#167ABC] flex items-center justify-center cursor-pointer font-bold">-</div>
-                                                                <div className="w-6 h-6 border border-[#167ABC] rounded text-[#167ABC] flex items-center justify-center cursor-pointer font-bold">+</div>
-                                                            </div>
+                                                        <div className="flex items-center bg-white h-[42px] px-1 rounded-lg border border-gray-200">
+                                                            <NumericStepper
+                                                                value={incubationBudget}
+                                                                onChange={setIncubationBudget}
+                                                                placeholder="Budget"
+                                                                step={100}
+                                                                variant="blue"
+                                                            />
                                                         </div>
                                                         <div className="flex justify-end mt-2">
-                                                            <button className="px-5 py-2 bg-[#167ABC] text-white text-[13px] font-bold rounded-lg hover:bg-blue-700 transition-colors">
+                                                            <button className="px-5 py-2 bg-blue-600 text-white text-[13px] font-bold rounded-lg hover:bg-blue-700 transition-colors">
                                                                 Devenir Partenaire
                                                             </button>
                                                         </div>
@@ -630,10 +634,10 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                     <span className="text-gray-900 font-bold text-[14px] truncate">{item.title}</span>
                                                 </div>
                                                 <div className="flex items-center gap-2 flex-shrink-0 ml-1">
-                                                    <div className="px-2.5 py-1 bg-[#D1E6F3] text-[#167ABC] text-[12px] font-bold rounded-full whitespace-nowrap">
+                                                    <div className="px-2.5 py-1 bg-blue-100 text-blue-600 text-[12px] font-bold rounded-full whitespace-nowrap">
                                                         20,000 $
                                                     </div>
-                                                    <div onClick={(e) => { e.stopPropagation(); onToggleItem(item.id); }} className={`w-5 h-5 rounded border-[1.5px] flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-[#167ABC] border-[#167ABC]' : 'border-gray-300'}`}>
+                                                    <div onClick={(e) => { e.stopPropagation(); onToggleItem(item.id); }} className={`w-5 h-5 rounded border-[1.5px] flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-blue-600 border-blue-600' : 'border-gray-300'}`}>
                                                     </div>
                                                     <AccordionChevronIcon expand={expandedIds.includes(item.id)} />
                                                 </div>
@@ -644,7 +648,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                 <div className="flex flex-col px-4 pb-4 bg-white border-t border-gray-50 gap-4 pt-4">
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-gray-600 text-[13px]">Durée du partenariat</span>
-                                                        <div className="px-3 py-1 bg-[#D9EAF5] text-[#167ABC] text-[12px] font-bold rounded-full">5 TRI</div>
+                                                        <div className="px-3 py-1 bg-blue-50 text-blue-600 text-[12px] font-bold rounded-full">5 TRI</div>
                                                     </div>
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-gray-600 text-[13px]">Technologie</span>
@@ -656,12 +660,14 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                             <span className="text-gray-800 text-[13px] font-bold">Budget</span>
                                                             <InfoIcon />
                                                         </div>
-                                                        <div className="flex items-center bg-white h-[42px] px-3 rounded-lg border border-gray-200">
-                                                            <input type="text" placeholder="Prix" className="flex-1 bg-transparent border-none outline-none text-[13px]" />
-                                                            <div className="flex gap-1">
-                                                                <div className="w-6 h-6 border border-[#167ABC] rounded text-[#167ABC] flex items-center justify-center cursor-pointer font-bold">-</div>
-                                                                <div className="w-6 h-6 border border-[#167ABC] rounded text-[#167ABC] flex items-center justify-center cursor-pointer font-bold">+</div>
-                                                            </div>
+                                                        <div className="flex items-center bg-white h-[42px] px-1 rounded-lg border border-gray-200">
+                                                            <NumericStepper
+                                                                value={startupBudget}
+                                                                onChange={setStartupBudget}
+                                                                placeholder="Budget"
+                                                                step={100}
+                                                                variant="blue"
+                                                            />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -676,7 +682,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                             <div className="text-gray-700 text-[15px] font-bold">Listes des Hackaton</div>
                             <div className="flex flex-col gap-2">
                                 {[{ id: 'hack1', title: 'Hack the Planet', img: images.img1, desc: 'Co-création de solutions technologiques.' }, { id: 'hack2', title: 'Tech for Good', img: images.img2, desc: 'Prototypage éco-responsable.' }, { id: 'hack3', title: 'IoT Challenge', img: images.img3, desc: 'Création d\'objets connectés.' }].map((item) => (
-                                    <div key={item.id} onClick={() => onToggleItem(item.id)} className="flex items-center justify-between p-3 rounded-[12px] border border-gray-100 hover:border-[#167ABC] cursor-pointer transition-all bg-[#FAFAFA]">
+                                    <div key={item.id} onClick={() => onToggleItem(item.id)} className="flex items-center justify-between p-3 rounded-[12px] border border-gray-100 hover:border-blue-600 cursor-pointer transition-all bg-[#FAFAFA]">
                                         <div className="flex items-center gap-3 min-w-0 flex-1">
                                             <img src={item.img} alt={item.title} className="w-[45px] h-[45px] rounded-lg object-cover flex-shrink-0" />
                                             <div className="flex flex-col min-w-0 pr-2">
@@ -684,7 +690,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                 <span className="text-gray-400 text-[12px] mt-0.5 truncate">{item.desc}</span>
                                             </div>
                                         </div>
-                                        <div className={`flex-shrink-0 w-[22px] h-[22px] rounded-md border-2 flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-[#167ABC] border-[#167ABC]' : 'border-gray-200'}`}>
+                                        <div className={`flex-shrink-0 w-[22px] h-[22px] rounded-md border-2 flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-blue-600 border-blue-600' : 'border-gray-200'}`}>
                                             {selectedItems?.includes(item.id) && <svg width="12" height="10" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                                         </div>
                                     </div>
@@ -693,7 +699,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                             <div className="text-gray-700 text-[15px] font-bold mt-2">Listes des Thèses de doctorat</div>
                             <div className="flex flex-col gap-2">
                                 {[{ id: 'these1', title: 'Thèse en IoT Industriel', img: images.img4, desc: 'Recherche avancée sur les capteurs intelligents.' }, { id: 'these2', title: 'Thèse en IA Embarquée', img: images.img4, desc: 'Optimisation pour les appareils basse consommation.' }].map((item) => (
-                                    <div key={item.id} onClick={() => onToggleItem(item.id)} className="flex items-center justify-between p-3 rounded-[12px] border border-gray-100 hover:border-[#167ABC] cursor-pointer transition-all bg-[#FAFAFA]">
+                                    <div key={item.id} onClick={() => onToggleItem(item.id)} className="flex items-center justify-between p-3 rounded-[12px] border border-gray-100 hover:border-blue-600 cursor-pointer transition-all bg-[#FAFAFA]">
                                         <div className="flex items-center gap-3 min-w-0 flex-1">
                                             <img src={item.img} alt={item.title} className="w-[45px] h-[45px] rounded-lg object-cover flex-shrink-0" />
                                             <div className="flex flex-col min-w-0 pr-2">
@@ -701,7 +707,7 @@ const PartnershipTypeSelector = ({ selected, onToggle, activeTab, setActiveTab, 
                                                 <span className="text-gray-400 text-[12px] mt-0.5 truncate">{item.desc}</span>
                                             </div>
                                         </div>
-                                        <div className={`flex-shrink-0 w-[22px] h-[22px] rounded-md border-2 flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-[#167ABC] border-[#167ABC]' : 'border-gray-200'}`}>
+                                        <div className={`flex-shrink-0 w-[22px] h-[22px] rounded-md border-2 flex items-center justify-center transition-colors ${selectedItems?.includes(item.id) ? 'bg-blue-600 border-blue-600' : 'border-gray-200'}`}>
                                             {selectedItems?.includes(item.id) && <svg width="12" height="10" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                                         </div>
                                     </div>
@@ -720,7 +726,7 @@ const SelectField = ({ label, value, onChange, options }) => (
         <label className="text-gray-800 text-sm font-bold">{label}</label>
         <div className="relative">
             <select value={value} onChange={onChange}
-                className="w-full appearance-none h-[42px] px-3 bg-white rounded-xl border border-gray-200 outline-none text-gray-700 text-sm focus:border-[#167ABC] transition-all cursor-pointer">
+                className="w-full appearance-none h-[42px] px-3 bg-white rounded-xl border border-gray-200 outline-none text-gray-700 text-sm focus:border-blue-600 transition-all cursor-pointer">
                 {options.map(opt => <option key={opt}>{opt}</option>)}
             </select>
             <ChevronIcon />
@@ -732,8 +738,8 @@ const AttributeList = ({ attrs, selected, onToggle }) => (
     <div className="flex flex-col gap-1.5">
         {attrs.map(attr => (
             <div key={attr} onClick={() => onToggle(attr)} className="flex items-center gap-2 cursor-pointer py-0.5">
-                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${selected.includes(attr) ? 'bg-[#D9EAF5] border-[#167ABC]' : 'border-gray-200'}`}>
-                    {selected.includes(attr) && <div className="w-2 h-2 rounded-full bg-[#167ABC]" />}
+                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${selected.includes(attr) ? 'bg-blue-50 border-blue-600' : 'border-gray-200'}`}>
+                    {selected.includes(attr) && <div className="w-2 h-2 rounded-full bg-blue-600" />}
                 </div>
                 <span className="text-gray-700 text-[13px]">{attr}</span>
             </div>
@@ -743,16 +749,16 @@ const AttributeList = ({ attrs, selected, onToggle }) => (
 
 const InfoIcon = () => (
     <svg width="16" height="16" viewBox="0 0 17 17" fill="none" className="flex-shrink-0">
-        <circle cx="8.5" cy="8.5" r="7" stroke="#167ABC" strokeWidth="1.5" />
-        <path d="M8.5 12V7.8" stroke="#167ABC" strokeWidth="1.5" strokeLinecap="round" />
-        <circle cx="8.5" cy="5.8" r="0.7" fill="#167ABC" />
+        <circle cx="8.5" cy="8.5" r="7" stroke="currentColor" className="text-blue-600" strokeWidth="1.5" />
+        <path d="M8.5 12V7.8" stroke="currentColor" className="text-blue-600" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="8.5" cy="5.8" r="0.7" fill="currentColor" className="text-blue-600" />
     </svg>
 );
 
 const ChevronIcon = () => (
     <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
         <svg width="18" height="18" viewBox="0 0 23 23" fill="none">
-            <path d="M19.09 8.58L12.84 14.83a1.9 1.9 0 0 1-2.69 0L3.91 8.58" stroke="#167ABC" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M19.09 8.58L12.84 14.83a1.9 1.9 0 0 1-2.69 0L3.91 8.58" stroke="currentColor" className="text-blue-600" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     </div>
 );
@@ -760,7 +766,7 @@ const ChevronIcon = () => (
 const AccordionChevronIcon = ({ expand }) => (
     <div className="flex items-center justify-center ml-2 pointer-events-none">
         <svg width="18" height="18" viewBox="0 0 23 23" fill="none" className={`transition-transform duration-200 ${expand ? 'rotate-180' : ''}`}>
-            <path d="M19.09 8.58L12.84 14.83a1.9 1.9 0 0 1-2.69 0L3.91 8.58" stroke="#167ABC" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M19.09 8.58L12.84 14.83a1.9 1.9 0 0 1-2.69 0L3.91 8.58" stroke="currentColor" className="text-blue-600" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     </div>
 );

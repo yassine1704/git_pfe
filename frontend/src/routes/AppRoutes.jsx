@@ -32,11 +32,13 @@ import AjoutArticle from "../pages/SuperAdmin/articles/articleForm";
 import ArticlesList from "../pages/SuperAdmin/articles/ArticlesList";
 import EditArticle from "../pages/SuperAdmin/articles/EditArticle";
 import ListEvenement from "../pages/SuperAdmin/evenement/ListEvenement";
+import GererUtilisateurs from "../pages/SuperAdmin/GererUtilisateurs/GererUtilisateurs";
 import Achat from "../pages/Achat/achat";
 import Qualite from "../pages/Qualite/qualite.jsx";
 import Logistique from "../pages/Logistique/logistique.jsx";
 import Marketing from "../pages/Marketing/Marketing";
 import Profile from "../pages/Profile/Profile";
+import Chat from "../pages/Chat/Chat";
 
 
 // ✅ RoleProtectedRoute Component
@@ -78,7 +80,7 @@ function AppRoutes() {
           }
         >
           <Route element={<MainLayout />}>
-            {/* Super admin & Admin specific routes */}
+            {/* Super admin & Admin shared routes */}
             <Route element={<RoleProtectedRoute allowedRoles={['admin', 'super admin']} />}>
               <Route path="Dashboard-super-admin" element={<DashboardSuperAdmin />} />
               <Route path="Dashboard-admin" element={<DashboardAdmin />} />
@@ -86,6 +88,11 @@ function AppRoutes() {
               <Route path="list-article" element={<ArticlesList />} />
               <Route path="/article/edit/:id" element={<EditArticle />} />
               <Route path="List-Evenement" element={<ListEvenement />} />
+            </Route>
+
+            {/* Super admin ONLY routes */}
+            <Route element={<RoleProtectedRoute allowedRoles={['super admin']} />}>
+              <Route path="super-admin/users" element={<GererUtilisateurs />} />
             </Route>
 
             {/* Joueur specific routes (Decision making & gameplay) */}
@@ -113,10 +120,13 @@ function AppRoutes() {
               <Route path="achat" element={<Achat />} />
               <Route path="qualite" element={<Qualite />} />
               <Route path="logistique" element={<Logistique />} />
-              <Route path="profile" element={<Profile />} />
               <Route path="Calendrier-Evenement" element={<CalendrierEvenement />} />
               <Route path="Calculator" element={<Calculator />} />
+              <Route path="chat" element={<Chat />} />
             </Route>
+
+            {/* Route Profile accessible à tous les rôles authentifiés */}
+            <Route path="profile" element={<Profile />} />
 
             {/* Default redirect based on role */}
             <Route index element={<Navigate to="Dashboards" replace />} />

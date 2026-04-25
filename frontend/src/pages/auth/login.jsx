@@ -44,6 +44,12 @@ function Login() {
                     sessionStorage.setItem("user", JSON.stringify(user));
                 }
 
+                // ✅ Première connexion → forcer le changement de mot de passe
+                if (user.premiereConnexion) {
+                    navigate("/profile", { state: { premiereConnexion: true } });
+                    return;
+                }
+
                 // ✅ Redirect based on role
                 if (user.role === "admin" || user.role === "super admin") {
                     navigate("/Dashboard-super-admin");
@@ -157,13 +163,10 @@ function Login() {
                     </div>
 
                     <p className="text-center mt-4 text-sm text-gray-600 dark:text-slate-400 transition-colors">
-                        Need to create an account?{" "}
-                        <button
-                            onClick={() => navigate("/register")}
-                            className="text-[#9B924B] dark:text-yellow-500/90 font-semibold hover:underline"
-                        >
-                            Sign Up
-                        </button>
+                        Vous n'avez pas encore de compte ?{" "}
+                        <span className="text-gray-400 dark:text-slate-600 font-semibold cursor-not-allowed">
+                            Contactez votre administrateur
+                        </span>
                     </p>
 
 

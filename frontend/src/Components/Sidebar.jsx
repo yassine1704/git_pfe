@@ -17,18 +17,18 @@ import ArrowDown from '../assets/icons/arrow-down.png';
 import Bill from '../assets/icons/Bill.png';
 import Tuning from '../assets/icons/solar_tuning-2-linear.png';
 
-import { 
-  ProductionIcon, 
-  RHIcon, 
-  QualiteIcon, 
-  RDIcon, 
-  LogistiqueIcon, 
-  AchatIcon, 
-  ComptabiliteIcon, 
-  MarketingIcon, 
+import {
+  ProductionIcon,
+  RHIcon,
+  QualiteIcon,
+  RDIcon,
+  LogistiqueIcon,
+  AchatIcon,
+  ComptabiliteIcon,
+  MarketingIcon,
   DirectionCommercialeIcon,
   BourseIcon,
-  BankIcon 
+  BankIcon
 } from './ModuleIcons';
 
 function Sidebar({ isMobileOpen, setIsMobileOpen }) {
@@ -82,15 +82,28 @@ function Sidebar({ isMobileOpen, setIsMobileOpen }) {
     { name: 'Chat', icon: Chat, path: '/chat' },
   ];
 
-  const adminItems = [
-    { name: 'Dashboard super admin', icon: Widget, path: '/Dashboard-super-admin' },
-    { name: 'Marketing', icon: MarketingIcon, path: '/marketing' },
-    { name: 'Add article', icon: Widget, path: '/add-article' },
-    { name: 'List article', icon: Widget, path: '/list-article' },
-    { name: 'List evenement', icon: Widget, path: '/List-Evenement' },
+  const superAdminItems = [
+    { name: 'Dashboard', icon: Widget, path: '/Dashboard-super-admin' },
+    { name: 'Gérer utilisateurs', icon: Bill, path: '/super-admin/users' },
+    { name: 'Ajouter article', icon: Widget, path: '/add-article' },
+    { name: 'Liste articles', icon: Widget, path: '/list-article' },
+    { name: 'Événements', icon: Widget, path: '/List-Evenement' },
   ];
 
-  const menuItems = (user?.role === 'admin' || user?.role === 'super admin') ? adminItems : joueurItems;
+  const adminItems = [
+    { name: 'Dashboard', icon: Widget, path: '/Dashboard-super-admin' },
+    { name: 'Marketing', icon: MarketingIcon, path: '/marketing' },
+    { name: 'Ajouter article', icon: Widget, path: '/add-article' },
+    { name: 'Liste articles', icon: Widget, path: '/list-article' },
+    { name: 'Événements', icon: Widget, path: '/List-Evenement' },
+  ];
+
+  const menuItems =
+    user?.role === 'super admin'
+      ? superAdminItems
+      : user?.role === 'admin'
+        ? adminItems
+        : joueurItems;
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -199,14 +212,14 @@ function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                                 src={child.icon}
                                 alt={child.name}
                                 className="w-4 h-4 flex-shrink-0"
-                                style={{ 
-                                  filter: 'brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(1452%) hue-rotate(190deg) brightness(95%) contrast(93%)' 
+                                style={{
+                                  filter: 'brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(1452%) hue-rotate(190deg) brightness(95%) contrast(93%)'
                                 }}
                               />
                             ) : (
-                              <child.icon 
-                                className="w-4 h-4 flex-shrink-0" 
-                                style={{ 
+                              <child.icon
+                                className="w-4 h-4 flex-shrink-0"
+                                style={{
                                   color: '#1E5C8F'
                                 }}
                               />
@@ -239,7 +252,7 @@ function Sidebar({ isMobileOpen, setIsMobileOpen }) {
                     className={`w-5 h-5 flex-shrink-0 transition ${isActive ? '' : 'brightness-0 opacity-70 dark:opacity-50 dark:invert'}`}
                   />
                 ) : (
-                  <item.icon 
+                  <item.icon
                     className={`w-5 h-5 flex-shrink-0 transition ${isActive ? 'text-[#746D38] dark:text-[#E2E8F0]' : 'text-black dark:text-[#8B95A5]'}`}
                   />
                 )}

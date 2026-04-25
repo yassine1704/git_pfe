@@ -177,7 +177,7 @@ const PartnershipList = () => {
                         <div className="flex flex-col gap-2">
                             <div className="text-gray-700 text-sm font-medium">Pertinence</div>
                             <div className="flex gap-1">
-                                {[1,2,3,4,5].map(i => (
+                                {[1, 2, 3, 4, 5].map(i => (
                                     <svg key={i} width="22" height="22" viewBox="0 0 24 24" fill="none">
                                         <path d="M9.15 5.41c1.27-2.27 1.9-3.41 2.85-3.41s1.58 1.14 2.85 3.41l.33.59c.36.64.54.96.82 1.18.28.21.63.29 1.33.45l.64.14c2.46.56 3.69.84 3.98 1.78.3.94-.54 1.92-2.22 3.88l-.43.51c-.48.55-.72.83-.83 1.18-.1.34-.07.72 0 1.46l.07.68c.25 2.61.38 3.92-.39 4.5-.76.58-1.91.05-4.21-1.01l-.6-.27c-.65-.3-1-.45-1.33-.45s-.68.15-1.33.45l-.6.27c-2.3 1.06-3.45 1.59-4.21 1.01-.77-.58-.64-1.89-.39-4.5l.07-.68c.07-.74.1-1.12 0-1.46-.1-.34-.34-.62-.82-1.18l-.43-.51c-1.68-1.96-2.52-2.94-2.22-3.88.29-.94 1.52-1.22 3.98-1.78l.64-.14c.7-.16 1.05-.24 1.33-.45.28-.22.46-.54.82-1.18l.33-.59z"
                                             fill={i <= 3 ? "#746D38" : "#E4E4E7"} />
@@ -240,8 +240,8 @@ const ProjectGrid = ({ projects, selected, onSelect }) => (
                     <img src={p.img} alt={p.name} className="w-full h-full object-cover" />
                     <div className="absolute top-2 right-2">
                         {selected === p.name
-                            ? <div className="w-5 h-5 rounded-full bg-white border-2 border-[#746D38] flex items-center justify-center"><div className="w-2.5 h-2.5 rounded-full bg-[#746D38]"/></div>
-                            : <div className="w-5 h-5 rounded-full bg-gray-100 border border-gray-300"/>}
+                            ? <div className="w-5 h-5 rounded-full bg-white border-2 border-[#746D38] flex items-center justify-center"><div className="w-2.5 h-2.5 rounded-full bg-[#746D38]" /></div>
+                            : <div className="w-5 h-5 rounded-full bg-gray-100 border border-gray-300" />}
                     </div>
                 </div>
                 <div className="text-gray-900 text-sm font-bold line-clamp-1">{p.name}</div>

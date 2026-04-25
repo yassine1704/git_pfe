@@ -1,5 +1,5 @@
 .marketing-dashboard {
-  min-height: 100vh; 
+  min-height: 100vh;
   background-color: #f5f5f5;
   padding: 20px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
@@ -8,85 +8,143 @@
 }
 
 .dashboard-container {
+  width: 100%;
   max-width: 1708px;
   margin: 0 auto;
   background-color: #CDE3F2;
   border-radius: 14px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 30px;
+  padding: 15px;
+}
+
+@media (min-width: 640px) {
+  .dashboard-container {
+    padding: 30px;
+  }
 }
 
 /* Header Styles */
 .dashboard-header {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+@media (min-width: 768px) {
+  .dashboard-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
 }
 
 .dashboard-header h1 {
   font-weight: 700;
-  font-size: 31px;
-  line-height: 31.8px;
-  letter-spacing: 0%;
-  vertical-align: middle;
+  font-size: 24px;
   color: black;
   margin: 0;
 }
 
+@media (min-width: 768px) {
+  .dashboard-header h1 {
+    font-size: 31px;
+  }
+}
+
 .dashboard-content-frame {
   border-radius: 14px;
-  padding: 12px;
-  gap: 25px;
+  padding: 10px;
+  gap: 15px;
   background-color: #FAFAFA;
-  opacity: 1;
   display: flex;
   flex-direction: column;
-  margin-bottom: 30px; /* Space before action buttons */
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  .dashboard-content-frame {
+    padding: 20px;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
 }
 
 /* Branding Section */
-
 .branding-section {
-  margin-bottom: 30px;
-  display: flex; /* Add flex to create 2 columns */
-  gap: 30px; /* Space between columns */
-  align-items: flex-start;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+@media (min-width: 1024px) {
+  .branding-section {
+    flex-direction: row;
+    margin-bottom: 30px;
+    gap: 30px;
+  }
 }
 
 .branding-header {
-  flex: 0 0 400px; /* Fixed width for left column with label */
-  margin-bottom: 0; 
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .branding-header {
+    flex: 0 0 300px;
+  }
 }
 
 .branding-label {
   width: 100%;
-  margin-bottom: 16px;
-  display: block;
   background-color: #C2B65E;
   color: white;
   padding: 8px 20px;
-  border-radius: 14px; 
-  font-size: 18px;
+  border-radius: 14px;
+  font-size: 16px;
   font-weight: 600;
-  height: 48px; 
+  height: 48px;
   text-align: center;
-  margin-bottom: 0;
   box-sizing: border-box;
   line-height: 32px;
-} 
+}
+
+@media (min-width: 768px) {
+  .branding-label {
+    font-size: 18px;
+  }
+}
 
 .branding-content {
-  flex: 1; /* Right column takes remaining space */
+  width: 100%;
   display: flex;
-  gap: 30px;
-  align-items: flex-start;
-  border-bottom: 1px solid #C2B65E; 
+  flex-direction: column;
+  gap: 20px;
+  border-bottom: 1px solid #C2B65E;
   padding-bottom: 20px;
-  padding-left: 30px;
-  padding-right: 30px;
+}
+
+@media (min-width: 768px) {
+  .branding-content {
+    flex-direction: row;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .branding-content {
+    flex: 1;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
 }
 
 .brand-input-group {
   flex: 1;
-  max-width: 500px; 
+  max-width: 500px;
   min-width: 200px;
 }
 
@@ -94,12 +152,12 @@
   display: block;
   margin-bottom: 8px;
   font-weight: 500;
-  color: #333; 
+  color: #333;
   font-size: 14px;
 }
 
 .brand-input {
-  width: 100%; 
+  width: 100%;
   padding: 12px 16px;
   border: 1.54px solid #E4E4E7;
   border-radius: 6px;
@@ -109,7 +167,7 @@
 
 .brand-input:focus {
   outline: none;
-  border-color: #2196F3;
+  border-color: var(--colors-base-primary);
 }
 
 .logo-upload-group {
@@ -125,7 +183,7 @@
 }
 
 .logo-upload-area {
-  max-width: 180px; 
+  max-width: 180px;
   height: 100px;
   border: 1.54px solid #E4E4E7;
   border-radius: 8px;
@@ -137,7 +195,7 @@
 }
 
 .logo-upload-area:hover {
-  border-color: #2196F3;
+  border-color: var(--colors-base-primary);
   background-color: #f0f8ff;
 }
 
@@ -147,7 +205,7 @@
 }
 
 .logo-upload-area:hover .upload-icon {
-  color: #2196F3;
+  color: var(--colors-base-primary);
 }
 
 .upload-placeholder {
@@ -181,6 +239,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -248,14 +307,14 @@
 }
 
 .btn-confirm {
-  background-color: #167ABC;
+  background-color: var(--colors-base-primary);
   color: white;
   font-size: 16px;
 }
 
 .btn-confirm:hover {
-  background-color: #1976d2;
-  border-color: #1976d2;
+  background-color: var(--colors-base-primary-hover);
+  border-color: var(--colors-base-primary-hover);
 }
 
 /* Organization View Styles */
@@ -274,7 +333,7 @@
 
 .btn-back-dashboard {
   padding: 12px 24px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, var(--colors-base-primary) 0%, var(--colors-base-primary-hover) 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -288,9 +347,9 @@
 }
 
 .btn-back-dashboard:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: linear-gradient(135deg, var(--colors-base-primary-hover) 0%, #0f5a8a 100%);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(22, 122, 188, 0.3);
 }
 
 /* Admin Buttonnn */
@@ -326,7 +385,7 @@
 
 .org-structure-btn {
   padding: 12px 20px;
-  background-color: #2196F3;
+  background-color: var(--colors-base-primary);
   color: white;
   border: none;
   border-radius: 14px;
@@ -343,7 +402,7 @@
 
 .org-structure-btn:hover {
   transform: translateY(-2px);
-  background-color: #1976d2;
+  background-color: var(--colors-base-primary-hover);
   /* box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);} */
 }
 
@@ -352,30 +411,30 @@
   .marketing-dashboard {
     padding: 10px;
   }
-  
+
   .dashboard-container {
     padding: 20px;
   }
-  
+
   .budget-selector {
     flex-direction: column;
   }
-  
+
   .branding-content {
     flex-direction: column;
     gap: 20px;
     align-items: stretch;
   }
-  
+
   .logo-upload-area {
     width: 100%;
     max-width: 200px;
   }
-  
+
   .action-buttons {
     flex-direction: column;
   }
-  
+
   .btn-cancel,
   .btn-confirm {
     width: 100%;

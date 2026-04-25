@@ -22,8 +22,8 @@
   padding: 15px 20px;
   border: none;
   border-radius: 14px;
-  background-color: #CDE3F2;
-  color: #167ABC;
+  background-color: #e0f2fe;
+  color: var(--colors-base-primary);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -35,19 +35,19 @@
 }
 
 .campaign-type-btn:hover {
-  border-color: #2196F3;
-  background-color: #bbdefb;
+  border-color: var(--colors-base-primary);
+  background-color: #bae6fd;
 }
 
 .campaign-type-btn:focus {
   outline: none;
-  border-color: #2196F3;
-  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+  border-color: var(--colors-base-primary);
+  box-shadow: 0 0 0 2px var(--colors-base-primary-ring);
 }
 
 .campaign-type-btn.expanded {
-  border-color: #2196F3;
-  background-color: #bbdefb;
+  border-color: var(--colors-base-primary);
+  background-color: #bae6fd;
   font-weight: 600;
 }
 
@@ -59,7 +59,7 @@
 .campaign-type-arrow {
   font-size: 14px;
   transition: transform 0.3s ease;
-  color: #1976d2;
+  color: var(--colors-base-primary-hover);
   font-weight: bold;
 }
 

@@ -29,7 +29,7 @@ export const registerUser = async (req, res) => {
         const token = jwt.sign(
             { id: newUser._id, role: newUser.role },
             process.env.JWT_SECRET,
-            { expiresIn: "1h" }
+            { expiresIn: "7d" }
         );
 
         res.status(201).json({
@@ -58,10 +58,15 @@ export const loginUser = async (req, res) => {
         const user = await Users.findOne({ email: req.body.email }).select("+password");
         if (!user) return res.status(401).json({ message: "Email ou mot de passe incorrect" });
 
+        // Bloquer les comptes désactivés
+        if (user.actif === false) {
+            return res.status(403).json({ message: "Votre compte a été désactivé. Contactez l'administrateur." });
+        }
+
         const validPassword = await bcrypt.compare(req.body.password, user.password);
         if (!validPassword) return res.status(401).json({ message: "Email ou mot de passe incorrect" });
 
-        const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "1h" });
+        const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
         let avatarUrl = null;
         if (user.avatar && user.avatar.data) {
@@ -80,6 +85,8 @@ export const loginUser = async (req, res) => {
                 age: user.age,
                 genre: user.genre,
                 role: user.role,
+                actif: user.actif,
+                premiereConnexion: user.premiereConnexion,
                 avatarUrl: avatarUrl
             },
         });
@@ -140,6 +147,8 @@ export const updatePassword = async (req, res) => {
 
         const salt = await bcrypt.genSalt(10);
         user.password = await bcrypt.hash(newPassword, salt);
+        // Marquer que la première connexion est terminée
+        user.premiereConnexion = false;
         await user.save();
 
         res.status(200).json({ success: true, message: "Mot de passe mis à jour avec succès" });

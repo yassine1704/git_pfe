@@ -64,8 +64,8 @@ const RDDecision = () => {
     }, [kpiRawData, allChartData, adviceItems, activeFilter, loading]);
 
     return (
-        <div className="min-h-screen bg-transparent flex flex-col p-6">
-            <div className="flex-grow">
+        <div className="min-h-screen bg-transparent flex flex-col overflow-x-hidden font-['Inter']">
+            <div className="flex-grow p-2 sm:p-4 lg:p-6">
                 <div className="max-w-[1500px] mx-auto space-y-8">
                     {/* Top Section - Dashboard */}
                     <Dashboard {...dashboardData} />
@@ -76,11 +76,11 @@ const RDDecision = () => {
                     </div>
 
                     {/* Bottom Section - Décisions + Partenariats */}
-                    <div className="flex flex-col xl:flex-row gap-8 items-stretch pb-8">
-                        <div className="w-full xl:w-[60%]">
+                    <div className="grid grid-cols-1 xl:grid-cols-5 gap-8 items-stretch">
+                        <div className="xl:col-span-3">
                             <RDDecisions />
                         </div>
-                        <div className="w-full xl:w-[40%] flex">
+                        <div className="xl:col-span-2">
                             <PartnershipList />
                         </div>
                     </div>
@@ -88,11 +88,13 @@ const RDDecision = () => {
             </div>
 
             {/* Footer Tutorial Button */}
-            <div
-                className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 pb-4"
-                onClick={() => setIsTutorielOpen(true)}
-            >
-                <TutorielRD />
+            <div className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6 mb-24">
+                <div
+                    onClick={() => setIsTutorielOpen(true)}
+                    className="cursor-pointer"
+                >
+                    <TutorielRD />
+                </div>
             </div>
 
             <TutorielRDModal
@@ -109,5 +111,6 @@ const RDDecision = () => {
         </div>
     );
 };
+
 
 export default RDDecision;

@@ -240,16 +240,16 @@ const UpdateEvent = ({ event: eventToEdit, existingImpacts, onSuccess, onCancel 
   };
 
   return (
-    <div className="min-h-screen bg-white py-8 absolute top-10 left-72 right-0">
-      <div className="px-4 lg:px-8 mx-auto">
+    <div className="min-h-screen bg-white py-8 w-full md:pl-72">
+      <div className="px-4 lg:px-8 mx-auto w-full">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-[#2C3E50] p-4 rounded-lg shadow-lg mb-6 flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-white">
+          <div className="bg-[#2C3E50] p-4 rounded-lg shadow-lg mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <h1 className="text-xl sm:text-2xl font-bold text-white text-center sm:text-left">
               Modifier l'événement
             </h1>
             <button
               onClick={handleCancel}
-              className="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors duration-200"
+              className="w-full sm:w-auto px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors duration-200"
             >
               Retour à la liste
             </button>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import NumericStepper from './NumericStepper';
 
-/* ─── SVG Icon Components ─── */
+/* ------------------ SVG Icon Components ------------------ */
 const SwapIcon = () => (
     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="32" height="32" rx="8" fill="#F3F0DF" />
@@ -33,35 +33,7 @@ const ChevronDownGold = () => (
 
 const ChevronDownBlue = () => (
     <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19.0902 8.57715L12.8418 14.8255C12.1039 15.5634 10.8964 15.5634 10.1585 14.8255L3.91016 8.57715" stroke="#4494C9" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-);
-
-const MinusIconGold = () => (
-    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14.3743 12.2186C14.7713 12.2186 15.0931 11.8968 15.0931 11.4998C15.0931 11.1029 14.7713 10.7811 14.3743 10.7811H8.62435C8.22739 10.7811 7.9056 11.1029 7.9056 11.4998C7.9056 11.8968 8.22739 12.2186 8.62435 12.2186H14.3743Z" fill="#C2B65E" stroke="#C2B65E" strokeWidth="0.29" strokeLinecap="round" />
-        <path fillRule="evenodd" clipRule="evenodd" d="M11.5543 1.19775H11.4444C9.23216 1.19774 7.49849 1.19773 6.14582 1.37959C4.76128 1.56574 3.66876 1.95419 2.81123 2.81172C1.9537 3.66924 1.56525 4.76177 1.37911 6.14631C1.19724 7.49898 1.19725 9.23263 1.19727 11.4448V11.5548C1.19725 13.767 1.19724 15.5007 1.37911 16.8534C1.56525 18.2379 1.9537 19.3304 2.81123 20.188C3.66876 21.0455 4.76128 21.4339 6.14582 21.6201C7.49849 21.8019 9.23215 21.8019 11.4444 21.8019H11.5543C13.7665 21.8019 15.5002 21.8019 16.8529 21.6201C18.2374 21.4339 19.3299 21.0455 20.1875 20.188C21.045 19.3304 21.4334 18.2379 21.6196 16.8534C21.8015 15.5007 21.8014 13.767 21.8014 11.5548V11.4449C21.8014 9.23264 21.8015 7.49898 21.6196 6.14631C21.4334 4.76177 21.045 3.66924 20.1875 2.81172C19.3299 1.95419 18.2374 1.56574 16.8529 1.37959C15.5002 1.19773 13.7665 1.19774 11.5543 1.19775ZM3.8277 3.82818C4.37362 3.28226 5.11222 2.96899 6.33736 2.80428C7.58317 2.63678 9.22022 2.63525 11.4993 2.63525C13.7785 2.63525 15.4155 2.63678 16.6613 2.80428C17.8865 2.96899 18.6251 3.28226 19.171 3.82818C19.7169 4.3741 20.0302 5.11271 20.1949 6.33785C20.3624 7.58366 20.3639 9.2207 20.3639 11.4998C20.3639 13.779 20.3624 15.416 20.1949 16.6618C20.0302 17.887 19.7169 18.6256 19.171 19.1715C18.6251 19.7174 17.8865 20.0307 16.6613 20.1954C15.4155 20.3629 13.7785 20.3644 11.4993 20.3644C9.22022 20.3644 7.58317 20.3629 6.33736 20.1954C5.11222 20.0307 4.37362 19.7174 3.8277 19.1715C3.28178 18.6256 2.9685 17.887 2.80379 16.6618C2.63629 15.416 2.63477 13.779 2.63477 11.4998C2.63477 9.2207 2.63629 7.58366 2.80379 6.33785C2.9685 5.11271 3.28178 4.3741 3.8277 3.82818Z" fill="#C2B65E" stroke="#C2B65E" strokeWidth="0.29" strokeLinecap="round" />
-    </svg>
-);
-
-const PlusIconGold = () => (
-    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.2181 8.62484C12.2181 8.22788 11.8963 7.90609 11.4993 7.90609C11.1024 7.90609 10.7806 8.22788 10.7806 8.62484L10.7806 10.7811H8.62435C8.22739 10.7811 7.9056 11.1029 7.9056 11.4999C7.9056 11.8968 8.22739 12.2186 8.62435 12.2186H10.7806V14.3748C10.7806 14.7718 11.1024 15.0936 11.4993 15.0936C11.8963 15.0936 12.2181 14.7718 12.2181 14.3748L12.2181 12.2186H14.3743C14.7713 12.2186 15.0931 11.8968 15.0931 11.4999C15.0931 11.1029 14.7713 10.7811 14.3743 10.7811H12.2181V8.62484Z" fill="#C2B65E" stroke="#C2B65E" strokeWidth="0.29" strokeLinecap="round" />
-        <path fillRule="evenodd" clipRule="evenodd" d="M11.5543 1.19775H11.4444C9.23216 1.19774 7.49849 1.19773 6.14582 1.37959C4.76128 1.56574 3.66876 1.95419 2.81123 2.81172C1.9537 3.66924 1.56525 4.76177 1.37911 6.14631C1.19724 7.49898 1.19725 9.23263 1.19727 11.4448V11.5548C1.19725 13.767 1.19724 15.5007 1.37911 16.8534C1.56525 18.2379 1.9537 19.3304 2.81123 20.188C3.66876 21.0455 4.76128 21.4339 6.14582 21.6201C7.49849 21.8019 9.23215 21.8019 11.4444 21.8019H11.5543C13.7665 21.8019 15.5002 21.8019 16.8529 21.6201C18.2374 21.4339 19.3299 21.0455 20.1875 20.188C21.045 19.3304 21.4334 18.2379 21.6196 16.8534C21.8015 15.5007 21.8014 13.767 21.8014 11.5548V11.4449C21.8014 9.23264 21.8015 7.49898 21.6196 6.14631C21.4334 4.76177 21.045 3.66924 20.1875 2.81172C19.3299 1.95419 18.2374 1.56574 16.8529 1.37959C15.5002 1.19773 13.7665 1.19774 11.5543 1.19775ZM3.8277 3.82818C4.37362 3.28226 5.11222 2.96899 6.33736 2.80428C7.58317 2.63678 9.22022 2.63525 11.4993 2.63525C13.7785 2.63525 15.4155 2.63678 16.6613 2.80428C17.8865 2.96899 18.6251 3.28226 19.171 3.82818C19.7169 4.3741 20.0302 5.11271 20.1949 6.33785C20.3624 7.58366 20.3639 9.2207 20.3639 11.4998C20.3639 13.779 20.3624 15.416 20.1949 16.6618C20.0302 17.887 19.7169 18.6256 19.171 19.1715C18.6251 19.7174 17.8865 20.0307 16.6613 20.1954C15.4155 20.3629 13.7785 20.3644 11.4993 20.3644C9.22022 20.3644 7.58317 20.3629 6.33736 20.1954C5.11222 20.0307 4.37362 19.7174 3.8277 19.1715C3.28178 18.6256 2.9685 17.887 2.80379 16.6618C2.63629 15.416 2.63477 13.779 2.63477 11.4998C2.63477 9.2207 2.63629 7.58366 2.80379 6.33785C2.9685 5.11271 3.28178 4.3741 3.8277 3.82818Z" fill="#C2B65E" stroke="#C2B65E" strokeWidth="0.29" strokeLinecap="round" />
-    </svg>
-);
-
-const MinusIconBlue = () => (
-    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14.3743 12.2186C14.7713 12.2186 15.0931 11.8968 15.0931 11.4998C15.0931 11.1029 14.7713 10.7811 14.3743 10.7811H8.62435C8.22739 10.7811 7.9056 11.1029 7.9056 11.4998C7.9056 11.8968 8.22739 12.2186 8.62435 12.2186H14.3743Z" fill="#4494C9" stroke="#4494C9" strokeWidth="0.29" strokeLinecap="round" />
-        <path fillRule="evenodd" clipRule="evenodd" d="M11.5543 1.19775H11.4444C9.23216 1.19774 7.49849 1.19773 6.14582 1.37959C4.76128 1.56574 3.66876 1.95419 2.81123 2.81172C1.9537 3.66924 1.56525 4.76177 1.37911 6.14631C1.19724 7.49898 1.19725 9.23263 1.19727 11.4448V11.5548C1.19725 13.767 1.19724 15.5007 1.37911 16.8534C1.56525 18.2379 1.9537 19.3304 2.81123 20.188C3.66876 21.0455 4.76128 21.4339 6.14582 21.6201C7.49849 21.8019 9.23215 21.8019 11.4444 21.8019H11.5543C13.7665 21.8019 15.5002 21.8019 16.8529 21.6201C18.2374 21.4339 19.3299 21.0455 20.1875 20.188C21.045 19.3304 21.4334 18.2379 21.6196 16.8534C21.8015 15.5007 21.8014 13.767 21.8014 11.5548V11.4449C21.8014 9.23264 21.8015 7.49898 21.6196 6.14631C21.4334 4.76177 21.045 3.66924 20.1875 2.81172C19.3299 1.95419 18.2374 1.56574 16.8529 1.37959C15.5002 1.19773 13.7665 1.19774 11.5543 1.19775ZM3.8277 3.82818C4.37362 3.28226 5.11222 2.96899 6.33736 2.80428C7.58317 2.63678 9.22022 2.63525 11.4993 2.63525C13.7785 2.63525 15.4155 2.63678 16.6613 2.80428C17.8865 2.96899 18.6251 3.28226 19.171 3.82818C19.7169 4.3741 20.0302 5.11271 20.1949 6.33785C20.3624 7.58366 20.3639 9.2207 20.3639 11.4998C20.3639 13.779 20.3624 15.416 20.1949 16.6618C20.0302 17.887 19.7169 18.6256 19.171 19.1715C18.6251 19.7174 17.8865 20.0307 16.6613 20.1954C15.4155 20.3629 13.7785 20.3644 11.4993 20.3644C9.22022 20.3644 7.58317 20.3629 6.33736 20.1954C5.11222 20.0307 4.37362 19.7174 3.8277 19.1715C3.28178 18.6256 2.9685 17.887 2.80379 16.6618C2.63629 15.416 2.63477 13.779 2.63477 11.4998C2.63477 9.2207 2.63629 7.58366 2.80379 6.33785C2.9685 5.11271 3.28178 4.3741 3.8277 3.82818Z" fill="#4494C9" stroke="#4494C9" strokeWidth="0.29" strokeLinecap="round" />
-    </svg>
-);
-
-const PlusIconBlue = () => (
-    <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.2181 8.62484C12.2181 8.22788 11.8963 7.90609 11.4993 7.90609C11.1024 7.90609 10.7806 8.22788 10.7806 8.62484L10.7806 10.7811H8.62435C8.22739 10.7811 7.9056 11.1029 7.9056 11.4999C7.9056 11.8968 8.22739 12.2186 8.62435 12.2186H10.7806V14.3748C10.7806 14.7718 11.1024 15.0936 11.4993 15.0936C11.8963 15.0936 12.2181 14.7718 12.2181 14.3748L12.2181 12.2186H14.3743C14.7713 12.2186 15.0931 11.8968 15.0931 11.4999C15.0931 11.1029 14.7713 10.7811 14.3743 10.7811H12.2181V8.62484Z" fill="#4494C9" stroke="#4494C9" strokeWidth="0.29" strokeLinecap="round" />
-        <path fillRule="evenodd" clipRule="evenodd" d="M11.5543 1.19775H11.4444C9.23216 1.19774 7.49849 1.19773 6.14582 1.37959C4.76128 1.56574 3.66876 1.95419 2.81123 2.81172C1.9537 3.66924 1.56525 4.76177 1.37911 6.14631C1.19724 7.49898 1.19725 9.23263 1.19727 11.4448V11.5548C1.19725 13.767 1.19724 15.5007 1.37911 16.8534C1.56525 18.2379 1.9537 19.3304 2.81123 20.188C3.66876 21.0455 4.76128 21.4339 6.14582 21.6201C7.49849 21.8019 9.23215 21.8019 11.4444 21.8019H11.5543C13.7665 21.8019 15.5002 21.8019 16.8529 21.6201C18.2374 21.4339 19.3299 21.0455 20.1875 20.188C21.045 19.3304 21.4334 18.2379 21.6196 16.8534C21.8015 15.5007 21.8014 13.767 21.8014 11.5548V11.4449C21.8014 9.23264 21.8015 7.49898 21.6196 6.14631C21.4334 4.76177 21.045 3.66924 20.1875 2.81172C19.3299 1.95419 18.2374 1.56574 16.8529 1.37959C15.5002 1.19773 13.7665 1.19774 11.5543 1.19775ZM3.8277 3.82818C4.37362 3.28226 5.11222 2.96899 6.33736 2.80428C7.58317 2.63678 9.22022 2.63525 11.4993 2.63525C13.7785 2.63525 15.4155 2.63678 16.6613 2.80428C17.8865 2.96899 18.6251 3.28226 19.171 3.82818C19.7169 4.3741 20.0302 5.11271 20.1949 6.33785C20.3624 7.58366 20.3639 9.2207 20.3639 11.4998C20.3639 13.779 20.3624 15.416 20.1949 16.6618C20.0302 17.887 19.7169 18.6256 19.171 19.1715C18.6251 19.7174 17.8865 20.0307 16.6613 20.1954C15.4155 20.3629 13.7785 20.3644 11.4993 20.3644C9.22022 20.3644 7.58317 20.3629 6.33736 20.1954C5.11222 20.0307 4.37362 19.7174 3.8277 19.1715C3.28178 18.6256 2.9685 17.887 2.80379 16.6618C2.63629 15.416 2.63477 13.779 2.63477 11.4998C2.63477 9.2207 2.63629 7.58366 2.80379 6.33785C2.9685 5.11271 3.28178 4.3741 3.8277 3.82818Z" fill="#4494C9" stroke="#4494C9" strokeWidth="0.29" strokeLinecap="round" />
+        <path d="M19.0902 8.57715L12.8418 14.8255C12.1039 15.5634 10.8964 15.5634 10.1585 14.8255L3.91016 8.57715" stroke="#167ABC" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
@@ -91,7 +63,7 @@ const ChevronDownCardIcon = () => (
 
 const CheckboxChecked = () => (
     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" />
+        <rect x="8" y="8" width="20" height="20" rx="7.2" fill="#167ABC" />
         <path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" />
     </svg>
 );
@@ -117,59 +89,70 @@ const SmallChevronCollapsed = () => (
 const CertificationBadge = () => (
     <div className="relative w-[55px] h-[58px] flex-shrink-0 overflow-visible">
         <svg width="23" height="38" viewBox="0 0 23 38" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute left-0 bottom-0">
-            <path d="M6.96513 37.2764L13.3373 29.0639L22.3711 33.7528L15.407 0L-4.00543e-05 3.52251L6.96513 37.2764Z" fill="#126296" />
+            <path d="M6.96513 37.2764L13.3373 29.0639L22.3711 33.7528L15.407 0L-4.00543e-05 3.52251L6.96513 37.2764Z" fill="#167ABC" />
         </svg>
         <svg width="26" height="39" viewBox="0 0 26 39" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute right-0 bottom-0">
-            <path d="M-0.00069809 32.5952L9.51335 29.1104L14.8776 38.0858L25.7324 5.49057L10.8542 0L-0.00069809 32.5952Z" fill="#126296" />
+            <path d="M-0.00069809 32.5952L9.51335 29.1104L14.8776 38.0858L25.7324 5.49057L10.8542 0L-0.00069809 32.5952Z" fill="#167ABC" />
         </svg>
         <svg width="51" height="54" viewBox="0 0 51 54" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute left-0 top-0">
-            <path d="M3.43323e-05 26.5373C3.43323e-05 27.7814 2.07284 28.8569 2.23504 30.0532C2.40146 31.2795 0.7015 32.9238 1.0259 34.088C1.35557 35.2732 3.63271 35.689 4.11404 36.7967C4.60065 37.9165 3.41257 39.9999 4.04032 41.0266C4.67227 42.0588 6.96731 41.7827 7.72882 42.7074C8.49137 43.6333 7.90682 45.986 8.78629 46.7888C9.6647 47.5904 11.7933 46.648 12.7739 47.3132C13.7492 47.974 13.8145 50.4055 14.8783 50.9178C15.9305 51.4245 17.7189 49.8889 18.8449 50.2359C19.9508 50.5774 20.6681 52.8892 21.833 53.0643C22.9705 53.2351 24.2733 51.2294 25.4551 51.2294C26.6368 51.2294 27.9397 53.2351 29.0772 53.0643C30.2421 52.8892 30.9594 50.5774 32.0653 50.2359C33.1912 49.8889 34.9797 51.4245 36.0319 50.9178C37.0957 50.4055 37.161 47.974 38.1363 47.3132C39.1169 46.648 41.2465 47.5904 42.1239 46.7888C43.0034 45.986 42.4188 43.6333 43.1814 42.7074C43.9429 41.7827 46.2379 42.0599 46.8699 41.0266C47.4976 39.9999 46.3095 37.9165 46.7961 36.7967C47.2775 35.689 49.5536 35.2732 49.8843 34.088C50.2087 32.9238 48.5087 31.2806 48.6751 30.0532C48.8374 28.8557 50.9102 27.7814 50.9102 26.5373C50.9102 25.2933 48.8374 24.2178 48.6751 23.0215C48.5087 21.7952 50.2087 20.1509 49.8843 18.9867C49.5546 17.8014 47.2775 17.3857 46.7961 16.278C46.3095 15.1582 47.4976 13.0748 46.8699 12.0481C46.2379 11.0158 43.9429 11.2919 43.1814 10.3672C42.4188 9.44141 43.0034 7.08862 42.1239 6.28588C41.2455 5.48425 39.1169 6.42669 38.1363 5.76144C37.161 5.10062 37.0957 2.66912 36.0319 2.15687C34.9797 1.65017 33.1912 3.1858 32.0653 2.83876C30.9594 2.49726 30.2421 0.185498 29.0772 0.0103144C27.9397 -0.160434 26.6368 1.84531 25.4551 1.84531C24.2733 1.84531 22.9705 -0.160434 21.833 0.0103144C20.6681 0.185498 19.9508 2.49726 18.8449 2.83876C17.7189 3.1858 15.9305 1.65017 14.8783 2.15687C13.8145 2.66912 13.7492 5.10062 12.7739 5.76144C11.7933 6.42669 9.66365 5.48425 8.78629 6.28588C7.90682 7.08862 8.49137 9.44141 7.72882 10.3672C6.96731 11.2919 4.67227 11.0147 4.04032 12.0481C3.41257 13.0748 4.60065 15.1582 4.11404 16.278C3.63271 17.3857 1.35662 17.8014 1.0259 18.9867C0.7015 20.1509 2.40146 21.7941 2.23504 23.0215C2.07284 24.2189 3.43323e-05 25.2933 3.43323e-05 26.5373Z" fill="#126296" />
+            <path d="M3.43323e-05 26.5373C3.43323e-05 27.7814 2.07284 28.8569 2.23504 30.0532C2.40146 31.2795 0.7015 32.9238 1.0259 34.088C1.35557 35.2732 3.63271 35.689 4.11404 36.7967C4.60065 37.9165 3.41257 39.9999 4.04032 41.0266C4.67227 42.0588 6.96731 41.7827 7.72882 42.7074C8.49137 43.6333 7.90682 45.986 8.78629 46.7888C9.6647 47.5904 11.7933 46.648 12.7739 47.3132C13.7492 47.974 13.8145 50.4055 14.8783 50.9178C15.9305 51.4245 17.7189 49.8889 18.8449 50.2359C19.9508 50.5774 20.6681 52.8892 21.833 53.0643C22.9705 53.2351 24.2733 51.2294 25.4551 51.2294C26.6368 51.2294 27.9397 53.2351 29.0772 53.0643C30.2421 52.8892 30.9594 50.5774 32.0653 50.2359C33.1912 49.8889 34.9797 51.4245 36.0319 50.9178C37.0957 50.4055 37.161 47.974 38.1363 47.3132C39.1169 46.648 41.2465 47.5904 42.1239 46.7888C43.0034 45.986 42.4188 43.6333 43.1814 42.7074C43.9429 41.7827 46.2379 42.0599 46.8699 41.0266C47.4976 39.9999 46.3095 37.9165 46.7961 36.7967C47.2775 35.689 49.5536 35.2732 49.8843 34.088C50.2087 32.9238 48.5087 31.2806 48.6751 30.0532C48.8374 28.8557 50.9102 27.7814 50.9102 26.5373C50.9102 25.2933 48.8374 24.2178 48.6751 23.0215C48.5087 21.7952 50.2087 20.1509 49.8843 18.9867C49.5546 17.8014 47.2775 17.3857 46.7961 16.278C46.3095 15.1582 47.4976 13.0748 46.8699 12.0481C46.2379 11.0158 43.9429 11.2919 43.1814 10.3672C42.4188 9.44141 43.0034 7.08862 42.1239 6.28588C41.2455 5.48425 39.1169 6.42669 38.1363 5.76144C37.161 5.10062 37.0957 2.66912 36.0319 2.15687C34.9797 1.65017 33.1912 3.1858 32.0653 2.83876C30.9594 2.49726 30.2421 0.185498 29.0772 0.0103144C27.9397 -0.160434 26.6368 1.84531 25.4551 1.84531C24.2733 1.84531 22.9705 -0.160434 21.833 0.0103144C20.6681 0.185498 19.9508 2.49726 18.8449 2.83876C17.7189 3.1858 15.9305 1.65017 14.8783 2.15687C13.8145 2.66912 13.7492 5.10062 12.7739 5.76144C11.7933 6.42669 9.66365 5.48425 8.78629 6.28588C7.90682 7.08862 8.49137 9.44141 7.72882 10.3672C6.96731 11.2919 4.67227 11.0147 4.04032 12.0481C3.41257 13.0748 4.60065 15.1582 4.11404 16.278C3.63271 17.3857 1.35662 17.8014 1.0259 18.9867C0.7015 20.1509 2.40146 21.7941 2.23504 23.0215C2.07284 24.2189 3.43323e-05 25.2933 3.43323e-05 26.5373Z" fill="#167ABC" />
         </svg>
         <svg width="39" height="42" viewBox="0 0 39 42" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute left-[6px] top-[6px]">
             <path d="M19.4964 41.0462C8.72924 41.0462 0.00069809 31.8577 0.00069809 20.5231C0.00069809 9.1885 8.72924 0 19.4964 0C30.2636 0 38.9922 9.1885 38.9922 20.5231C38.9922 31.8577 30.2636 41.0462 19.4964 41.0462Z" fill="white" />
         </svg>
         <svg width="35" height="37" viewBox="0 0 35 37" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute left-[8px] top-[9px]">
-            <path d="M17.3364 36.4981C7.76221 36.4981 0.000835419 28.3277 0.000835419 18.249C0.000835419 8.17037 7.76221 0 17.3364 0C26.9105 0 34.6719 8.17037 34.6719 18.249C34.6719 28.3277 26.9105 36.4981 17.3364 36.4981Z" fill="#126296" />
+            <path d="M17.3364 36.4981C7.76221 36.4981 0.000835419 28.3277 0.000835419 18.249C0.000835419 8.17037 7.76221 0 17.3364 0C26.9105 0 34.6719 8.17037 34.6719 18.249C34.6719 28.3277 26.9105 36.4981 17.3364 36.4981Z" fill="#167ABC" />
         </svg>
     </div>
 );
 
-/* ─── Shared Row for Current → New fields ─── */
-const PromotionRow = ({ currentLabel, currentValue, newLabel, newPlaceholder, value, onChange, isDropdown = true }) => (
-    <div className="self-stretch inline-flex justify-start items-center gap-3.5">
-        <div className="flex-1 inline-flex flex-col justify-start items-start">
-            <div className="self-stretch pb-2.5 inline-flex justify-start items-center gap-1">
-                <div className="text-zinc-600 text-base font-semibold font-['Inter'] leading-6">{currentLabel}</div>
+/* ------------------ Shared Row for Current / New fields ------------------ */
+const PromotionRow = ({ currentLabel, currentValue, newLabel, options, newPlaceholder, value, onChange, isDropdown = true }) => (
+    <div className="self-stretch flex flex-col sm:flex-row justify-start items-center sm:items-end gap-3.5">
+        <div className="flex-1 w-full inline-flex flex-col justify-start items-start">
+            <div className="self-stretch pb-2 inline-flex justify-start items-center gap-1">
+                <div className="text-zinc-600 text-sm sm:text-base font-semibold font-['Inter'] leading-6">{currentLabel}</div>
             </div>
             <div className="self-stretch px-2.5 py-1.5 bg-[#F3F0DF] rounded-2xl inline-flex justify-start items-center">
                 <div className="self-stretch px-2.5 pb-[3.07px] inline-flex flex-col justify-center items-start">
                     <div className="inline-flex justify-start items-center gap-4">
-                        <div className="text-zinc-900 text-base font-normal font-['Inter'] leading-8">{currentValue}</div>
+                        <div className="text-zinc-900 text-sm sm:text-base font-normal font-['Inter'] leading-8">{currentValue}</div>
                     </div>
                 </div>
             </div>
         </div>
-        <div className="w-8 self-stretch relative">
-            <div className="left-0 top-[42.11px] absolute"><SwapIcon /></div>
+        <div className="w-8 h-8 flex shrink-0 items-center justify-center rotate-90 sm:rotate-0">
+            <SwapIcon />
         </div>
-        <div className="flex-1 inline-flex flex-col justify-start items-start">
+        <div className="flex-1 w-full inline-flex flex-col justify-start items-start">
             <div className="self-stretch flex flex-col justify-start items-start">
-                <div className="self-stretch pb-2.5 inline-flex justify-start items-center gap-1">
-                    <div className="text-zinc-600 text-base font-semibold font-['Inter'] leading-6">{newLabel}</div>
+                <div className="self-stretch pb-2 inline-flex justify-start items-center gap-1">
+                    <div className="text-zinc-600 text-sm sm:text-base font-semibold font-['Inter'] leading-6">{newLabel}</div>
                     <InfoIconGold />
                 </div>
-                <div className="self-stretch px-2.5 py-1.5 bg-white rounded-2xl outline outline-2 outline-zinc-200 inline-flex justify-between items-center">
-                    <div className="self-stretch px-2.5 pb-[3.07px] inline-flex flex-col justify-center items-start">
-                        <div className="inline-flex justify-start items-center gap-4">
-                            {isDropdown ? (
-                                <div className="text-zinc-300 text-base font-normal font-['Inter'] leading-8">{newPlaceholder}</div>
-                            ) : (
-                                <NumericStepper value={value} onChange={onChange} placeholder={newPlaceholder} variant="gold" />
-                            )}
-                        </div>
+                <div className="self-stretch px-2.5 py-1.5 bg-white rounded-2xl outline outline-2 outline-zinc-200 relative inline-flex justify-between items-center overflow-hidden">
+                    <div className="w-full self-stretch inline-flex flex-col justify-center items-start">
+                        {isDropdown ? (
+                            <div className="relative w-full z-10 flex items-center h-full">
+                                <select
+                                    className="w-full h-full appearance-none bg-transparent outline-none cursor-pointer text-zinc-900 text-sm sm:text-base font-normal font-['Inter'] leading-8 px-2"
+                                    value={value || ""}
+                                    onChange={(e) => onChange(e.target.value)}
+                                >
+                                    <option value="" disabled hidden>{newPlaceholder}</option>
+                                    {(options || []).map((opt, i) => (
+                                        <option key={i} value={opt}>{opt}</option>
+                                    ))}
+                                </select>
+                            </div>
+                        ) : (
+                            <div className="w-full px-2.5">
+                                <NumericStepper value={value || 0} onChange={onChange} placeholder={newPlaceholder} variant="gold" />
+                            </div>
+                        )}
                     </div>
                     {isDropdown && (
-                        <div className="flex justify-start items-center gap-[5px]"><ChevronDownGold /></div>
+                        <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-0"><ChevronDownGold /></div>
                     )}
                 </div>
             </div>
@@ -177,10 +160,10 @@ const PromotionRow = ({ currentLabel, currentValue, newLabel, newPlaceholder, va
     </div>
 );
 
-/* ─── Training Detail Table ─── */
+/* ------------------ Training Detail Table ------------------ */
 const TrainingDetailTable = () => (
     <div className="self-stretch flex flex-col justify-start items-start">
-        <div className="self-stretch p-4 bg-[#126296] rounded-tl-xl rounded-tr-xl inline-flex justify-between items-center">
+        <div className="self-stretch p-4 bg-[#167ABC] rounded-tl-xl rounded-tr-xl inline-flex justify-between items-center">
             <div className="text-zinc-50 text-base font-bold font-['Inter'] leading-7">LOREM</div>
         </div>
         {[
@@ -192,13 +175,13 @@ const TrainingDetailTable = () => (
         ].map((row, i, arr) => (
             <div key={i} className={`self-stretch p-4 ${i === 0 ? 'bg-[#EBF5FF]' : 'bg-[#EBF5FF]'} ${i === arr.length - 1 ? 'rounded-bl-xl rounded-br-xl' : ''} border-t border-zinc-50 inline-flex justify-between items-center`}>
                 <div className="flex-1 text-zinc-700 text-base font-semibold font-['Inter'] leading-6">{row.label}</div>
-                <div className="text-[#0e6aaf] text-lg font-semibold font-['Inter'] leading-7">{row.value}</div>
+                <div className="text-[#167ABC] text-lg font-semibold font-['Inter'] leading-7">{row.value}</div>
             </div>
         ))}
     </div>
 );
 
-/* ─── Training Item (with expand) ─── */
+/* ------------------ Training Item (with expand) ------------------ */
 const TrainingItem = ({ name, checked, expanded, onToggle, value, onChange, hasCertification = true }) => (
     <div className="self-stretch rounded-2xl flex flex-col justify-start items-start overflow-hidden">
         <div className="self-stretch p-2.5 rounded-2xl outline outline-1 outline-offset-[-1px] outline-zinc-100 flex flex-col justify-start items-start gap-2.5 overflow-hidden">
@@ -224,16 +207,16 @@ const TrainingItem = ({ name, checked, expanded, onToggle, value, onChange, hasC
                             </div>
                         )}
                         {/* Investment */}
-                        <div className="self-stretch p-5 bg-[#EBF5FF] rounded-xl inline-flex justify-start items-start gap-2.5">
-                            <div className="flex-1 inline-flex flex-col justify-start items-start">
-                                <div className="self-stretch pr-3 pb-3 inline-flex justify-start items-center gap-1">
-                                    <div className="text-zinc-600 text-base font-semibold font-['Inter'] leading-7">Votre Investissement</div>
+                        <div className="self-stretch p-3 sm:p-5 bg-[#EBF5FF] rounded-xl flex flex-col justify-start items-start gap-2.5">
+                            <div className="w-full flex flex-col justify-start items-start">
+                                <div className="self-stretch pb-2 flex items-center gap-1">
+                                    <div className="text-zinc-600 text-sm sm:text-base font-semibold font-['Inter'] leading-7">Votre Investissement</div>
                                     <InfoIconBlue />
                                 </div>
-                                <div className="self-stretch h-12 min-h-12 bg-white rounded-xl outline outline-[1px] outline-zinc-200 overflow-hidden">
-                                     <NumericStepper value={value} onChange={onChange} placeholder="Prix" variant="blue" />
+                                <div className="self-stretch h-12 min-h-12 bg-white rounded-xl outline outline-[1px] outline-zinc-200 overflow-hidden px-1 flex items-center">
+                                    <NumericStepper value={value} onChange={onChange} placeholder="Prix" variant="blue" />
                                 </div>
-                                <div className="text-zinc-500 text-base font-normal font-['Inter'] leading-8 mt-1">Valeur précédente : 1000 BA</div>
+                                <div className="text-zinc-500 text-xs sm:text-base font-normal font-['Inter'] leading-8 mt-1">Valeur précédente : 1000 BA</div>
                             </div>
                         </div>
                     </>
@@ -243,7 +226,7 @@ const TrainingItem = ({ name, checked, expanded, onToggle, value, onChange, hasC
     </div>
 );
 
-/* ─── Formation Accordion ─── */
+/* ------------------ Formation Accordion ------------------ */
 const FormationAccordion = ({ title, isExpanded, onToggle, children }) => (
     <div className="self-stretch px-4 pb-4 bg-white rounded-xl shadow-[0px_0px_4px_-2px_rgba(0,0,0,0.10),0px_0px_6px_-1px_rgba(0,0,0,0.10)] flex flex-col justify-start items-start gap-2 overflow-hidden">
         <button onClick={onToggle} className="self-stretch py-4 inline-flex justify-between items-center cursor-pointer">
@@ -258,19 +241,9 @@ const FormationAccordion = ({ title, isExpanded, onToggle, children }) => (
     </div>
 );
 
-/* ─── Collapsed Formation Accordion ─── */
-const CollapsedFormationAccordion = ({ title }) => (
-    <div className="self-stretch px-4 bg-white rounded-xl shadow-[0px_0px_4px_-2px_rgba(0,0,0,0.10),0px_0px_6px_-1px_rgba(0,0,0,0.10)] flex flex-col justify-center items-start">
-        <div className="self-stretch py-4 inline-flex justify-between items-center">
-            <div className="flex-1 inline-flex flex-col justify-center items-start">
-                <div className="self-stretch text-zinc-600 text-base font-semibold font-['Inter'] leading-6">{title}</div>
-            </div>
-            <div className="pl-3 flex justify-center items-center gap-2.5"><AccordionChevronLeft /></div>
-        </div>
-    </div>
-);
 
-/* ─── Member Card ─── */
+
+/* ------------------ Member Card ------------------ */
 const MemberCard = ({
     name,
     avatar,
@@ -279,8 +252,8 @@ const MemberCard = ({
     currentDept,
     currentRole,
     currentSalary,
-    salaryValue,
-    onSalaryChange,
+    decisionState,
+    onDecisionChange,
     trainingInvestments,
     onTrainingInvestmentChange
 }) => {
@@ -309,17 +282,33 @@ const MemberCard = ({
             {isExpanded && (
                 <>
                     {/* Promotion Fields */}
-                    <div className="self-stretch p-3 flex flex-col justify-start items-start gap-1.5">
-                        <PromotionRow currentLabel="Département Actuel" currentValue={currentDept} newLabel="Nouveau Département" newPlaceholder="Département" />
-                        <PromotionRow currentLabel="Poste Actuel" currentValue={currentRole} newLabel="Nouveau Poste" newPlaceholder="Poste" />
+                    <div className="self-stretch p-3 flex flex-col justify-start items-start gap-1.5 mt-2">
+                        <PromotionRow
+                            currentLabel="Département Actuel"
+                            currentValue={currentDept}
+                            newLabel="Nouveau Département"
+                            newPlaceholder="Département"
+                            options={['Département 1', 'Département 2', 'Département 3', 'Département R&D', 'Département RH']}
+                            value={decisionState.dept}
+                            onChange={(val) => onDecisionChange('dept', val)}
+                        />
+                        <PromotionRow
+                            currentLabel="Poste Actuel"
+                            currentValue={currentRole}
+                            newLabel="Nouveau Poste"
+                            newPlaceholder="Poste"
+                            options={['Technical Lead', 'Developer', 'Project Manager', 'HR Manager', 'Sales Representative']}
+                            value={decisionState.role}
+                            onChange={(val) => onDecisionChange('role', val)}
+                        />
                         <PromotionRow
                             currentLabel="Salaire Actuel"
                             currentValue={currentSalary}
                             newLabel="Nouveau Salaire"
                             newPlaceholder="Salaire"
                             isDropdown={false}
-                            value={salaryValue}
-                            onChange={onSalaryChange}
+                            value={decisionState.salary}
+                            onChange={(val) => onDecisionChange('salary', val)}
                         />
                     </div>
 
@@ -337,13 +326,20 @@ const MemberCard = ({
                                     onToggle={() => setExpandedFormation(expandedFormation === 'techniques' ? null : 'techniques')}
                                 >
                                     {/* Department Dropdown */}
-                                    <div className="self-stretch h-12 min-h-12 px-2.5 py-3 bg-white rounded-xl outline outline-[1.54px] outline-zinc-200 inline-flex justify-between items-center">
-                                        <div className="self-stretch px-2.5 pb-[3.07px] inline-flex flex-col justify-center items-start">
-                                            <div className="inline-flex justify-start items-center gap-4">
-                                                <div className="w-80 text-zinc-900 text-sm font-normal font-['Inter'] leading-5">Département 1</div>
-                                            </div>
+                                    <div className="self-stretch h-12 min-h-12 px-2.5 py-1 bg-white rounded-xl outline outline-[1.54px] outline-zinc-200 relative inline-flex justify-between items-center mb-1 overflow-hidden">
+                                        <div className="w-full relative z-10 flex items-center h-full">
+                                            <select
+                                                className="w-full h-full appearance-none bg-transparent outline-none cursor-pointer text-zinc-900 text-sm font-normal font-['Inter'] pr-8 pl-1"
+                                                value={decisionState.trainingDeptTech || ""}
+                                                onChange={(e) => onDecisionChange('trainingDeptTech', e.target.value)}
+                                            >
+                                                <option value="" disabled hidden>Sélectionner le département de formation</option>
+                                                <option value="Département 1">Département 1</option>
+                                                <option value="Département 2">Département 2</option>
+                                                <option value="Département 3">Département 3</option>
+                                            </select>
                                         </div>
-                                        <ChevronDownBlue />
+                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none z-0"><ChevronDownBlue /></div>
                                     </div>
 
                                     {/* Training Items */}
@@ -381,13 +377,20 @@ const MemberCard = ({
                                     onToggle={() => setExpandedFormation(expandedFormation === 'managériales' ? null : 'managériales')}
                                 >
                                     {/* Department Dropdown */}
-                                    <div className="self-stretch h-12 min-h-12 px-2.5 py-3 bg-white rounded-xl outline outline-[1.54px] outline-zinc-200 inline-flex justify-between items-center">
-                                        <div className="self-stretch px-2.5 pb-[3.07px] inline-flex flex-col justify-center items-start">
-                                            <div className="inline-flex justify-start items-center gap-4">
-                                                <div className="w-80 text-zinc-900 text-sm font-normal font-['Inter'] leading-5">Département 1</div>
-                                            </div>
+                                    <div className="self-stretch h-12 min-h-12 px-2.5 py-1 bg-white rounded-xl outline outline-[1.54px] outline-zinc-200 relative inline-flex justify-between items-center mb-1 overflow-hidden">
+                                        <div className="w-full relative z-10 flex items-center h-full">
+                                            <select
+                                                className="w-full h-full appearance-none bg-transparent outline-none cursor-pointer text-zinc-900 text-sm font-normal font-['Inter'] pr-8 pl-1"
+                                                value={decisionState.trainingDeptManagerial || ""}
+                                                onChange={(e) => onDecisionChange('trainingDeptManagerial', e.target.value)}
+                                            >
+                                                <option value="" disabled hidden>Sélectionner le département de formation</option>
+                                                <option value="Département 1">Département 1</option>
+                                                <option value="Département 2">Département 2</option>
+                                                <option value="Département 3">Département 3</option>
+                                            </select>
                                         </div>
-                                        <ChevronDownBlue />
+                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none z-0"><ChevronDownBlue /></div>
                                     </div>
 
                                     {/* Training Items */}
@@ -413,7 +416,50 @@ const MemberCard = ({
                                     </div>
                                 </FormationAccordion>
 
-                                <CollapsedFormationAccordion title="Formations softskills" />
+                                <FormationAccordion
+                                    title="Formations softskills"
+                                    isExpanded={expandedFormation === 'softskills'}
+                                    onToggle={() => setExpandedFormation(expandedFormation === 'softskills' ? null : 'softskills')}
+                                >
+                                    {/* Department Dropdown */}
+                                    <div className="self-stretch h-12 min-h-12 px-2.5 py-1 bg-white rounded-xl outline outline-[1.54px] outline-zinc-200 relative inline-flex justify-between items-center mb-1 overflow-hidden">
+                                        <div className="w-full relative z-10 flex items-center h-full">
+                                            <select
+                                                className="w-full h-full appearance-none bg-transparent outline-none cursor-pointer text-zinc-900 text-sm font-normal font-['Inter'] pr-8 pl-1"
+                                                value={decisionState.trainingDeptSoft || ""}
+                                                onChange={(e) => onDecisionChange('trainingDeptSoft', e.target.value)}
+                                            >
+                                                <option value="" disabled hidden>Sélectionner le département de formation</option>
+                                                <option value="Département 1">Département 1</option>
+                                                <option value="Département 2">Département 2</option>
+                                                <option value="Département 3">Département 3</option>
+                                            </select>
+                                        </div>
+                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none z-0"><ChevronDownBlue /></div>
+                                    </div>
+
+                                    {/* Training Items */}
+                                    <div className="self-stretch flex flex-col justify-start items-start gap-2 overflow-hidden">
+                                        <TrainingItem
+                                            name="Nom du formation 1"
+                                            checked={true}
+                                            expanded={expandedTraining === 5}
+                                            onToggle={() => setExpandedTraining(expandedTraining === 5 ? null : 5)}
+                                            hasCertification={false}
+                                            value={trainingInvestments['soft1'] || 0}
+                                            onChange={(val) => handleTrainingChange('soft1', val)}
+                                        />
+                                        <TrainingItem
+                                            name="Nom du formation 2"
+                                            checked={false}
+                                            expanded={expandedTraining === 6}
+                                            onToggle={() => setExpandedTraining(expandedTraining === 6 ? null : 6)}
+                                            hasCertification={false}
+                                            value={trainingInvestments['soft2'] || 0}
+                                            onChange={(val) => handleTrainingChange('soft2', val)}
+                                        />
+                                    </div>
+                                </FormationAccordion>
                             </div>
                         </div>
                     </div>
@@ -423,19 +469,19 @@ const MemberCard = ({
     );
 };
 
-/* ─── Main Panel ─── */
-const PersonnelManagementPanel = ({ isOpen, onClose, members = [] }) => {
+/* ------------------ Main Panel ------------------ */
+const PersonnelManagementPanel = ({ isOpen, onClose, onConfirm, members = [], showHeader = false }) => {
     const [expandedCards, setExpandedCards] = useState({ 0: true });
 
     // Multi-member state
     const [memberDecisions, setMemberDecisions] = useState({});
 
-    const handleSalaryChange = (index, newValue) => {
+    const handleDecisionChange = (index, key, newValue) => {
         setMemberDecisions(prev => ({
             ...prev,
             [index]: {
-                ...prev[index],
-                salary: newValue
+                ...(prev[index] || {}),
+                [key]: newValue
             }
         }));
     };
@@ -444,7 +490,7 @@ const PersonnelManagementPanel = ({ isOpen, onClose, members = [] }) => {
         setMemberDecisions(prev => ({
             ...prev,
             [index]: {
-                ...prev[index],
+                ...(prev[index] || {}),
                 trainingInvestments: {
                     ...(prev[index]?.trainingInvestments || {}),
                     [trainingId]: newValue
@@ -465,53 +511,63 @@ const PersonnelManagementPanel = ({ isOpen, onClose, members = [] }) => {
     if (!isOpen) return null;
 
     return (
-        <>
-            <div className="fixed inset-0 bg-black/30 z-40" onClick={onClose} />
-            <div className="w-[602px] fixed right-0 top-0 h-full z-50 bg-white rounded-2xl shadow-[0px_2px_30px_0px_rgba(0,0,0,0.22),0px_0px_15px_0px_rgba(0,0,0,0.06),inset_0px_0px_1px_0px_rgba(255,255,255,0.15)] inline-flex flex-col justify-start items-start gap-2 overflow-hidden">
-                {/* Header */}
-                <div className="self-stretch pl-6 pr-36 pt-6 rounded-tl-2xl rounded-tr-2xl inline-flex justify-start items-center">
-                    <div className="inline-flex flex-col justify-start items-start">
-                        <div className="text-zinc-900 text-lg font-normal font-['Inter'] leading-7">Promotion des membres de l&apos;équipe</div>
-                        <div className="text-zinc-500 text-sm font-normal font-['Inter'] leading-5">Listes des membres</div>
-                    </div>
-                </div>
-
-                {/* Divider */}
-                <div className="self-stretch h-px bg-zinc-100" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/30" onClick={onClose} />
+            <div className="w-full max-w-[602px] max-h-[95vh] relative z-10 bg-white rounded-2xl shadow-[0px_2px_30px_0px_rgba(0,0,0,0.22),0px_0px_15px_0px_rgba(0,0,0,0.06),inset_0px_0px_1px_0px_rgba(255,255,255,0.15)] inline-flex flex-col justify-start items-start overflow-hidden">
+                {showHeader && (
+                    <>
+                        <div className="self-stretch pl-6 pr-36 pt-6 pb-4 rounded-tl-2xl rounded-tr-2xl inline-flex justify-start items-center">
+                            <div className="inline-flex flex-col justify-start items-start">
+                                <div className="text-zinc-900 text-lg font-normal font-['Inter'] leading-7">Promotion des membres de l&apos;équipe</div>
+                                <div className="text-zinc-500 text-sm font-normal font-['Inter'] leading-5">Listes des membres</div>
+                            </div>
+                        </div>
+                        <div className="self-stretch h-px bg-zinc-100" />
+                    </>
+                )}
 
                 {/* Content */}
-                <div className="self-stretch flex-1 px-4 flex flex-col justify-between items-start overflow-y-auto">
-                    <div className="self-stretch flex flex-col justify-start items-start gap-2.5">
-                        {displayMembers.map((member, index) => (
-                            <MemberCard
-                                key={index}
-                                name={member.name}
-                                avatar={member.avatar}
-                                isExpanded={!!expandedCards[index]}
-                                onToggle={() => toggleCard(index)}
-                                currentDept={member.dept}
-                                currentRole={member.role}
-                                currentSalary={member.salary}
-                                salaryValue={memberDecisions[index]?.salary || member.salary}
-                                onSalaryChange={(val) => handleSalaryChange(index, val)}
-                                trainingInvestments={memberDecisions[index]?.trainingInvestments || {}}
-                                onTrainingInvestmentChange={(tid, val) => handleTrainingInvestmentChange(index, tid, val)}
-                            />
-                        ))}
+                <div className="self-stretch flex-1 px-4 py-4 flex flex-col justify-between items-start overflow-y-auto w-full">
+                    <div className="self-stretch flex flex-col justify-start items-start gap-3 w-full">
+                        {displayMembers.map((member, index) => {
+                            const decisionState = memberDecisions[index] || {
+                                dept: '',
+                                role: '',
+                                salary: member.salary || '0',
+                                trainingDeptTech: '',
+                                trainingDeptManagerial: ''
+                            };
+                            return (
+                                <MemberCard
+                                    key={index}
+                                    name={member.name}
+                                    avatar={member.avatar || `https://i.pravatar.cc/150?u=${member._id || index}`}
+                                    isExpanded={!!expandedCards[index]}
+                                    onToggle={() => toggleCard(index)}
+                                    currentDept={member.dept}
+                                    currentRole={member.role}
+                                    currentSalary={member.salary || '0'}
+                                    decisionState={decisionState}
+                                    onDecisionChange={(k, v) => handleDecisionChange(index, k, v)}
+                                    trainingInvestments={memberDecisions[index]?.trainingInvestments || {}}
+                                    onTrainingInvestmentChange={(tid, val) => handleTrainingInvestmentChange(index, tid, val)}
+                                />
+                            );
+                        })}
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="self-stretch p-2.5 inline-flex justify-start items-start gap-2.5">
-                        <button onClick={onClose} className="w-52 px-6 py-3.5 bg-white rounded-2xl outline outline-1 outline-offset-[-1px] outline-[#126296] flex justify-center items-center gap-2 hover:bg-blue-50 transition-colors">
-                            <span className="text-[#126296] text-base font-semibold font-['Inter'] leading-6">Annuler</span>
+                    <div className="self-stretch px-1 pt-6 pb-2 flex flex-row justify-start items-start gap-2.5">
+                        <button onClick={onClose} className="flex-1 sm:w-52 px-4 sm:px-6 py-3.5 bg-white rounded-2xl outline outline-1 outline-offset-[-1px] outline-[#167ABC] flex justify-center items-center gap-2 hover:bg-blue-50 transition-colors">
+                            <span className="text-[#167ABC] text-sm sm:text-base font-semibold font-['Inter'] leading-6">Annuler</span>
                         </button>
-                        <button className="flex-1 px-6 py-3.5 bg-[#167ABC] rounded-2xl flex justify-center items-center gap-2 hover:bg-[#126296] transition-colors">
-                            <span className="text-white text-base font-semibold font-['Inter'] leading-6">Confirmer</span>
+                        <button onClick={onConfirm} className="flex-1 px-4 sm:px-6 py-3.5 bg-[#167ABC] rounded-2xl flex justify-center items-center gap-2 hover:bg-blue-700 transition-colors">
+                            <span className="text-white text-sm sm:text-base font-semibold font-['Inter'] leading-6">Confirmer</span>
                         </button>
                     </div>
                 </div>
             </div>
-        </>
+        </div>
     );
 };
 

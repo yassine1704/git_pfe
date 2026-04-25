@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import tutorielImg from '../../assets/images/Img.png';
+import { X, ChevronLeft, ChevronRight, ShoppingCart } from 'lucide-react';
 
 const TutorielAchatModal = ({ isOpen, onClose }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -10,37 +10,46 @@ const TutorielAchatModal = ({ isOpen, onClose }) => {
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + 3) % 3);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 sm:p-8">
-      <div className="relative w-full max-w-[1702px] aspect-[1702/979] max-h-full overflow-hidden rounded-[20px] shadow-2xl bg-white flex flex-col">
-        <div className="w-full h-full overflow-auto relative">
-          <div className="min-w-[1702px] min-h-[979px] relative bg-white outline outline-1 outline-offset-[-1px] outline-zinc-300">
-          
+    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4" onClick={onClose}>
+      <div 
+        className="relative w-full max-w-[1000px] max-h-[95vh] overflow-hidden rounded-[20px] shadow-2xl bg-white flex flex-col animate-in fade-in zoom-in-95 duration-300"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header top bar */}
+        <div className="w-full h-16 sm:h-20 bg-[#167ABC] flex items-center justify-center relative flex-shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3.5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6">
+              <path fillRule="evenodd" clipRule="evenodd" d="M8.12673 3.56055C7.76931 3.24284 7.23069 3.24284 6.87327 3.56055C5.98775 4.34768 4.67284 4.38188 3.75 3.66317V20.337C4.67284 19.6183 5.98775 19.6525 6.87327 20.4396C7.23069 20.7573 7.76931 20.7573 8.12673 20.4396C9.05248 19.6167 10.4475 19.6167 11.3733 20.4396C11.7307 20.7573 12.2693 20.7573 12.6267 20.4396C13.5525 19.6167 14.9475 19.6167 15.8733 20.4396C16.2307 20.7573 16.7693 20.7573 17.1267 20.4396C18.0122 19.6525 19.3272 19.6183 20.25 20.337V3.66317C19.3272 4.38188 18.0122 4.38188 17.1267 3.56055C16.7693 3.24284 16.2307 3.24284 15.8733 3.56055C14.9475 4.38344 13.5525 4.38344 12.6267 3.56055C12.2693 3.24284 11.7307 3.24284 11.3733 3.56055C10.4475 4.38344 9.05248 4.38344 8.12673 3.56055ZM5.87673 2.43943C6.80248 1.61654 8.19752 1.61654 9.12327 2.43943C9.48069 2.75714 10.0193 2.75714 10.3767 2.43943C11.3025 1.61654 12.6975 1.61654 13.6233 2.43943C13.9807 2.75714 14.5193 2.75714 14.8767 2.43943C15.8025 1.61654 17.1975 1.61654 18.1233 2.43943C18.4807 2.75714 19.0193 2.75714 19.3767 2.43943C20.2963 1.62202 21.75 2.27482 21.75 3.50519V20.495C21.75 21.7253 20.2963 22.3781 19.3767 21.5607C19.0193 21.243 18.4807 21.243 18.1233 21.5607C17.1975 22.3836 15.8025 22.3836 14.8767 21.5607C14.5193 21.243 13.9807 21.243 13.6233 21.5607C12.6975 22.3836 11.3025 22.3836 10.3767 21.5607C10.0193 21.243 9.48069 21.243 9.12327 21.5607C8.19752 22.3836 6.80248 22.3836 5.87673 21.5607C5.51931 21.243 4.98069 21.243 4.62327 21.5607C3.70369 22.3781 2.25 21.7253 2.25 20.495V3.50519C2.25 2.27482 3.70369 1.62202 4.62327 2.43943C4.98069 2.75714 5.51931 2.75714 5.87673 2.43943ZM6.75 8.50017C6.75 8.08595 7.08579 7.75017 7.5 7.75017H16.5C16.9142 7.75017 17.25 8.08595 17.25 8.50017C17.25 8.91438 16.9142 9.25017 16.5 9.25017H7.5C7.08579 9.25017 6.75 8.91438 6.75 8.50017ZM6.75 12.0002C6.75 11.586 7.08579 11.2502 7.5 11.2502H16.5C16.9142 11.2502 17.25 11.586 17.25 12.0002C17.25 12.4144 16.9142 12.7502 16.5 12.7502H7.5C7.08579 12.7502 6.75 12.4144 6.75 12.0002ZM6.75 15.5002C6.75 15.086 7.08579 14.7502 7.5 14.7502H16.5C16.9142 14.7502 17.25 15.086 17.25 15.5002C17.25 15.9144 16.9142 16.2502 16.5 16.2502H7.5C7.08579 16.2502 6.75 15.9144 6.75 15.5002Z" fill="white"/>
+            </svg>
+            <div className="text-white text-lg sm:text-xl font-bold font-['Inter'] uppercase">Tutoriel Achat</div>
+          </div>
+          <div className="absolute right-4 sm:right-6 cursor-pointer hover:bg-white/20 p-1.5 rounded-full transition-colors" onClick={onClose}>
+            <X className="text-white w-6 h-6" />
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-4 sm:p-8 md:p-12 relative min-h-0 custom-scrollbar">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             {currentSlide === 0 && (
               <>
-                <div className="h-[837px] left-[64px] top-[104px] absolute inline-flex justify-start items-center gap-5">
-                  <div className="w-[777px] h-[799px] relative bg-white rounded-2xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-300 overflow-hidden">
-                    <div className="w-[568px] h-10 left-[37px] top-[48px] absolute">
-                      <div className="left-[7.45px] top-[-3px] absolute justify-center text-yellow-500 text-2xl font-bold font-['Inter'] leading-8">DÉPARTEMENT ACHAT</div>
+                <div className="bg-white rounded-2xl shadow-lg border border-zinc-200 p-6 sm:p-8 md:p-10 h-full">
+                  <div className="text-yellow-500 text-lg sm:text-xl font-bold uppercase mb-3">DÉPARTEMENT ACHAT</div>
+                  <h2 className="text-[#1A73E8] text-2xl sm:text-3xl font-extrabold mb-6 leading-tight uppercase">1. Identification des Besoins</h2>
+                  <p className="text-gray-700 text-base sm:text-lg font-medium leading-relaxed">
+                    Votre département Achat est la porte d'entrée des matières premières dans l'entreprise, indispensables à la production.<br/><br/>
+                    La première étape est d'évaluer vos Besoins Bruts avec justesse pour éviter la sous-production ou l'encombrement logistique qui ferait gonfler les coûts.
+                  </p>
+                </div>
+                <div className="bg-white rounded-2xl shadow-lg border border-zinc-200 p-6 sm:p-8 md:p-10 h-full">
+                  <h2 className="text-[#1A73E8] text-xl sm:text-2xl font-bold mb-6 uppercase">Règles fondamentales :</h2>
+                  <div className="space-y-6 text-gray-700 text-sm sm:text-base leading-relaxed">
+                    <div className="flex flex-col gap-2">
+                      <span className="text-yellow-500 font-bold text-lg">• Les Délais de Livraison :</span>
+                      <p>Prêtez attention aux délais annoncés (J, J+1...). Une erreur de timing peut stopper nette votre usine !</p>
                     </div>
-                    <div className="w-96 h-10 left-[37px] top-[88px] absolute">
-                      <div className="left-[7.45px] top-[8px] absolute justify-center text-[#1A73E8] text-2xl font-bold font-['Inter'] leading-8">1. Identification des Besoins</div>
-                    </div>
-                    <div className="w-[702px] h-[634px] left-[44px] top-[140px] absolute justify-center">
-                      <span className="text-black text-xl font-medium font-['Inter'] leading-10">
-                        Votre département Achat est la porte d'entrée des matières premières dans l'entreprise, indispensables à la production.<br/><br/>
-                        La première étape est d'évaluer vos Besoins Bruts avec justesse pour éviter la sous-production ou l'encombrement logistique qui ferait gonfler les coûts.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="w-[777px] h-[799px] relative bg-white rounded-2xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-300 overflow-hidden">
-                    <div className="w-[716px] h-10 left-[35px] top-[35px] absolute">
-                      <div className="left-[7.45px] top-[8px] absolute justify-center text-[#1A73E8] text-2xl font-bold font-['Inter'] leading-8">Règles fondamentales :</div>
-                    </div>
-                    <div className="w-[716px] h-[623px] left-[39px] top-[92px] absolute justify-center">
-                      <span className="text-yellow-500 text-xl font-bold font-['Inter'] leading-10">- Les Délais de Livraison :</span>
-                      <span className="text-black text-xl font-medium font-['Inter'] leading-10"> Prêtez attention aux délais annoncés (J, J+1...). Une erreur de timing peut stopper nette votre usine !<br/><br/></span>
-                      <span className="text-yellow-500 text-xl font-bold font-['Inter'] leading-10">- Remises sur Volumes :</span>
-                      <span className="text-black text-xl font-medium font-['Inter'] leading-10"> En achetant de plus grandes quantités, vous pouvez réaliser d'importantes économies d'échelle. Attention, il faut avoir la capacité financière et logistique de l'assumer.</span>
+                    <div className="flex flex-col gap-2">
+                      <span className="text-yellow-500 font-bold text-lg">• Remises sur Volumes :</span>
+                      <p>En achetant de plus grandes quantités, vous pouvez réaliser d'importantes économies d'échelle. Attention, il faut avoir la capacité financière et logistique de l'assumer.</p>
                     </div>
                   </div>
                 </div>
@@ -49,92 +58,66 @@ const TutorielAchatModal = ({ isOpen, onClose }) => {
 
             {currentSlide === 1 && (
               <>
-                <div className="w-[1592px] h-[837px] left-[60px] top-[105px] absolute">
-                  <div className="w-[777px] h-[799px] left-0 top-[19px] absolute bg-white rounded-2xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-300 overflow-hidden">
-                    <div className="w-[708px] h-96 left-[43px] top-[47px] absolute">
-                      <div className="left-0 top-0 absolute justify-center text-[#1A73E8] text-2xl font-bold font-['Inter'] leading-8">2. Sélection des Fournisseurs</div>
-                      <div className="w-[702px] h-96 left-0 top-[69px] absolute justify-center">
-                        <span className="text-black text-xl font-medium font-['Inter'] leading-10">
-                          Chaque fournisseur possède ses propres prix, niveaux de qualité, ou de robustesse face aux imprévus économiques.<br/><br/>
-                          Diversifier ses fournisseurs permet de minimiser le risque systémique qu'un arrêt de la chaîne d'approvisionnement causerait à votre entreprise.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="w-[777px] h-[799px] left-[797px] top-[19px] absolute bg-white rounded-2xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] border border-zinc-300 overflow-hidden">
-                     <div className="w-[708px] h-96 left-[43px] top-[47px] absolute">
-                      <div className="left-0 top-0 absolute justify-center text-[#1A73E8] text-2xl font-bold font-['Inter'] leading-8">3. Assurances & Logiciels :</div>
-                      <div className="w-[702px] h-96 left-0 top-[70px] absolute justify-center">
-                         <span className="text-black text-xl font-medium font-['Inter'] leading-10">
-                           Protégez vos achats via des contrats d’Assurance adaptés pour limiter la casse dans des conjonctures volatiles.<br/><br/>
-                           Vous pouvez également vous équiper de logiciels de supervision comme des ERP ou CRM. Leurs apports réduisent considérablement la charge administrative.
-                         </span>
-                      </div>
-                    </div>
-                  </div>
+                <div className="bg-white rounded-2xl shadow-lg border border-zinc-200 p-6 sm:p-8 md:p-10 h-full">
+                  <h2 className="text-[#1A73E8] text-xl sm:text-2xl font-bold mb-6 uppercase">2. Sélection des Fournisseurs</h2>
+                  <p className="text-gray-700 text-base sm:text-lg font-medium leading-relaxed">
+                    Chaque fournisseur possède ses propres prix, niveaux de qualité, ou de robustesse face aux imprévus économiques.<br/><br/>
+                    Diversifier ses fournisseurs permet de minimiser le risque systémique qu'un arrêt de la chaîne d'approvisionnement causerait à votre entreprise.
+                  </p>
+                </div>
+                <div className="bg-white rounded-2xl shadow-lg border border-zinc-200 p-6 sm:p-8 md:p-10 h-full">
+                  <h2 className="text-[#1A73E8] text-xl sm:text-2xl font-bold mb-6 uppercase">3. Assurances & Logiciels :</h2>
+                  <p className="text-gray-700 text-base sm:text-lg font-medium leading-relaxed">
+                    Protégez vos achats via des contrats d’Assurance adaptés pour limiter la casse dans des conjonctures volatiles.<br/><br/>
+                    Vous pouvez également vous équiper de logiciels de supervision comme des ERP ou CRM. Leurs apports réduisent considérablement la charge administrative.
+                  </p>
                 </div>
               </>
             )}
 
             {currentSlide === 2 && (
               <>
-                <div className="h-[837px] left-[64px] top-[104px] absolute inline-flex justify-start items-center gap-5">
-                  <div className="w-[777px] h-[799px] relative bg-white rounded-2xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-300 overflow-hidden">
-                    <div className="w-[568px] h-7 left-[37px] top-[48px] absolute">
-                      <div className="left-[7.45px] top-[-3px] absolute justify-center text-yellow-500 text-2xl font-bold font-['Inter'] leading-8">RÉSUMÉ ACHAT</div>
-                    </div>
-                    <div className="w-[702px] h-[634px] left-[44px] top-[140px] absolute justify-center">
-                      <span className="text-black text-xl font-medium font-['Inter'] leading-10">
-                        Acheter n'est pas que dépenser, c'est surtout un investissement stratégique !<br/><br/>
-                        Réduire le coût d'acquisition direct tout en maîtrisant les délais et les contrats tiers fera croître votre part de marché rapidement.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="w-[777px] h-[799px] relative bg-white rounded-2xl shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-300 overflow-hidden">
-                     <div className="w-[702px] h-[634px] left-[44px] top-[140px] absolute justify-center flex items-center justify-center">
-                        <span className="text-[#1A73E8] text-3xl font-bold font-['Inter'] text-center">Négociation et anticipation seront vos facteurs clés de succès !</span>
-                     </div>
-                  </div>
+                <div className="bg-white rounded-2xl shadow-lg border border-zinc-200 p-6 sm:p-8 md:p-10 h-full">
+                  <div className="text-yellow-500 text-lg sm:text-xl font-bold uppercase mb-3 text-center">RÉSUMÉ ACHAT</div>
+                  <p className="text-gray-700 text-base sm:text-lg font-medium leading-relaxed text-center">
+                    Acheter n'est pas que dépenser, c'est surtout un investissement stratégique !<br/><br/>
+                    Réduire le coût d'acquisition direct tout en maîtrisant les délais et les contrats tiers fera croître votre part de marché rapidement.
+                  </p>
+                </div>
+                <div className="bg-white rounded-2xl shadow-lg border border-zinc-200 p-6 sm:p-8 md:p-10 h-full flex items-center justify-center">
+                  <h2 className="text-[#1A73E8] text-2xl sm:text-3xl font-extrabold text-center uppercase leading-tight">
+                    Négociation et anticipation seront vos facteurs clés de succès !
+                  </h2>
                 </div>
               </>
             )}
-
-            {/* Addition of desired image in bottom right */}
-            <div className="absolute bottom-5 right-5 z-20">
-                <img src={tutorielImg} alt="Tutoriel Character" className="w-[200px] h-auto object-contain" />
-            </div>
-
-            {/* Arrows */}
-            <div className="left-[1649px] top-[490px] absolute cursor-pointer hover:scale-110 transition-transform z-30" onClick={nextSlide}>
-              <svg width="43" height="43" viewBox="0 0 43 43" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="43" height="43" rx="21.5" fill="#F3F0DF"/>
-                <path d="M18.9917 14.3335L26.2095 22.7543L18.9917 31.1752" stroke="#746D38" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <div className="left-[10.74px] top-[469.74px] absolute cursor-pointer hover:scale-110 transition-transform z-30" onClick={prevSlide}>
-              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="43.5259" y="42.9967" width="43" height="43" rx="21.5" transform="rotate(179.295 43.5259 42.9967)" fill="#F3F0DF"/>
-                <path d="M24.3589 30.8981L17.038 22.5667L24.1516 14.0577" stroke="#746D38" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-
-            {/* Header top bar */}
-            <div className="w-[1702px] h-20 left-[2px] top-0 absolute bg-[#0d9488] rounded-tl-[20px] rounded-tr-[20px] flex items-center justify-center">
-              <div className="flex items-center gap-3.5">
-               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" clipRule="evenodd" d="M8.12673 3.56055C7.76931 3.24284 7.23069 3.24284 6.87327 3.56055C5.98775 4.34768 4.67284 4.38188 3.75 3.66317V20.337C4.67284 19.6183 5.98775 19.6525 6.87327 20.4396C7.23069 20.7573 7.76931 20.7573 8.12673 20.4396C9.05248 19.6167 10.4475 19.6167 11.3733 20.4396C11.7307 20.7573 12.2693 20.7573 12.6267 20.4396C13.5525 19.6167 14.9475 19.6167 15.8733 20.4396C16.2307 20.7573 16.7693 20.7573 17.1267 20.4396C18.0122 19.6525 19.3272 19.6183 20.25 20.337V3.66317C19.3272 4.38188 18.0122 4.34768 17.1267 3.56055C16.7693 3.24284 16.2307 3.24284 15.8733 3.56055C14.9475 4.38344 13.5525 4.38344 12.6267 3.56055C12.2693 3.24284 11.7307 3.24284 11.3733 3.56055C10.4475 4.38344 9.05248 4.38344 8.12673 3.56055ZM5.87673 2.43943C6.80248 1.61654 8.19752 1.61654 9.12327 2.43943C9.48069 2.75714 10.0193 2.75714 10.3767 2.43943C11.3025 1.61654 12.6975 1.61654 13.6233 2.43943C13.9807 2.75714 14.5193 2.75714 14.8767 2.43943C15.8025 1.61654 17.1975 1.61654 18.1233 2.43943C18.4807 2.75714 19.0193 2.75714 19.3767 2.43943C20.2963 1.62202 21.75 2.27482 21.75 3.50519V20.495C21.75 21.7253 20.2963 22.3781 19.3767 21.5607C19.0193 21.243 18.4807 21.243 18.1233 21.5607C17.1975 22.3836 15.8025 22.3836 14.8767 21.5607C14.5193 21.243 13.9807 21.243 13.6233 21.5607C12.6975 22.3836 11.3025 22.3836 10.3767 21.5607C10.0193 21.243 9.48069 21.243 9.12327 21.5607C8.19752 22.3836 6.80248 22.3836 5.87673 21.5607C5.51931 21.243 4.98069 21.243 4.62327 21.5607C3.70369 22.3781 2.25 21.7253 2.25 20.495V3.50519C2.25 2.27482 3.70369 1.62202 4.62327 2.43943C4.98069 2.75714 5.51931 2.75714 5.87673 2.43943ZM6.75 8.50017C6.75 8.08595 7.08579 7.75017 7.5 7.75017H16.5C16.9142 7.75017 17.25 8.08595 17.25 8.50017C17.25 8.91438 16.9142 9.25017 16.5 9.25017H7.5C7.08579 9.25017 6.75 8.91438 6.75 8.50017ZM6.75 12.0002C6.75 11.586 7.08579 11.2502 7.5 11.2502H16.5C16.9142 11.2502 17.25 11.586 17.25 12.0002C17.25 12.4144 16.9142 12.7502 16.5 12.7502H7.5C7.08579 12.7502 6.75 12.4144 6.75 12.0002ZM6.75 15.5002C6.75 15.086 7.08579 14.7502 7.5 14.7502H16.5C16.9142 14.7502 17.25 15.086 17.25 15.5002C17.25 15.9144 16.9142 16.2502 16.5 16.2502H7.5C7.08579 16.2502 6.75 15.9144 6.75 15.5002Z" fill="white"/>
-               </svg>
-                <div className="text-white text-xl font-bold font-['Inter'] leading-6">Tutoriel Achat</div>
-              </div>
-              <div className="absolute right-6 cursor-pointer hover:bg-white/20 p-2 rounded-full transition-colors" onClick={onClose}>
-                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M23.75 13.75L15 21.25L6.25 13.75" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M23.75 8.75L15 16.25L6.25 8.75" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-            </div>
-
           </div>
+        </div>
+
+        {/* Navigation bar */}
+        <div className="p-4 sm:p-6 bg-gray-50 border-t border-gray-100 flex items-center justify-between flex-shrink-0">
+          <button 
+            onClick={prevSlide}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-gray-200 text-gray-700 font-bold text-sm hover:bg-gray-50 transition-all shadow-sm active:scale-95"
+          >
+            <ChevronLeft className="w-5 h-5" />
+            Précédent
+          </button>
+          
+          {/* Progress dots */}
+          <div className="flex gap-2">
+            {[0, 1, 2].map(i => (
+              <div key={i} className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${currentSlide === i ? 'bg-[#167ABC] w-6' : 'bg-gray-300'}`} />
+            ))}
+          </div>
+
+          <button 
+            onClick={nextSlide}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#167ABC] text-white font-bold text-sm hover:bg-[#1369a3] transition-all shadow-sm active:scale-95"
+          >
+            Suivant
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
       </div>
     </div>

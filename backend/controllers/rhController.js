@@ -145,7 +145,7 @@ export const saveRHDecision = async (req, res) => {
                 dept: dept || r.dept || 'Production',
                 date: new Date(),
                 level: 'Lvl 1',
-                avatar: r.avatar || 'https://via.placeholder.com/40',
+                avatar: r.avatar || 'https://ui-avatars.com/api/?name=Employe&background=random&color=fff',
                 status: 'Active'
             }));
             await Promise.all(memberPromises);

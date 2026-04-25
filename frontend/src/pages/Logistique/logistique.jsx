@@ -167,29 +167,37 @@ const Logistique = () => {
     const handleRefresh = () => setRefreshKey(prev => prev + 1);
 
     return (
-        <div className="min-h-full bg-gray-50 flex flex-col overflow-x-hidden">
-            <div className="flex-grow p-0 sm:p-2 lg:p-4">
+        <div className="min-h-screen bg-gray-50 flex flex-col overflow-x-hidden font-['Inter']">
+            <div className="flex-grow p-2 sm:p-4 lg:p-6">
                 <div className="max-w-[1500px] mx-auto space-y-8">
                     {/* Dashboard Logistique Dynamique */}
                     <Dashboard {...dashboardData} />
 
                     {/* Top Section - Besoin Logistique (Full Width) */}
-                    <BesoinLog />
+                    <div className="w-full">
+                        <BesoinLog />
+                    </div>
 
                     {/* Middle Section - Decisions Logistique */}
-                    <DecisionLog />
+                    <div className="w-full">
+                        <DecisionLog />
+                    </div>
 
                     {/* Bottom Section - Flotte de Camions */}
-                    <ListeCam onRefresh={handleRefresh} />
+                    <div className="w-full">
+                        <ListeCam onRefresh={handleRefresh} />
+                    </div>
                 </div>
             </div>
 
             {/* Footer Tutorial Button */}
-            <div
-                className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 pb-4"
-                onClick={() => setIsTutorielOpen(true)}
-            >
-                <TutorielLog />
+            <div className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6 mb-24">
+                <div
+                    onClick={() => setIsTutorielOpen(true)}
+                    className="cursor-pointer"
+                >
+                    <TutorielLog />
+                </div>
             </div>
 
             <TutorielLogistiqueModal
@@ -206,5 +214,6 @@ const Logistique = () => {
         </div>
     );
 };
+
 
 export default Logistique;

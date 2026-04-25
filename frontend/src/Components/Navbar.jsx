@@ -17,7 +17,7 @@ function Navbar({ isDarkMode, onToggleDarkMode, onEventsClick, onMenuClick }) {
                 if (user.avatarUrl) {
                     setUserAvatar(user.avatarUrl);
                 }
-            } catch (err) {}
+            } catch (err) { }
         }
     }, []);
 
@@ -100,7 +100,7 @@ function Navbar({ isDarkMode, onToggleDarkMode, onEventsClick, onMenuClick }) {
                 </button>
 
                 {/* User Info / Avatar */}
-                <div 
+                <div
                     className="flex items-center gap-2 pl-1 sm:pl-2 cursor-pointer group"
                     onClick={() => navigate('/profile')}
                 >

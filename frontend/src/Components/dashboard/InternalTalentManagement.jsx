@@ -9,6 +9,8 @@ const InternalTalentManagement = () => {
     const [showDatePicker, setShowDatePicker] = React.useState(false);
     const [showFilterDropdown, setShowFilterDropdown] = React.useState(false);
     const [showPersonnelPanel, setShowPersonnelPanel] = React.useState(false);
+    const [showPanelHeader, setShowPanelHeader] = React.useState(false);
+    const [activeMembersForPanel, setActiveMembersForPanel] = useState([]);
 
     const [members, setMembers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -16,6 +18,7 @@ const InternalTalentManagement = () => {
     const [totalPages, setTotalPages] = useState(1);
     const [totalMembers, setTotalMembers] = useState(0);
     const [selectedMembers, setSelectedMembers] = useState(new Set());
+    const [selectedMemberObjects, setSelectedMemberObjects] = useState([]);
 
     // Search and Filter States
     const [searchQuery, setSearchQuery] = useState('');
@@ -68,11 +71,27 @@ const InternalTalentManagement = () => {
         fetchMembers(page);
     };
 
-    const toggleMember = (id) => {
+    const toggleMember = (member) => {
+        const id = member._id;
+        const isSelected = selectedMembers.has(id);
+
         setSelectedMembers(prev => {
             const next = new Set(prev);
-            next.has(id) ? next.delete(id) : next.add(id);
+            if (isSelected) {
+                next.delete(id);
+            } else {
+                next.add(id);
+            }
             return next;
+        });
+
+        setSelectedMemberObjects(prevList => {
+            if (isSelected) {
+                return prevList.filter(m => m._id !== id);
+            } else {
+                if (prevList.some(m => m._id === id)) return prevList;
+                return [...prevList, member];
+            }
         });
     };
 
@@ -96,19 +115,25 @@ const InternalTalentManagement = () => {
         const allMemberIds = members.map(m => m._id);
         const allSelectedInCurrentView = allMemberIds.every(id => selectedMembers.has(id));
 
-        if (allSelectedInCurrentView) {
-            setSelectedMembers(prev => {
-                const next = new Set(prev);
+        setSelectedMembers(prev => {
+            const next = new Set(prev);
+            if (allSelectedInCurrentView) {
                 allMemberIds.forEach(id => next.delete(id));
-                return next;
-            });
-        } else {
-            setSelectedMembers(prev => {
-                const next = new Set(prev);
+            } else {
                 allMemberIds.forEach(id => next.add(id));
-                return next;
-            });
-        }
+            }
+            return next;
+        });
+
+        setSelectedMemberObjects(prevList => {
+            if (allSelectedInCurrentView) {
+                return prevList.filter(m => !allMemberIds.includes(m._id));
+            } else {
+                const currentIds = new Set(prevList.map(m => m._id));
+                const newMembers = members.filter(m => !currentIds.has(m._id));
+                return [...prevList, ...newMembers];
+            }
+        });
     };
 
     // Build page number list: show max 7 pages around current
@@ -120,6 +145,20 @@ const InternalTalentManagement = () => {
         if (end - start < maxVisible - 1) start = Math.max(1, end - maxVisible + 1);
         for (let i = start; i <= end; i++) pages.push(i);
         return pages;
+    };
+
+    const handleOpenPersonnelPanelForMember = (member) => {
+        setActiveMembersForPanel([member]);
+        setShowPanelHeader(false);
+        setShowPersonnelPanel(true);
+    };
+
+    const handleOpenPersonnelPanelForSelected = () => {
+        setActiveMembersForPanel(selectedMemberObjects);
+        setShowPanelHeader(true);
+        if (selectedMemberObjects.length > 0) {
+            setShowPersonnelPanel(true);
+        }
     };
 
     return (
@@ -179,22 +218,22 @@ const InternalTalentManagement = () => {
                                 </div>
                                 <div className="relative flex items-center gap-1">
                                     <button
-                                        className={`h-8 px-3 rounded-lg flex justify-center items-center gap-2 transition-colors ${dateRange.startDate ? 'bg-[#CDE3F2] text-[#126296]' : 'bg-zinc-100 hover:bg-zinc-200'}`}
+                                        className={`h-8 px-3 rounded-lg flex justify-center items-center gap-2 transition-colors ${dateRange.startDate ? 'bg-blue-100 text-[#167ABC]' : 'bg-zinc-100 hover:bg-zinc-200'}`}
                                         onClick={() => setShowDatePicker(!showDatePicker)}
                                     >
                                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M11.334 9.33317C11.7022 9.33317 12.0007 9.03469 12.0007 8.6665C12.0007 8.29831 11.7022 7.99984 11.334 7.99984C10.9658 7.99984 10.6673 8.29831 10.6673 8.6665C10.6673 9.03469 10.9658 9.33317 11.334 9.33317Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
-                                            <path d="M11.334 11.9998C11.7022 11.9998 12.0007 11.7014 12.0007 11.3332C12.0007 10.965 11.7022 10.6665 11.334 10.6665C10.9658 10.6665 10.6673 10.965 10.6673 11.3332C10.6673 11.7014 10.9658 11.9998 11.334 11.9998Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
-                                            <path d="M8.66732 8.6665C8.66732 9.03469 8.36884 9.33317 8.00065 9.33317C7.63246 9.33317 7.33399 9.03469 7.33399 8.6665C7.33399 8.29831 7.63246 7.99984 8.00065 7.99984C8.36884 7.99984 8.66732 8.29831 8.66732 8.6665Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
-                                            <path d="M8.66732 11.3332C8.66732 11.7014 8.36884 11.9998 8.00065 11.9998C7.63246 11.9998 7.33399 11.7014 7.33399 11.3332C7.33399 10.965 7.63246 10.6665 8.00065 10.6665C8.36884 10.6665 8.66732 10.965 8.66732 11.3332Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
-                                            <path d="M4.66732 9.33317C5.03551 9.33317 5.33399 9.03469 5.33399 8.6665C5.33399 8.29831 5.03551 7.99984 4.66732 7.99984C4.29913 7.99984 4.00065 8.29831 4.00065 8.6665C4.00065 9.03469 4.29913 9.33317 4.66732 9.33317Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
-                                            <path d="M4.66732 11.9998C5.03551 11.9998 5.33399 11.7014 5.33399 11.3332C5.33399 10.965 5.03551 10.6665 4.66732 10.6665C4.29913 10.6665 4.00065 10.965 4.00065 11.3332C4.00065 11.7014 4.29913 11.9998 4.66732 11.9998Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
-                                            <path fillRule="evenodd" clipRule="evenodd" d="M4.66732 1.1665C4.94346 1.1665 5.16732 1.39036 5.16732 1.6665V2.17498C5.60865 2.1665 6.09487 2.1665 6.62962 2.1665H9.3716C9.90636 2.1665 10.3927 2.1665 10.834 2.17498V1.6665C10.834 1.39036 11.0578 1.1665 11.334 1.1665C11.6101 1.1665 11.834 1.39036 11.834 1.6665V2.2179C12.0073 2.23111 12.1714 2.24772 12.3267 2.26859C13.1083 2.37368 13.7409 2.59509 14.2398 3.094C14.7387 3.59291 14.9601 4.22554 15.0652 5.00716C15.1673 5.76663 15.1673 6.73704 15.1673 7.9622V9.37078C15.1673 10.5959 15.1673 11.5664 15.0652 12.3259C14.9601 13.1075 14.7387 13.7401 14.2398 14.239C13.7409 14.7379 13.1083 14.9593 12.3267 15.0644C11.5672 15.1665 10.5968 15.1665 9.37162 15.1665H6.62971C5.40455 15.1665 4.43411 15.1665 3.67464 15.0644C2.89302 14.9593 2.26039 14.7379 1.76148 14.239C1.26257 13.7401 1.04116 13.1075 0.936074 12.3259C0.833966 11.5664 0.833974 10.596 0.833985 9.37078V7.96223C0.833974 6.73705 0.833966 5.76663 0.936074 5.00716C1.04116 4.22554 1.26257 3.59291 1.76148 3.094C2.26039 2.59509 2.89302 2.37368 3.67464 2.26859C3.82992 2.24772 3.99402 2.23111 4.16732 2.2179V1.6665C4.16732 1.39036 4.39118 1.1665 4.66732 1.1665Z" fill={dateRange.startDate ? '#126296' : '#A1A1AA'} />
+                                            <path d="M11.334 9.33317C11.7022 9.33317 12.0007 9.03469 12.0007 8.6665C12.0007 8.29831 11.7022 7.99984 11.334 7.99984C10.9658 7.99984 10.6673 8.29831 10.6673 8.6665C10.6673 9.03469 10.9658 9.33317 11.334 9.33317Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
+                                            <path d="M11.334 11.9998C11.7022 11.9998 12.0007 11.7014 12.0007 11.3332C12.0007 10.965 11.7022 10.6665 11.334 10.6665C10.9658 10.6665 10.6673 10.965 10.6673 11.3332C10.6673 11.7014 10.9658 11.9998 11.334 11.9998Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
+                                            <path d="M8.66732 8.6665C8.66732 9.03469 8.36884 9.33317 8.00065 9.33317C7.63246 9.33317 7.33399 9.03469 7.33399 8.6665C7.33399 8.29831 7.63246 7.99984 8.00065 7.99984C8.36884 7.99984 8.66732 8.29831 8.66732 8.6665Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
+                                            <path d="M8.66732 11.3332C8.66732 11.7014 8.36884 11.9998 8.00065 11.9998C7.63246 11.9998 7.33399 11.7014 7.33399 11.3332C7.33399 10.965 7.63246 10.6665 8.00065 10.6665C8.36884 10.6665 8.66732 10.965 8.66732 11.3332Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
+                                            <path d="M4.66732 9.33317C5.03551 9.33317 5.33399 9.03469 5.33399 8.6665C5.33399 8.29831 5.03551 7.99984 4.66732 7.99984C4.29913 7.99984 4.00065 8.29831 4.00065 8.6665C4.00065 9.03469 4.29913 9.33317 4.66732 9.33317Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
+                                            <path d="M4.66732 11.9998C5.03551 11.9998 5.33399 11.7014 5.33399 11.3332C5.33399 10.965 5.03551 10.6665 4.66732 10.6665C4.29913 10.6665 4.00065 10.965 4.00065 11.3332C4.00065 11.7014 4.29913 11.9998 4.66732 11.9998Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
+                                            <path fillRule="evenodd" clipRule="evenodd" d="M4.66732 1.1665C4.94346 1.1665 5.16732 1.39036 5.16732 1.6665V2.17498C5.60865 2.1665 6.09487 2.1665 6.62962 2.1665H9.3716C9.90636 2.1665 10.3927 2.1665 10.834 2.17498V1.6665C10.834 1.39036 11.0578 1.1665 11.334 1.1665C11.6101 1.1665 11.834 1.39036 11.834 1.6665V2.2179C12.0073 2.23111 12.1714 2.24772 12.3267 2.26859C13.1083 2.37368 13.7409 2.59509 14.2398 3.094C14.7387 3.59291 14.9601 4.22554 15.0652 5.00716C15.1673 5.76663 15.1673 6.73704 15.1673 7.9622V9.37078C15.1673 10.5959 15.1673 11.5664 15.0652 12.3259C14.9601 13.1075 14.7387 13.7401 14.2398 14.239C13.7409 14.7379 13.1083 14.9593 12.3267 15.0644C11.5672 15.1665 10.5968 15.1665 9.37162 15.1665H6.62971C5.40455 15.1665 4.43411 15.1665 3.67464 15.0644C2.89302 14.9593 2.26039 14.7379 1.76148 14.239C1.26257 13.7401 1.04116 13.1075 0.936074 12.3259C0.833966 11.5664 0.833974 10.596 0.833985 9.37078V7.96223C0.833974 6.73705 0.833966 5.76663 0.936074 5.00716C1.04116 4.22554 1.26257 3.59291 1.76148 3.094C2.26039 2.59509 2.89302 2.37368 3.67464 2.26859C3.82992 2.24772 3.99402 2.23111 4.16732 2.2179V1.6665C4.16732 1.39036 4.39118 1.1665 4.66732 1.1665Z" fill={dateRange.startDate ? '#167ABC' : '#A1A1AA'} />
                                         </svg>
                                         {dateRange.startDate && (
-                                            <span className="text-xs font-medium text-[#126296]">
+                                            <span className="text-xs font-medium text-[#167ABC]">
                                                 {new Date(dateRange.startDate + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })}
-                                                {dateRange.endDate && ` – ${new Date(dateRange.endDate + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })}`}
+                                                {dateRange.endDate && ` â€“ ${new Date(dateRange.endDate + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' })}`}
                                             </span>
                                         )}
                                     </button>
@@ -236,7 +275,7 @@ const InternalTalentManagement = () => {
                             {members.length > 0 && members.every(m => selectedMembers.has(m._id)) ? (
                                 <div data-svg-wrapper data-state="selected">
                                     <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="9" y="9" width="18" height="18" rx="6.2" fill="#126296" stroke="#126296" strokeWidth="2" />
+                                        <rect x="9" y="9" width="18" height="18" rx="6.2" fill="#167ABC" stroke="#167ABC" strokeWidth="2" />
                                         <path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" />
                                     </svg>
                                 </div>
@@ -279,11 +318,11 @@ const InternalTalentManagement = () => {
                         <div key={member._id || `member-${index}`} className={`self-stretch inline-flex justify-start items-center border-b border-zinc-100 transition-colors py-1 ${selectedMembers.has(member._id) ? 'bg-blue-50' : 'hover:bg-zinc-50'}`}>
                             {/* Checkbox */}
                             <div className="w-12 px-1 flex justify-center items-center">
-                                <div className="p-1 cursor-pointer" onClick={() => toggleMember(member._id)}>
+                                <div className="p-1 cursor-pointer" onClick={() => toggleMember(member)}>
                                     {selectedMembers.has(member._id) ? (
                                         <div data-svg-wrapper data-state="selected">
                                             <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <rect x="9" y="9" width="18" height="18" rx="6.2" fill="#126296" stroke="#126296" strokeWidth="2" />
+                                                <rect x="9" y="9" width="18" height="18" rx="6.2" fill="#167ABC" stroke="#167ABC" strokeWidth="2" />
                                                 <path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" />
                                             </svg>
                                         </div>
@@ -298,13 +337,13 @@ const InternalTalentManagement = () => {
                             </div>
 
                             {/* Member Name & Role */}
-                            <div className="flex-[4] pl-3 py-2 flex flex-col justify-start items-start min-w-0">
+                            <div className="flex-1 md:flex-[4] pl-3 py-2 flex flex-col justify-start items-start min-w-0">
                                 <div className="w-full rounded-lg inline-flex justify-start items-center gap-2 overflow-hidden">
-                                    <img 
-                                        className="w-[38px] h-[38px] rounded-[19px] shrink-0 object-cover" 
-                                        src={member.avatar || `https://i.pravatar.cc/150?u=${member._id || index}`} 
-                                        alt={member.name} 
-                                        onError={(e) => { e.target.onerror = null; e.target.src=`https://ui-avatars.com/api/?name=${encodeURIComponent(member.name || 'M')}&background=EBF4FF&color=167ABC`; }}
+                                    <img
+                                        className="w-[38px] h-[38px] rounded-[19px] shrink-0 object-cover"
+                                        src={member.avatar || `https://i.pravatar.cc/150?u=${member._id || index}`}
+                                        alt={member.name}
+                                        onError={(e) => { e.target.onerror = null; e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name || 'M')}&background=EBF4FF&color=167ABC`; }}
                                     />
                                     <div className="flex-1 min-w-0 flex flex-col justify-start items-start">
                                         <div className="w-full text-zinc-900 text-sm font-semibold font-['Inter'] leading-5 truncate">{member.name}</div>
@@ -314,12 +353,12 @@ const InternalTalentManagement = () => {
                             </div>
 
                             {/* Department */}
-                            <div className="flex-[2] px-3 py-3 flex flex-col justify-start items-start overflow-hidden">
+                            <div className="hidden md:flex md:flex-[2] px-3 py-3 flex flex-col justify-start items-start overflow-hidden">
                                 <div className="w-full text-zinc-900 text-sm font-normal font-['Inter'] leading-5 truncate">{member.dept}</div>
                             </div>
 
                             {/* Date */}
-                            <div className="flex-[2] px-3 py-3 flex flex-col justify-start items-start overflow-hidden">
+                            <div className="hidden md:flex md:flex-[2] px-3 py-3 flex flex-col justify-start items-start overflow-hidden">
                                 <div className="inline-flex justify-start items-center gap-1.5 whitespace-nowrap">
                                     <svg className="shrink-0" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M1.16602 7.00016C1.16602 4.80041 1.16602 3.70025 1.84968 3.01716C2.53277 2.3335 3.63293 2.3335 5.83268 2.3335H8.16602C10.3658 2.3335 11.4659 2.3335 12.149 3.01716C12.8327 3.70025 12.8327 4.80041 12.8327 7.00016V8.16683C12.8327 10.3666 12.8327 11.4667 12.149 12.1498C11.4659 12.8335 10.3658 12.8335 8.16602 12.8335H5.83268C3.63293 12.8335 2.53277 12.8335 1.84968 12.1498C1.16602 11.4667 1.16602 10.3666 1.16602 8.16683V7.00016Z" stroke="#D4D4D8" />
@@ -332,7 +371,7 @@ const InternalTalentManagement = () => {
                             </div>
 
                             {/* Level */}
-                            <div className="flex-[1] px-3 py-3 flex flex-col justify-start items-start overflow-hidden">
+                            <div className="hidden md:flex md:flex-[1] px-3 py-3 flex flex-col justify-start items-start overflow-hidden">
                                 <div className="w-full inline-flex justify-start items-center gap-1.5">
                                     <div className="flex-1 h-1.5 bg-zinc-200 rounded-full overflow-hidden">
                                         <div className="h-full bg-[#167ABC] rounded-full" style={{ width: `${(parseInt(member.level?.replace('Lvl ', '') || 1) / 5) * 100}%` }}></div>
@@ -342,8 +381,8 @@ const InternalTalentManagement = () => {
                             </div>
 
                             {/* Actions */}
-                            <div className="flex-[2.5] px-3 py-3 flex justify-center items-center">
-                                <button onClick={() => setShowPersonnelPanel(true)} className="px-2 py-1.5 bg-[#EBF5FF] rounded-lg flex justify-center items-center gap-1.5 hover:bg-blue-100 transition-colors border border-blue-100">
+                            <div className="flex-[1.5] md:flex-[2.5] px-2 py-3 flex justify-center items-center shrink-0">
+                                <button onClick={() => handleOpenPersonnelPanelForMember(member)} className="px-2 py-1.5 bg-[#EBF5FF] rounded-lg flex justify-center items-center gap-1.5 hover:bg-blue-100 transition-colors border border-blue-100 min-w-max">
                                     <span className="text-[#167ABC] text-[10px] xl:text-[11px] font-semibold font-['Inter'] whitespace-nowrap">Gestion du personnel</span>
                                 </button>
                             </div>
@@ -371,7 +410,7 @@ const InternalTalentManagement = () => {
                             <button
                                 key={page}
                                 onClick={() => goToPage(page)}
-                                className={`size-9 min-w-9 px-3.5 py-2 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] flex justify-center items-center overflow-hidden transition-colors ${page === currentPage ? 'bg-[#126296]' : 'bg-zinc-100 hover:bg-zinc-200'}`}
+                                className={`size-9 min-w-9 px-3.5 py-2 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] flex justify-center items-center overflow-hidden transition-colors ${page === currentPage ? 'bg-[#167ABC]' : 'bg-zinc-100 hover:bg-zinc-200'}`}
                                 style={page === currentPage ? { borderRadius: '12px' } : {}}
                             >
                                 <span className={`text-sm font-normal font-['Inter'] leading-5 ${page === currentPage ? 'text-white' : 'text-zinc-900'}`}>{page}</span>
@@ -416,15 +455,15 @@ const InternalTalentManagement = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="self-stretch inline-flex justify-start items-start gap-2.5">
-                <button className="w-80 px-6 py-3.5 bg-white rounded-2xl outline outline-1 outline-offset-[-1px] outline-[#126296] flex justify-center items-center gap-2 hover:bg-blue-50 transition-colors"
+            <div className="self-stretch flex flex-row items-center gap-2.5">
+                <button className="flex-1 px-6 py-3.5 bg-white rounded-2xl outline outline-1 outline-offset-[-1px] outline-[#167ABC] flex justify-center items-center gap-2 hover:bg-blue-50 transition-colors"
                     onClick={() => setSelectedMembers(new Set())}>
-                    <span className="text-[#126296] text-base font-semibold font-['Inter'] leading-6">Annuler</span>
+                    <span className="text-[#167ABC] text-base font-semibold font-['Inter'] leading-6">Annuler</span>
                 </button>
                 <button
-                    className="flex-1 px-6 py-3.5 bg-[#167ABC] rounded-2xl flex justify-center items-center gap-2 hover:bg-[#126296] transition-colors"
-                    onClick={() => setShowPersonnelPanel(true)}>
-                    <span className="text-white text-base font-semibold font-['Inter'] leading-6">Ajouter un membre de l'équipe</span>
+                    className="flex-1 px-6 py-3.5 bg-[#167ABC] rounded-2xl flex justify-center items-center gap-2 hover:bg-blue-700 transition-colors"
+                    onClick={handleOpenPersonnelPanelForSelected}>
+                    <span className="text-white text-base font-semibold font-['Inter'] leading-6">Confirmer</span>
                 </button>
             </div>
 
@@ -432,6 +471,21 @@ const InternalTalentManagement = () => {
             <PersonnelManagementPanel
                 isOpen={showPersonnelPanel}
                 onClose={() => setShowPersonnelPanel(false)}
+                onConfirm={() => {
+                    setSelectedMembers(prev => {
+                        const next = new Set(prev);
+                        activeMembersForPanel.forEach(m => next.add(m._id));
+                        return next;
+                    });
+                    setSelectedMemberObjects(prevList => {
+                        const currentIds = new Set(prevList.map(m => m._id));
+                        const newMembers = activeMembersForPanel.filter(m => !currentIds.has(m._id));
+                        return [...prevList, ...newMembers];
+                    });
+                    setShowPersonnelPanel(false);
+                }}
+                members={activeMembersForPanel}
+                showHeader={showPanelHeader}
             />
         </div>
     );

@@ -3,6 +3,8 @@ import { Factory, Warehouse, Settings, PlusCircle, Wrench, DollarSign, Users, Pa
 import machineIcon from "../../assets/images/machine.png";
 import Bill from '../../assets/icons/Bill.png';
 import Unread from '../../assets/icons/Unread.png';
+import addIcon from '../../assets/icons/addContent.png';
+import minIcon from '../../assets/icons/minContent.png';
 
 const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
     const [activeCategory, setActiveCategory] = useState("BAE");
@@ -18,7 +20,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
         delais: 10,
         temps: 10
     });
-    
+
     // Derived local state
     const [machines, setMachines] = useState([]);
 
@@ -56,7 +58,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
 
         const newMachines = [];
         const startIndex = currentMachines.length + 1;
-        
+
         for (let i = 0; i < buyForm.quantite; i++) {
             newMachines.push({
                 categorie: activeCategory,
@@ -69,10 +71,10 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
         const updatedMachines = [...machines, ...newMachines];
         const newActions = [
             ...(data?.production?.gestionMachines?.actions || []),
-            { 
-                typeAction: 'ACHAT', 
-                categorie: activeCategory, 
-                nom: `Achats Multiples x${buyForm.quantite}`, 
+            {
+                typeAction: 'ACHAT',
+                categorie: activeCategory,
+                nom: `Achats Multiples x${buyForm.quantite}`,
                 fournisseurDetails: {
                     typeFournisseur: selectedFournisseur,
                     quantite: buyForm.quantite,
@@ -81,7 +83,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                     delaisLivraison: buyForm.delais,
                     tempsMiseEnPlace: buyForm.temps
                 },
-                date: new Date() 
+                date: new Date()
             }
         ];
 
@@ -93,7 +95,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                 }
             }
         });
-        
+
         setShowBuyModal(false);
         setActiveMachine(currentMachines.length); // Sélectionner la première nouvelle machine
         // Reset form
@@ -102,7 +104,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
 
     const handleVendre = async () => {
         if (!selectedMachine) return;
-        
+
         const updatedMachines = machines.filter(m => m !== selectedMachine);
         const newActions = [
             ...(data?.production?.gestionMachines?.actions || []),
@@ -122,8 +124,8 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
 
     const handleReparer = async () => {
         if (!selectedMachine) return;
-        
-        const updatedMachines = machines.map(m => 
+
+        const updatedMachines = machines.map(m =>
             m === selectedMachine ? { ...m, etat: 100 } : m
         );
         const newActions = [
@@ -145,15 +147,15 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
     const ouvriersActuels = data?.rh?.nbOuvriers || 0;
     const quantiteProduire = data?.production?.quantiteProduire || 0;
     const niveauComp = data?.rh?.besoinsRecrutement?.atelier1?.niveauCompetenceOuvriers || "Normal";
-    
+
     // Derived simple calculations for immersion
-    const capaciteParMachine = 50; 
+    const capaciteParMachine = 50;
     const ouvriersParMachine = 2;
     const nbMachinesTotales = currentMachines.length;
-    
+
     const maxProduction = nbMachinesTotales * capaciteParMachine;
     const maxOuvriers = nbMachinesTotales * ouvriersParMachine;
-    
+
     const tauxProductivite = maxProduction > 0 ? (Math.min(100, Math.round((quantiteProduire / maxProduction) * 100))) : 0;
     const tauxOccupation = maxOuvriers > 0 ? (Math.min(100, Math.round((ouvriersActuels / maxOuvriers) * 100))) : 0;
 
@@ -166,13 +168,13 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
     return (
         <div className="w-full flex justify-center pb-12">
             <div className="w-full max-w-[1700px] mx-auto px-4 sm:px-6">
-                
+
                 {/* Main Card */}
                 <div className="bg-[#fcfbf7] border border-[#f0ead6] rounded-t-[1.5rem] sm:rounded-t-[2.5rem] p-6 sm:p-10 shadow-sm flex flex-col xl:flex-row gap-8 sm:gap-12 w-full mt-8">
-                    
+
                     {/* LEFT PANEL */}
                     <div className="w-full xl:w-2/3 flex flex-col relative">
-                        <h2 className="text-[24px] sm:text-[32px] font-black text-gray-900 mb-8 tracking-tight">
+                        <h2 className="text-3xl font-bold font-['Inter'] leading-8 text-black dark:text-white mb-8">
                             Gérer vos machines
                         </h2>
 
@@ -202,11 +204,11 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                 <span className="font-bold text-[14px] sm:text-[16px] text-gray-800">
                                     Machines installées
                                 </span>
-                                <button 
+                                <button
                                     onClick={handleAcheterClick}
                                     className="bg-[#A49B49] text-white px-6 sm:px-10 py-2 sm:py-2.5 rounded-full font-bold text-[14px] sm:text-[15px] flex items-center justify-center gap-2 hover:bg-[#8F873A] transition-colors shadow-md active:scale-95"
                                 >
-                                    Acheter <PlusCircle className="w-5 h-5 opacity-90" strokeWidth={2.5}/>
+                                    Acheter <PlusCircle className="w-5 h-5 opacity-90" strokeWidth={2.5} />
                                 </button>
                             </div>
                         </div>
@@ -233,9 +235,9 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                         {/* Machine Display */}
                         {selectedMachine && (
                             <div className="flex flex-col items-center mt-auto w-full px-4 sm:px-10">
-                                <img 
-                                    src={machineIcon} 
-                                    alt="Machine 3D" 
+                                <img
+                                    src={machineIcon}
+                                    alt="Machine 3D"
                                     className="w-full max-w-[500px] h-auto object-contain drop-shadow-2xl mb-6"
                                 />
 
@@ -245,9 +247,9 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                         <span className="font-bold text-gray-800 text-[15px]">{selectedMachine.etat}.00 %</span>
                                     </div>
                                     <div className="w-full h-1 bg-gray-200 rounded-full overflow-hidden relative">
-                                        <div 
-                                            className="absolute top-0 left-0 h-full bg-[#167ABC] transition-all duration-500" 
-                                            style={{ width: `${selectedMachine.etat}%` }} 
+                                        <div
+                                            className="absolute top-0 left-0 h-full bg-[#167ABC] transition-all duration-500"
+                                            style={{ width: `${selectedMachine.etat}%` }}
                                         />
                                     </div>
                                     <div className="w-full h-px bg-gray-200 mt-2" />
@@ -255,13 +257,13 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
 
                                 {/* Action Buttons */}
                                 <div className="flex gap-4 w-full justify-center">
-                                    <button 
+                                    <button
                                         onClick={handleVendre}
                                         className="flex-1 max-w-[220px] py-3.5 rounded-xl bg-[#167ABC] text-white font-bold text-[14px] sm:text-[15px] flex items-center justify-center gap-2 hover:bg-blue-700 transition shadow-md active:scale-95"
                                     >
                                         <DollarSign className="w-5 h-5" /> Vendre
                                     </button>
-                                    <button 
+                                    <button
                                         onClick={handleReparer}
                                         className="flex-1 max-w-[220px] py-3.5 rounded-xl bg-[#1FA54E] text-white font-bold text-[14px] sm:text-[15px] flex items-center justify-center gap-2 hover:bg-green-600 transition shadow-md active:scale-95"
                                     >
@@ -270,7 +272,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                 </div>
                             </div>
                         )}
-                        
+
                         {/* BUY MODAL OVERLAY */}
                         {showBuyModal && (
                             <div className="absolute top-1/4 left-0 w-[95%] sm:w-[450px] bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 animate-slide-up">
@@ -287,7 +289,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                         <label className="flex items-center gap-1.5 text-[15px] font-bold text-gray-800 mb-2">
                                             Type de gamme <Info className="w-4 h-4 text-[#167ABC]" strokeWidth={2} />
                                         </label>
-                                        <select 
+                                        <select
                                             value={gamme}
                                             onChange={(e) => setGamme(e.target.value)}
                                             className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-[14px] font-semibold text-gray-500 outline-none focus:ring-2 focus:ring-blue-100 appearance-none shadow-sm cursor-pointer"
@@ -310,8 +312,8 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                                 const isExpanded = expandedSupplier === idx;
                                                 return (
                                                     <div key={idx} className={`border border-gray-100 rounded-xl overflow-hidden transition-all duration-300 shadow-sm ${isExpanded ? 'bg-white ring-1 ring-gray-100' : 'bg-gray-50'}`}>
-                                                        <button 
-                                                            onClick={() => setExpandedSupplier(idx === expandedSupplier ? null : idx)} 
+                                                        <button
+                                                            onClick={() => setExpandedSupplier(idx === expandedSupplier ? null : idx)}
                                                             className={`w-full flex justify-between items-center px-5 py-4 transition-colors group text-left ${isExpanded ? 'bg-white' : 'hover:bg-gray-100'}`}
                                                         >
                                                             <span className="font-bold text-[14px] text-gray-800">{fournisseur}</span>
@@ -321,7 +323,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                                         {/* Accordion Body */}
                                                         {isExpanded && (
                                                             <div className="px-5 pb-5 flex flex-col gap-4 animate-slide-up bg-white">
-                                                                
+
                                                                 {/* Helper for inputs matching mockup */}
                                                                 {[
                                                                     { label: 'Quantités à acheter par fournisseur', key: 'quantite', type: 'number', val: buyForm.quantite },
@@ -335,7 +337,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                                                             {field.label} <Info className="w-3.5 h-3.5 text-[#167ABC]" strokeWidth={2} />
                                                                         </label>
                                                                         <div className="relative">
-                                                                            <input 
+                                                                            <input
                                                                                 type={field.type === 'number' ? 'text' : 'text'}
                                                                                 value={field.val}
                                                                                 onChange={(e) => {
@@ -345,18 +347,18 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                                                                                 className="w-full bg-white border border-gray-100 rounded-xl pl-4 pr-[80px] py-2.5 text-[14px] font-bold text-gray-500 outline-none shadow-sm focus:ring-2 focus:ring-blue-100 transition-all [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                                                             />
                                                                             {field.type === 'number' && (
-                                                                                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                                                                                    <button 
+                                                                                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-[-26px]">
+                                                                                    <button
                                                                                         onClick={() => setBuyForm({ ...buyForm, [field.key]: Math.max(0, field.val - 1) })}
-                                                                                        className="w-[26px] h-[26px] flex items-center justify-center rounded-md border border-[#167ABC] text-[#167ABC] hover:bg-blue-50 transition active:scale-95 bg-white shadow-sm"
+                                                                                        className="w-7 h-7 flex items-center justify-center rounded-xl hover:bg-[#746D38]/10 transition-all active:scale-95 bg-transparent"
                                                                                     >
-                                                                                        <Minus className="w-4 h-4" strokeWidth={2.5} />
+                                                                                        <img src={minIcon} alt="Minus" className="w-5 h-5 object-contain" style={{ filter: 'brightness(0) saturate(100%) invert(39%) sepia(21%) saturate(1011%) hue-rotate(27deg) brightness(94%) contrast(91%)' }} />
                                                                                     </button>
-                                                                                    <button 
+                                                                                    <button
                                                                                         onClick={() => setBuyForm({ ...buyForm, [field.key]: field.val + 1 })}
-                                                                                        className="w-[26px] h-[26px] flex items-center justify-center rounded-md border border-[#167ABC] text-[#167ABC] hover:bg-blue-50 transition active:scale-95 bg-white shadow-sm"
+                                                                                        className="w-7 h-7 flex items-center justify-center rounded-xl hover:bg-[#746D38]/10 transition-all active:scale-95 bg-transparent"
                                                                                     >
-                                                                                        <Plus className="w-4 h-4" strokeWidth={2.5} />
+                                                                                        <img src={addIcon} alt="Plus" className="w-5 h-5 rotate-180 object-contain" style={{ filter: 'brightness(0) saturate(100%) invert(39%) sepia(21%) saturate(1011%) hue-rotate(27deg) brightness(94%) contrast(91%)' }} />
                                                                                     </button>
                                                                                 </div>
                                                                             )}
@@ -374,13 +376,13 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
 
                                     {/* Actions */}
                                     <div className="flex gap-4">
-                                        <button 
+                                        <button
                                             onClick={() => setShowBuyModal(false)}
                                             className="flex-1 py-3 border border-gray-200 rounded-xl font-bold text-[14px] text-gray-600 hover:bg-gray-50 transition active:scale-95 shadow-sm"
                                         >
                                             Annuler
                                         </button>
-                                        <button 
+                                        <button
                                             onClick={confirmAchat}
                                             className="flex-1 py-3 bg-[#167ABC] rounded-xl font-bold text-[14px] text-white hover:bg-blue-700 transition active:scale-95 shadow-md shadow-blue-200"
                                         >
@@ -394,11 +396,11 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
 
                     {/* RIGHT PANEL - STATS */}
                     <div className="w-full xl:w-1/3 flex flex-col gap-4 relative">
-                        
+
                         {/* Section: Ouvriers */}
                         <div className="flex flex-col rounded-xl overflow-hidden border border-[#d5eaf4]/50 shadow-sm">
                             <div className="bg-[#d5eaf4] px-5 py-4 flex items-center gap-3">
-                                <Users className="w-5 h-5 text-[#167ABC]" strokeWidth={2.5}/>
+                                <Users className="w-5 h-5 text-[#167ABC]" strokeWidth={2.5} />
                                 <h4 className="font-bold text-[#167ABC] text-[15px]">Ouvriers</h4>
                             </div>
                             <div className="bg-[#fefce8] flex flex-col divide-y divide-[#f2ebd4]">
@@ -419,7 +421,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                         {/* Section: Production */}
                         <div className="flex flex-col rounded-xl overflow-hidden border border-[#d5eaf4]/50 shadow-sm">
                             <div className="bg-[#d5eaf4] px-5 py-4 flex items-center gap-3">
-                                <Package className="w-5 h-5 text-[#167ABC]" strokeWidth={2.5}/>
+                                <Package className="w-5 h-5 text-[#167ABC]" strokeWidth={2.5} />
                                 <h4 className="font-bold text-[#167ABC] text-[15px]">Production</h4>
                             </div>
                             <div className="bg-[#fefce8] flex flex-col divide-y divide-[#f2ebd4]">
@@ -439,7 +441,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                         {/* Section: Autre */}
                         <div className="flex flex-col rounded-xl overflow-hidden border border-[#d5eaf4]/50 shadow-sm">
                             <div className="bg-[#d5eaf4] px-5 py-4 flex items-center gap-3">
-                                <FileText className="w-5 h-5 text-[#167ABC]" strokeWidth={2.5}/>
+                                <FileText className="w-5 h-5 text-[#167ABC]" strokeWidth={2.5} />
                                 <h4 className="font-bold text-[#167ABC] text-[15px]">Autre</h4>
                             </div>
                             <div className="bg-[#fefce8] flex flex-col">
@@ -454,7 +456,7 @@ const MachineManagement = ({ data, onUpdate, onOpenTutoriel }) => {
                 </div>
 
                 {/* Bottom Wide Button */}
-                <button 
+                <button
                     onClick={onOpenTutoriel}
                     className="w-full h-20 bg-[#167ABC] rounded-b-[1.5rem] sm:rounded-b-[2.5rem] shadow-[0px_-4px_10px_0px_rgba(22,122,188,0.25)] flex justify-center items-center cursor-pointer hover:opacity-90 transition-all active:scale-[0.99]"
                 >

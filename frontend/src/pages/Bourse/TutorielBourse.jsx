@@ -4,7 +4,7 @@ import Unread from '../../assets/icons/Unread.png';
 
 const TutorielBourse = () => {
     return (
-        <div className="w-full max-w-[1707px] h-20 relative bg-[#0d9488] rounded-tl-[20px] rounded-tr-[20px] shadow-[0px_-4px_10px_0px_rgba(13,148,136,0.25)] flex justify-center items-center cursor-pointer hover:opacity-90 transition-opacity mx-auto">
+        <div className="w-full max-w-[1707px] h-20 relative bg-[#167ABC] rounded-tl-[20px] rounded-tr-[20px] shadow-[0px_-4px_10px_0px_rgba(22,122,188,0.25)] flex justify-center items-center cursor-pointer hover:opacity-90 transition-opacity mx-auto">
             <div className="inline-flex justify-center items-center gap-3.5">
                 <img src={Bill} alt="Tutorial icon" className="w-6 h-6 object-contain" />
                 <div className="flex justify-center items-center gap-2">

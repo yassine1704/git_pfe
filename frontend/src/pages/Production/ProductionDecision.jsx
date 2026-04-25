@@ -5,6 +5,8 @@ import MachineManagement from "./MachineManagement";
 import { Info, Plus, Minus } from "lucide-react";
 import api from "../../api/axios";
 import Dashboard from "../../Components/dashboard/Dashboard";
+import addIcon from '../../assets/icons/addContent.png';
+import minIcon from '../../assets/icons/minContent.png';
 import TutorielProdModal from "./TutorielProdModal";
 import ModuleChatbot from '../../Components/ModuleChatbot/ModuleChatbot';
 import productionService from "../../api/productionService";
@@ -219,7 +221,7 @@ const ProductionDecision = () => {
 
                 <div className="flex flex-col xl:flex-row gap-4 sm:gap-8 items-stretch">
 
-                    
+
                     {/* LEFT SIDE: Information Cards (Stacked) */}
                     <div className="flex flex-col gap-6 w-full xl:w-[45%]">
                         <ProductionNeeds data={allDecisions} onUpdate={handleUpdate} />
@@ -227,7 +229,7 @@ const ProductionDecision = () => {
 
                     {/* RIGHT SIDE_SIDE: Production Decision Blue Card */}
                     <div className="bg-[#d5eaf4] dark:bg-[#1E2A3B]/70 transition-colors duration-300 rounded-[1.5rem] sm:rounded-[2.5rem] p-5 sm:p-10 shadow-sm border border-transparent dark:border-[#2E3440] flex flex-col w-full xl:w-[55%] relative">
-                        <h2 className="text-[22px] sm:text-[28px] font-black text-gray-900 dark:text-white mb-6 mt-2 tracking-tight">
+                        <h2 className="text-3xl font-bold font-['Inter'] leading-8 text-black dark:text-white mb-6 mt-2 whitespace-nowrap">
                             Vos décisions : Département production
                         </h2>
 
@@ -262,18 +264,18 @@ const ProductionDecision = () => {
                                             onChange={(e) => setQuantity(Math.max(0, parseInt(e.target.value || 0)))}
                                             className="flex-1 w-1/2 bg-transparent outline-none text-[14px] sm:text-[15px] font-bold text-gray-900 dark:text-white placeholder:text-gray-200 dark:placeholder:text-slate-700 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                         />
-                                        <div className="flex gap-2 ml-4">
-                                            <button 
-                                                onClick={() => setQuantity((q) => Math.max(0, q - 1))} 
-                                                className="w-8 h-8 flex items-center justify-center bg-white dark:bg-[#272B35] border-2 border-[#167ABC] rounded-lg text-[#167ABC] transform active:scale-95 transition-all hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                        <div className="flex gap-[-26px] ml-4">
+                                            <button
+                                                onClick={() => setQuantity((q) => Math.max(0, q - 1))}
+                                                className="w-8 h-8 flex items-center justify-center rounded-2xl hover:bg-blue-50 transition-all active:scale-95 bg-transparent"
                                             >
-                                                <Minus className="w-4 h-4 stroke-[3]" />
+                                                <img src={minIcon} alt="Minus" className="w-5 h-5 object-contain" />
                                             </button>
-                                            <button 
-                                                onClick={() => setQuantity((q) => q + 1)} 
-                                                className="w-8 h-8 flex items-center justify-center bg-white dark:bg-[#272B35] border-2 border-[#167ABC] rounded-lg text-[#167ABC] transform active:scale-95 transition-all hover:bg-blue-50 dark:hover:bg-blue-900/30"
+                                            <button
+                                                onClick={() => setQuantity((q) => q + 1)}
+                                                className="w-8 h-8 flex items-center justify-center rounded-2xl hover:bg-blue-50 transition-all active:scale-95 bg-transparent"
                                             >
-                                                <Plus className="w-4 h-4 stroke-[3]" />
+                                                <img src={addIcon} alt="Plus" className="w-5 h-5 rotate-180 object-contain" />
                                             </button>
                                         </div>
                                     </div>
@@ -309,7 +311,7 @@ const ProductionDecision = () => {
 
                                 {/* Bottom buttons */}
                                 <div className="flex gap-4 mt-6">
-                                 <button
+                                    <button
                                         onClick={handleCancel}
                                         className="flex-1 py-3.5 rounded-2xl bg-white dark:bg-transparent text-[#167ABC] text-[15px] font-bold shadow-sm hover:bg-gray-50 dark:hover:bg-slate-800/30 border border-[#167ABC] transition-all active:scale-95"
                                     >
@@ -340,7 +342,7 @@ const ProductionDecision = () => {
                 <MachineManagement data={allDecisions} onUpdate={handleUpdate} onOpenTutoriel={() => setIsTutorielOpen(true)} />
             </div>
 
-            <TutorielProdModal 
+            <TutorielProdModal
                 isOpen={isTutorielOpen}
                 onClose={() => setIsTutorielOpen(false)}
             />
@@ -353,7 +355,8 @@ const ProductionDecision = () => {
                 </div>
             )}
 
-            <style dangerouslySetInnerHTML={{ __html: `
+            <style dangerouslySetInnerHTML={{
+                __html: `
                 @keyframes slide-up {
                     from { transform: translateY(100px); opacity: 0; }
                     to { transform: translateY(0); opacity: 1; }
@@ -368,11 +371,11 @@ const ProductionDecision = () => {
                 .animate-float { animation: float 6s ease-in-out infinite; }
             `}} />
 
-            <ModuleChatbot 
-                moduleName="production" 
-                title="Expert Production Support" 
-                accentColor="#10b981" 
-                greeting="Bonjour ! Je vous aide à optimiser vos ateliers et vos capacités machines." 
+            <ModuleChatbot
+                moduleName="production"
+                title="Expert Production Support"
+                accentColor="#10b981"
+                greeting="Bonjour ! Je vous aide à optimiser vos ateliers et vos capacités machines."
             />
         </div>
     );

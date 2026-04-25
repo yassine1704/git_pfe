@@ -33,13 +33,13 @@
 }
 
 .budget-btn:hover {
- border-color: #2196F3;
+ border-color: var(--colors-base-primary);
  background-color: #f8f9ff;
 }
 
 .budget-btn.active {
- background-color: #167ABC;
- border-color: #167ABC;
+ background-color: var(--colors-base-primary);
+ border-color: var(--colors-base-primary);
  color: white;
  font-weight: 600;
  font-size: 19.12px;

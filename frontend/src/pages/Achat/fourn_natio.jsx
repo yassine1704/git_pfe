@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FiSearch, FiChevronDown, FiMinus, FiPlus, FiLoader, FiInfo } from 'react-icons/fi';
 import fournisseurService from '../../api/fournisseurService';
+import addIcon from '../../assets/icons/addContent.png';
+import minIcon from '../../assets/icons/minContent.png';
 
 const BACKEND_URL = import.meta.env.VITE_API_URL;
 
@@ -136,93 +138,93 @@ const FournisseurNatio = ({ selectedSupplierId, onSelect, quantities, onQuantity
                             const suppId = supplier.id || supplier._id;
                             const isSelected = selectedSupplierId === suppId;
                             return <div key={suppId} className={`bg-white rounded-xl p-2 flex items-start gap-2.5 transition-all duration-200 ${isSelected ? 'border-2 border-[#1E73BE] shadow-sm' : 'border border-gray-100 hover:border-gray-200 shadow-sm'}`}>
-                                    {/* Portrait */}
-                                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 bg-transparent flex items-center justify-center border border-gray-50">
-                                        <img
-                                            src={resolveImage(supplier.image)}
-                                            alt={supplier.name}
-                                            className="w-full h-full object-contain"
-                                            onError={(e) => {
-                                                e.target.onerror = null;
-                                                e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(supplier.name)}&background=3b82f6&color=fff&size=128`;
-                                            }}
-                                        />
-                                    </div>
+                                {/* Portrait */}
+                                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden shrink-0 bg-transparent flex items-center justify-center border border-gray-50">
+                                    <img
+                                        src={resolveImage(supplier.image)}
+                                        alt={supplier.name}
+                                        className="w-full h-full object-contain"
+                                        onError={(e) => {
+                                            e.target.onerror = null;
+                                            e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(supplier.name)}&background=3b82f6&color=fff&size=128`;
+                                        }}
+                                    />
+                                </div>
 
-                                    {/* Info Content */}
-                                    <div className="flex-1 min-w-0 flex flex-col justify-between h-full min-h-[56px] sm:min-h-[64px]">
-                                        <div>
-                                            {/* Top row */}
-                                            <div className="flex flex-wrap justify-between items-start gap-1 mb-0.5">
-                                                <h4 className="text-[10px] sm:text-xs font-black text-gray-900 truncate pr-1 flex-1">{supplier.name}</h4>
-                                                <div className="bg-[#E4F0FB] text-[#1E73BE] px-1.5 py-0.5 rounded-full text-[8.5px] sm:text-[9.5px] font-black whitespace-nowrap">
-                                                    {supplier.price?.toLocaleString()} {supplier.currency || '$'}
-                                                </div>
-                                            </div>
-
-                                            {/* Type */}
-                                            <p className="font-bold text-gray-800 text-[8px] sm:text-[9px] mb-1 leading-tight">
-                                                Type : <span className="font-medium text-gray-500">{supplier.type}</span>
-                                            </p>
-
-                                            {/* Quality bar */}
-                                            <div className="w-full max-w-[100px] sm:max-w-[120px]">
-                                                <div className="flex justify-between text-[7px] sm:text-[8px] font-bold text-gray-400 mb-0.5 uppercase tracking-tighter">
-                                                    <span>Qualité</span>
-                                                    <span>{supplier.quality}%</span>
-                                                </div>
-                                                <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
-                                                    <div
-                                                        className="h-full bg-[#1E73BE] rounded-full transition-all duration-700 ease-out"
-                                                        style={{ width: `${supplier.quality}%` }}
-                                                    ></div>
-                                                </div>
+                                {/* Info Content */}
+                                <div className="flex-1 min-w-0 flex flex-col justify-between h-full min-h-[56px] sm:min-h-[64px]">
+                                    <div>
+                                        {/* Top row */}
+                                        <div className="flex flex-wrap justify-between items-start gap-1 mb-0.5">
+                                            <h4 className="text-[10px] sm:text-xs font-black text-gray-900 truncate pr-1 flex-1">{supplier.name}</h4>
+                                            <div className="bg-[#E4F0FB] text-[#1E73BE] px-1.5 py-0.5 rounded-full text-[8.5px] sm:text-[9.5px] font-black whitespace-nowrap">
+                                                {supplier.price?.toLocaleString()} {supplier.currency || '$'}
                                             </div>
                                         </div>
 
-                                        {/* Bottom row (Quantities + Button) */}
-                                        <div className="flex items-end justify-between mt-1.5 gap-1.5">
-                                            {isSelected ? (
-                                                <div className="flex-1 min-w-0">
-                                                    <div className="flex items-center gap-1 text-[7.5px] sm:text-[8.5px] font-black text-gray-700 mb-0.5 whitespace-nowrap overflow-hidden">
-                                                        <span className="truncate">Qté</span><FiInfo className="text-[#1E73BE] w-2 h-2 shrink-0" />
-                                                    </div>
-                                                    <div className="flex items-center justify-between border border-gray-200 rounded px-1 py-0.5 w-full max-w-[80px] sm:max-w-[90px] bg-white">
-                                                        <span className="text-[9px] sm:text-[10px] font-black text-gray-950 leading-none">
-                                                            {internalQuantities[suppId] || 0}
-                                                        </span>
-                                                        <div className="flex items-center gap-0.5">
-                                                            <button
-                                                                onClick={(e) => { e.stopPropagation(); handleQuantityChange(suppId, -1); }}
-                                                                className="w-[0.9rem] h-[0.9rem] flex items-center justify-center rounded-[2px] border border-[#1E73BE] text-[#1E73BE] hover:bg-blue-50 transition-colors"
-                                                            >
-                                                                <FiMinus className="w-1.5 h-1.5 stroke-[3]" />
-                                                            </button>
-                                                            <button
-                                                                onClick={(e) => { e.stopPropagation(); handleQuantityChange(suppId, 1); }}
-                                                                className="w-[0.9rem] h-[0.9rem] flex items-center justify-center rounded-[2px] border border-[#1E73BE] text-[#1E73BE] hover:bg-blue-50 transition-colors"
-                                                            >
-                                                                <FiPlus className="w-1.5 h-1.5 stroke-[3]" />
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            ) : (
-                                                <div className="flex-1"></div>
-                                            )}
+                                        {/* Type */}
+                                        <p className="font-bold text-gray-800 text-[8px] sm:text-[9px] mb-1 leading-tight">
+                                            Type : <span className="font-medium text-gray-500">{supplier.type}</span>
+                                        </p>
 
-                                            <button
-                                                onClick={() => onSelect && onSelect(isSelected ? null : supplier)}
-                                                className={`px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-[3px] text-[7.5px] sm:text-[8.5px] font-black transition-all duration-300 whitespace-nowrap flex-shrink-0 mb-0.5 ${isSelected
-                                                        ? 'bg-[#1E73BE] text-white hover:bg-[#155A96]'
-                                                        : 'bg-[#1E73BE] text-white hover:bg-[#155A96]'
-                                                    }`}
-                                            >
-                                                {isSelected ? 'Désélectionner' : 'sélectionner'}
-                                            </button>
+                                        {/* Quality bar */}
+                                        <div className="w-full max-w-[100px] sm:max-w-[120px]">
+                                            <div className="flex justify-between text-[7px] sm:text-[8px] font-bold text-gray-400 mb-0.5 uppercase tracking-tighter">
+                                                <span>Qualité</span>
+                                                <span>{supplier.quality}%</span>
+                                            </div>
+                                            <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                                                <div
+                                                    className="h-full bg-[#1E73BE] rounded-full transition-all duration-700 ease-out"
+                                                    style={{ width: `${supplier.quality}%` }}
+                                                ></div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>;
+
+                                    {/* Bottom row (Quantities + Button) */}
+                                    <div className="flex items-end justify-between mt-1.5 gap-1.5">
+                                        {isSelected ? (
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-center gap-1 text-[7.5px] sm:text-[8.5px] font-black text-gray-700 mb-0.5 whitespace-nowrap overflow-hidden">
+                                                    <span className="truncate">Qté</span><FiInfo className="text-[#1E73BE] w-2 h-2 shrink-0" />
+                                                </div>
+                                                <div className="flex items-center justify-between border border-gray-200 rounded px-1 py-0.5 w-full max-w-[80px] sm:max-w-[90px] bg-white">
+                                                    <span className="text-[9px] sm:text-[10px] font-black text-gray-950 leading-none">
+                                                        {internalQuantities[suppId] || 0}
+                                                    </span>
+                                                    <div className="flex items-center gap-[-6px]">
+                                                        <button
+                                                            onClick={(e) => { e.stopPropagation(); handleQuantityChange(suppId, -1); }}
+                                                            className="w-5 h-5 flex items-center justify-center rounded-lg hover:bg-blue-50 transition-all active:scale-95"
+                                                        >
+                                                            <img src={minIcon} alt="Minus" className="w-4 h-4 object-contain" />
+                                                        </button>
+                                                        <button
+                                                            onClick={(e) => { e.stopPropagation(); handleQuantityChange(suppId, 1); }}
+                                                            className="w-5 h-5 flex items-center justify-center rounded-lg hover:bg-blue-50 transition-all active:scale-95"
+                                                        >
+                                                            <img src={addIcon} alt="Plus" className="w-4 h-4 rotate-180 object-contain" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="flex-1"></div>
+                                        )}
+
+                                        <button
+                                            onClick={() => onSelect && onSelect(isSelected ? null : supplier)}
+                                            className={`px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-[3px] text-[7.5px] sm:text-[8.5px] font-black transition-all duration-300 whitespace-nowrap flex-shrink-0 mb-0.5 ${isSelected
+                                                ? 'bg-[#1E73BE] text-white hover:bg-[#155A96]'
+                                                : 'bg-[#1E73BE] text-white hover:bg-[#155A96]'
+                                                }`}
+                                        >
+                                            {isSelected ? 'Désélectionner' : 'sélectionner'}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>;
                         })}
 
                         {filteredSuppliers.length === 0 && (

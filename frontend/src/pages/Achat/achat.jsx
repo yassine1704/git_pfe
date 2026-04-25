@@ -10,7 +10,7 @@ import achatService from "../../api/achatService";
 
 const Achat = () => {
     const [isTutorielOpen, setIsTutorielOpen] = useState(false);
-    
+
     // --- Dashboard logic starts here ---
     const [orders, setOrders] = useState([]);
     const [activeFilter, setActiveFilter] = useState("Tous");
@@ -144,24 +144,26 @@ const Achat = () => {
     }, [orders, activeFilter]);
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
-            <div className="flex-grow p-0 sm:p-2 lg:p-4">
+        <div className="min-h-screen bg-gray-50 flex flex-col overflow-x-hidden font-['Inter']">
+            <div className="flex-grow p-2 sm:p-4 lg:p-6">
                 <div className="max-w-[1500px] mx-auto space-y-8">
                     {/* Grand Dashboard Intégré en haut */}
                     <Dashboard {...dashboardData} />
 
                     {/* Top Section - Besoin Achat (Full Width) */}
-                    <BesoinAchat />
+                    <div className="w-full">
+                        <BesoinAchat />
+                    </div>
 
                     {/* Middle Section - Grid Layout */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         {/* Left Side - Decisions Achat */}
-                        <div className="order-2 lg:order-1 h-full">
+                        <div className="h-full">
                             <DecisionAchat />
                         </div>
 
                         {/* Right Side - Assurance et Logiciels */}
-                        <div className="order-3 lg:order-2 h-full">
+                        <div className="h-full">
                             <Assurance />
                         </div>
                     </div>
@@ -169,26 +171,29 @@ const Achat = () => {
             </div>
 
             {/* Footer Tutorial Button */}
-            <div 
-                className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 mt-auto pb-8"
-                onClick={() => setIsTutorielOpen(true)}
-            >
-                <TutorielAchat />
+            <div className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6 mb-24">
+                <div
+                    onClick={() => setIsTutorielOpen(true)}
+                    className="cursor-pointer"
+                >
+                    <TutorielAchat />
+                </div>
             </div>
 
-            <TutorielAchatModal 
-                isOpen={isTutorielOpen} 
-                onClose={() => setIsTutorielOpen(false)} 
+            <TutorielAchatModal
+                isOpen={isTutorielOpen}
+                onClose={() => setIsTutorielOpen(false)}
             />
 
-            <ModuleChatbot 
-                moduleName="achat" 
-                title="Expert Achats Support" 
-                accentColor="#f97316" 
-                greeting="Bonjour ! Je vous assiste dans la gestion de vos fournisseurs et stocks." 
+            <ModuleChatbot
+                moduleName="achat"
+                title="Expert Achats Support"
+                accentColor="#f97316"
+                greeting="Bonjour ! Je vous assiste dans la gestion de vos fournisseurs et stocks."
             />
         </div>
     );
 };
+
 
 export default Achat;

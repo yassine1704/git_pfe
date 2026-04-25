@@ -14,7 +14,7 @@
 }
 
 .summary-header {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, var(--colors-base-primary) 0%, var(--colors-base-primary-hover) 100%);
   color: white;
   padding: 30px;
   display: flex;
@@ -46,7 +46,7 @@
 
 .btn-back:hover, .btn-pdf:hover {
   background: white;
-  color: #3b82f6;
+  color: var(--colors-base-primary);
 }
 
 .summary-content {
@@ -116,8 +116,8 @@
 }
 
 .budget-tier.bas {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #e0f2fe;
+  color: var(--colors-base-primary-hover);
 }
 
 .budget-tier.moyenne {
@@ -145,7 +145,7 @@
 }
 
 .campaign-summary-card h4 {
-  color: #1e40af;
+  color: var(--colors-base-primary-hover);
   margin-bottom: 12px;
   font-size: 16px;
   font-weight: 600;
@@ -198,15 +198,15 @@
 }
 
 .result-card {
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  border: 2px solid #3b82f6;
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+  border: 2px solid var(--colors-base-primary);
   border-radius: 12px;
   padding: 24px;
   text-align: center;
 }
 
 .result-card h4 {
-  color: #1e40af;
+  color: var(--colors-base-primary-hover);
   margin-bottom: 12px;
   font-size: 14px;
   font-weight: 600;
@@ -216,7 +216,7 @@
 .result-value {
   font-size: 24px;
   font-weight: 700;
-  color: #1d4ed8;
+  color: var(--colors-base-primary-hover);
 }
 
 /* Summary Footer */
@@ -259,22 +259,54 @@
     flex-direction: column;
     gap: 20px;
     text-align: center;
+    padding: 20px;
+  }
+  
+  .summary-header h1 {
+    font-size: 22px;
+  }
+  
+  .summary-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  
+  .btn-back, .btn-pdf {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .summary-content {
+    padding: 20px;
   }
   
   .brand-summary {
     flex-direction: column;
     text-align: center;
+    gap: 20px;
   }
   
   .campaigns-summary {
     grid-template-columns: 1fr;
+    gap: 15px;
   }
   
   .results-summary {
     grid-template-columns: 1fr;
+    gap: 15px;
   }
   
   .summary-footer {
     flex-direction: column;
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .summary-footer .btn-cancel,
+  .summary-footer .btn-confirm {
+    max-width: 100%;
+    width: 100%;
+    padding: 12px;
   }
 }

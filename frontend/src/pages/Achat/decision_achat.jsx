@@ -63,14 +63,14 @@ const DecisionAchat = () => {
             const priceNum = typeof rawPrice === 'number'
                 ? rawPrice
                 : parseInt(String(rawPrice).replace(/[^0-9]/g, '')) || 0;
-            
+
             const orderData = {
                 orderId: `CMD-${Date.now().toString().slice(-6)}`,
                 fournisseur: `${selectedSupplier.name} (${activeRange.toUpperCase()})`,
-                articles: [{ 
-                    nom: activeComponent, 
-                    quantite: quantity, 
-                    prixUnitaire: priceNum 
+                articles: [{
+                    nom: activeComponent,
+                    quantite: quantity,
+                    prixUnitaire: priceNum
                 }],
                 total: priceNum * quantity
             };
@@ -102,7 +102,7 @@ const DecisionAchat = () => {
                             key={range.id}
                             onClick={() => setActiveRange(range.id)}
                             className={`whitespace-nowrap px-4 sm:px-4.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeRange === range.id
-                                ? 'bg-[#1e73be] text-white shadow-md'
+                                ? 'bg-blue-600 text-white shadow-md'
                                 : 'text-gray-400 hover:text-gray-600'
                                 }`}
                         >
@@ -119,13 +119,13 @@ const DecisionAchat = () => {
                         key={comp.id}
                         onClick={() => setActiveComponent(comp.id)}
                         className={`pb-3 text-sm sm:text-base font-bold transition-all relative ${activeComponent === comp.id
-                            ? 'text-[#1e73be]'
+                            ? 'text-blue-600'
                             : 'text-gray-400 hover:text-gray-600'
                             }`}
                     >
                         {comp.label}
                         {activeComponent === comp.id && (
-                            <div className="absolute bottom-0 left-0 w-full h-1 bg-[#1e73be] rounded-t-full"></div>
+                            <div className="absolute bottom-0 left-0 w-full h-1 bg-blue-600 rounded-t-full"></div>
                         )}
                     </button>
                 ))}
@@ -134,7 +134,7 @@ const DecisionAchat = () => {
             {/* Selection Label */}
             <div className="flex items-center gap-2 mb-6">
                 <span className="text-sm sm:text-base font-semibold text-gray-900">Choix des fournisseurs</span>
-                <FiInfo className="text-blue-500 w-4 h-4 cursor-help" />
+                <FiInfo className="text-blue-600 w-4 h-4 cursor-help" />
             </div>
 
             {/* Supplier Accordions */}
@@ -149,30 +149,30 @@ const DecisionAchat = () => {
                                 {supplier.name}
                             </span>
                             {expandedSupplier === supplier.id ? (
-                                <FiChevronDown className="w-5 h-5 text-blue-500" />
+                                <FiChevronDown className="w-5 h-5 text-blue-600" />
                             ) : (
-                                <FiChevronRight className="w-5 h-5 text-blue-500 group-hover:translate-x-1 transition-transform" />
+                                <FiChevronRight className="w-5 h-5 text-blue-600 group-hover:translate-x-1 transition-transform" />
                             )}
                         </button>
 
                         {expandedSupplier === supplier.id && (
                             <div className="animate-fadeIn p-1 sm:p-2 bg-white/50 rounded-xl border border-white/50 space-y-2">
                                 {supplier.id === 'international' ? (
-                                    <FournisseurInter 
+                                    <FournisseurInter
                                         selectedSupplierId={selectedSupplier?.id}
                                         onSelect={setSelectedSupplier}
                                         quantities={quantities}
                                         onQuantityChange={handleQuantityChange}
                                     />
                                 ) : supplier.id === 'national' ? (
-                                    <FournisseurNatio 
+                                    <FournisseurNatio
                                         selectedSupplierId={selectedSupplier?.id}
                                         onSelect={setSelectedSupplier}
                                         quantities={quantities}
                                         onQuantityChange={handleQuantityChange}
                                     />
                                 ) : (
-                                    <FournisseurLoc 
+                                    <FournisseurLoc
                                         selectedSupplierId={selectedSupplier?.id}
                                         onSelect={setSelectedSupplier}
                                         quantities={quantities}
@@ -189,14 +189,14 @@ const DecisionAchat = () => {
             <div className="flex flex-col sm:flex-row gap-4 mt-10 pt-6 border-t border-blue-200/30">
                 <button
                     onClick={handleAnnuler}
-                    className="flex-1 py-4 px-8 border-2 border-[#1e73be] text-[#1e73be] rounded-2xl font-black text-lg hover:bg-blue-50 transition-all active:scale-[0.98]"
+                    className="flex-1 py-4 px-8 border-2 border-blue-600 text-blue-600 rounded-2xl font-black text-lg hover:bg-blue-50 transition-all active:scale-[0.98]"
                 >
                     Annuler
                 </button>
                 <button
                     onClick={handleConfirmer}
                     disabled={loading}
-                    className={`flex-1 py-4 px-8 bg-[#1e73be] text-white rounded-2xl font-black text-lg shadow-lg shadow-blue-200 hover:bg-[#1a65a9] transition-all active:scale-[0.98] ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className={`flex-1 py-4 px-8 bg-blue-600 text-white rounded-2xl font-black text-lg shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all active:scale-[0.98] ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                     {loading ? 'Traitement...' : 'Confirmer'}
                 </button>

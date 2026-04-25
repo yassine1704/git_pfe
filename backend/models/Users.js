@@ -13,6 +13,8 @@ const UserSchema = new mongoose.Schema({
   },
   password: { type: String, required: true, minlength: 6, select: false },
   role: { type: String, enum: ["super admin", "admin", "joueur"], default: "joueur" },
+  actif: { type: Boolean, default: true },
+  premiereConnexion: { type: Boolean, default: false },
 }, { timestamps: true });
 
 export default mongoose.model("Users", UserSchema);

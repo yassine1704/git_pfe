@@ -209,16 +209,16 @@ const DecisionPanel = () => {
     const noCriteria = age === '' && !Object.values(qualifications).some(v => v) && !Object.values(genres).some(v => v);
 
     return (
-        <div className="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 w-full h-full flex flex-col">
+        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 w-full h-full flex flex-col">
             <div className="flex flex-col items-start self-stretch gap-6">
-                <h1 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-gray-900 whitespace-nowrap truncate">
+                <h1 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-gray-900 break-words">
                     Vos décisions : Département Human-resources
                 </h1>
                 <div className="flex flex-col gap-6 self-stretch">
                     {/* Tabs */}
                     <div className="self-stretch p-[5px] bg-white rounded-2xl flex flex-row items-center gap-1.5 overflow-x-auto no-scrollbar">
                         <div
-                            className={`flex flex-1 px-1.5 py-2 flex-col items-center justify-center rounded-2xl cursor-pointer transition-all duration-200 shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] ${activeTab === 'recrutement'
+                            className={`flex flex-1 shrink-0 min-w-fit px-4 py-2 flex-col items-center justify-center rounded-2xl cursor-pointer transition-all duration-200 shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] ${activeTab === 'recrutement'
                                 ? 'bg-[#167ABC]'
                                 : 'bg-transparent hover:bg-gray-50'
                                 }`}
@@ -229,7 +229,7 @@ const DecisionPanel = () => {
                             </div>
                         </div>
                         <div
-                            className={`flex flex-1 px-1.5 py-2 flex-col items-center justify-center rounded-2xl cursor-pointer transition-all duration-200 shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] ${activeTab === 'gestion'
+                            className={`flex flex-1 shrink-0 min-w-fit px-4 py-2 flex-col items-center justify-center rounded-2xl cursor-pointer transition-all duration-200 shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] ${activeTab === 'gestion'
                                 ? 'bg-[#167ABC]'
                                 : 'bg-transparent hover:bg-gray-50'
                                 }`}
@@ -300,7 +300,7 @@ const DecisionPanel = () => {
                             </div>
 
                             {/* Sourcing & Budget */}
-                            <div className="flex flex-row gap-4 items-end self-stretch">
+                            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end self-stretch w-full">
                                 <div className="flex-[2] flex flex-col gap-2">
                                     <div className="flex items-center gap-1.5 min-h-[28px]">
                                         <span className="text-zinc-800 text-sm sm:text-base xl:text-lg font-bold">
@@ -352,7 +352,7 @@ const DecisionPanel = () => {
                                         </span>
                                         <InfoIcon />
                                     </div>
-                                    <div className="flex bg-[#5A9BD5] h-[48px] px-4 rounded-xl shadow-sm hover:shadow-md transition-all items-center justify-between overflow-hidden">
+                                    <div className="flex bg-[#167ABC] h-[48px] px-4 rounded-xl shadow-sm hover:shadow-md transition-all items-center justify-between overflow-hidden">
                                         <input
                                             type="text"
                                             value={budgetSourcing}
@@ -483,7 +483,7 @@ const DecisionPanel = () => {
                                             </div>
 
                                             <div
-                                                className="flex items-center justify-center bg-[#D6E6F2] py-2.5 rounded-xl cursor-pointer hover:bg-blue-200 transition-colors shadow-sm mt-4"
+                                                className="flex items-center justify-center bg-blue-100 py-2.5 rounded-xl cursor-pointer hover:bg-blue-200 transition-colors shadow-sm mt-4"
                                                 onClick={handleSearch}
                                             >
                                                 <span className="text-[#167ABC] text-sm font-bold">Search</span>
@@ -523,7 +523,7 @@ const DecisionPanel = () => {
                             </div>
 
                             {/* Action Buttons */}
-                            <div className="flex flex-row items-center gap-4 w-full pt-6">
+                            <div className="flex flex-col sm:flex-row items-center gap-4 w-full pt-6">
                                 <button
                                     onClick={resetAll}
                                     className="flex-1 px-8 py-3 bg-white border-2 border-[#167ABC] text-[#167ABC] rounded-2xl hover:bg-blue-50 transition-colors font-bold text-base"
@@ -533,7 +533,7 @@ const DecisionPanel = () => {
                                 </button>
                                 <button
                                     onClick={openModal}
-                                    className="flex-1 px-8 py-3 bg-[#167ABC] text-white rounded-2xl hover:bg-[#126296] transition-colors font-bold text-base shadow-md"
+                                    className="flex-1 px-8 py-3 bg-[#167ABC] text-white rounded-2xl hover:bg-blue-700 transition-colors font-bold text-base shadow-md"
                                     type="button"
                                 >
                                     Confirmer
@@ -581,7 +581,7 @@ const ChevronIcon = ({ open }) => (
         className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         xmlns="http://www.w3.org/2000/svg"
     >
-        <path d="M19.09 8.58L12.84 14.83c-.74.74-1.95.74-2.69 0L3.91 8.58" stroke="#126296" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M19.09 8.58L12.84 14.83c-.74.74-1.95.74-2.69 0L3.91 8.58" stroke="#167ABC" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
@@ -599,7 +599,7 @@ const CheckboxCheckedIcon = () => (
     <div className="shrink-0">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="12" cy="12" r="9" fill="white" stroke="#D4D4D8" strokeWidth="2" />
-            <circle cx="12" cy="12" r="5" fill="#126296" />
+            <circle cx="12" cy="12" r="5" fill="#167ABC" />
         </svg>
     </div>
 );

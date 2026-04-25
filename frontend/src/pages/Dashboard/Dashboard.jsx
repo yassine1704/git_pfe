@@ -105,16 +105,16 @@ function Dashboard() {
     ];
 
     const colors = {
-        blue: { ring: "stroke-blue-500", bg: "stroke-blue-200", dot: "bg-blue-500" },
+        blue: { ring: "stroke-[#167ABC]", bg: "stroke-blue-200", dot: "bg-[#167ABC]" },
         yellow: {
             ring: "stroke-yellow-600",
             bg: "stroke-yellow-200",
             dot: "bg-yellow-600",
         },
         indigo: {
-            ring: "stroke-indigo-500",
-            bg: "stroke-indigo-200",
-            dot: "bg-indigo-500",
+            ring: "stroke-[#167ABC]",
+            bg: "stroke-blue-100",
+            dot: "bg-[#167ABC]",
         },
     };
 
@@ -225,12 +225,12 @@ return (
                                         <Line
                                             type="linear"  // This makes the line sharp, not smooth
                                             dataKey="value"
-                                            stroke="#3B82F6"
+                                            stroke="#167ABC"
                                             strokeWidth={2.5}
                                             strokeLinecap="butt"  // Sharp line ends
                                             strokeLinejoin="miter"  // Sharp corners
                                             dot={false}  // No dots, just a sharp line
-                                            activeDot={{ r: 5, fill: '#3B82F6', strokeWidth: 2, stroke: '#fff' }}
+                                            activeDot={{ r: 5, fill: '#167ABC', strokeWidth: 2, stroke: '#fff' }}
                                             fill="url(#blueGradient)"
                                         />
                                     </LineChart>

@@ -44,7 +44,7 @@ const Decision = ({ onRefresh }) => {
         try {
             setLoading(true);
             const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-            
+
             // Unified API Call
             const API_URL = import.meta.env.VITE_API_URL;
             const response = await fetch(`${API_URL}/api/player-decisions`, {
@@ -90,11 +90,10 @@ const Decision = ({ onRefresh }) => {
             {/* Certification Options */}
             <div className="space-y-2 mb-6 sm:mb-8">
                 {certifications.map((cert) => (
-                    <div 
-                        key={cert.id} 
-                        className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 border-2 ${
-                            expandedId === cert.id ? 'border-transparent shadow-lg' : 'border-transparent shadow-sm'
-                        }`}
+                    <div
+                        key={cert.id}
+                        className={`bg-white rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 border-2 ${expandedId === cert.id ? 'border-transparent shadow-lg' : 'border-transparent shadow-sm'
+                            }`}
                     >
                         <button
                             onClick={() => handleCertificationClick(cert.id)}

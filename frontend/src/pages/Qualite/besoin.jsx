@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { FiMinus, FiPlus, FiInfo } from 'react-icons/fi';
 import besoinImage from '../../assets/images/besoin.png';
 import recrutementService from '../../api/recrutementService';
+import addIcon from '../../assets/icons/addContent.png';
+import minIcon from '../../assets/icons/minContent.png';
 import { toast } from 'react-toastify';
 
 const Besoin = () => {
@@ -67,20 +69,20 @@ const Besoin = () => {
                                 placeholder="Effectif"
                                 className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 text-gray-400 placeholder-gray-300"
                             />
-                            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex gap-2">
+                            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex gap-[-6px]">
                                 <button
                                     onClick={() => setEffectif(prev => Math.max(0, parseInt(prev || 0) - 1).toString())}
-                                    className="border border-blue-500 text-blue-500 hover:bg-blue-50 p-1 rounded-lg transition-all"
+                                    className="p-1 rounded-2xl hover:bg-blue-50 transition-all active:scale-95 flex items-center justify-center"
                                     type="button"
                                 >
-                                    <FiMinus className="w-4 h-4" />
+                                    <img src={minIcon} alt="Minus" className="w-5 h-5 object-contain" />
                                 </button>
                                 <button
                                     onClick={() => setEffectif(prev => (parseInt(prev || 0) + 1).toString())}
-                                    className="border border-blue-500 text-blue-500 hover:bg-blue-50 p-1 rounded-lg transition-all"
+                                    className="p-1 rounded-2xl hover:bg-blue-50 transition-all active:scale-95 flex items-center justify-center"
                                     type="button"
                                 >
-                                    <FiPlus className="w-4 h-4" />
+                                    <img src={addIcon} alt="Plus" className="w-5 h-5 rotate-180 object-contain" />
                                 </button>
                             </div>
                         </div>

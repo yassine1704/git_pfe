@@ -14,9 +14,9 @@ import {
 import Group from "../../assets/images/Group.png";
 
 const defaultColors = {
-    blue: { ring: "stroke-blue-500", bg: "stroke-blue-200", dot: "bg-blue-500" },
+    blue: { ring: "stroke-[#167ABC]", bg: "stroke-blue-200", dot: "bg-[#167ABC]" },
     yellow: { ring: "stroke-yellow-600", bg: "stroke-yellow-200", dot: "bg-yellow-600" },
-    indigo: { ring: "stroke-indigo-500", bg: "stroke-indigo-200", dot: "bg-indigo-500" },
+    indigo: { ring: "stroke-[#167ABC]", bg: "stroke-blue-100", dot: "bg-[#167ABC]" },
 };
 
 function Dashboard({
@@ -27,7 +27,7 @@ function Dashboard({
     chartTitle = "Évolution",
     activeFilter = "Tous",
     filterOptions = ["Tous"],
-    onFilterChange = () => {},
+    onFilterChange = () => { },
     colors = defaultColors,
     totalGlo = 0
 }) {
@@ -48,7 +48,7 @@ function Dashboard({
 
         return (
             <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 no-print">
-                <div 
+                <div
                     className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
                     onClick={onClose}
                 />
@@ -56,7 +56,7 @@ function Dashboard({
                     <div className="px-8 py-6 border-b border-gray-50 dark:border-[#2E3440] flex justify-between items-center text-gray-900 dark:text-white">
                         <div>
                             <h2 className="text-xl font-extrabold flex items-center gap-3">
-                                {type === 'history' ? <BarChart2 className="text-blue-500" /> : <Lightbulb className="text-yellow-500" />}
+                                {type === 'history' ? <BarChart2 className="text-blue-600" /> : <Lightbulb className="text-yellow-500" />}
                                 {type === 'history' ? 'Historique détaillé' : 'Conseils stratégiques'}
                             </h2>
                             <p className="text-gray-500 dark:text-slate-500 text-sm mt-1">{kpi.title}</p>
@@ -71,10 +71,10 @@ function Dashboard({
                                     <ResponsiveContainer width="100%" height="100%">
                                         <LineChart data={chartData}>
                                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" className="dark:stroke-slate-800" />
-                                            <XAxis dataKey="date" tick={{fontSize: 12, fill: '#94a3b8'}} axisLine={false} tickLine={false} />
-                                            <YAxis tick={{fontSize: 12, fill: '#94a3b8'}} axisLine={false} tickLine={false} />
-                                            <Tooltip contentStyle={{borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'}} />
-                                            <Line type="monotone" dataKey="value" stroke="#3B82F6" strokeWidth={4} dot={{r: 6, fill: '#3B82F6', strokeWidth: 2, stroke: '#fff'}} />
+                                            <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+                                            <YAxis tick={{ fontSize: 12, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+                                            <Tooltip contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+                                            <Line type="monotone" dataKey="value" stroke="#167ABC" strokeWidth={4} dot={{ r: 6, fill: '#167ABC', strokeWidth: 2, stroke: '#fff' }} />
                                         </LineChart>
                                     </ResponsiveContainer>
                                 </div>
@@ -89,7 +89,7 @@ function Dashboard({
                                     <div className="space-y-3">
                                         <h4 className="font-bold text-gray-900 dark:text-white">Optimisation Stratégique</h4>
                                         <p className="text-gray-600 dark:text-slate-400 leading-relaxed">
-                                            Pour optimiser votre score de <span className="font-bold text-gray-900 dark:text-white">"{kpi.title}"</span>, 
+                                            Pour optimiser votre score de <span className="font-bold text-gray-900 dark:text-white">"{kpi.title}"</span>,
                                             renforcez les investissements de manière ciblée.
                                         </p>
                                     </div>
@@ -103,9 +103,9 @@ function Dashboard({
     };
 
     return (
-        <div className="w-full relative rounded-2xl sm:rounded-[3rem] overflow-hidden p-4 sm:p-10 bg-white dark:bg-[#1A1D23] shadow-xl border border-gray-100 dark:border-[#2E3440] mb-8 mt-2 transition-colors duration-300">
+        <div className="w-full relative rounded-2xl sm:rounded-[3rem] overflow-hidden p-3.5 sm:p-6 lg:p-10 bg-white dark:bg-[#1A1D23] shadow-xl border border-gray-100 dark:border-[#2E3440] mb-8 mt-2 transition-colors duration-300">
             {title && <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-6 text-left">{title}</h1>}
-            
+
             {printingKpi && (
                 <div className="hidden kpi-print-area text-gray-950 bg-white p-8">
                     <h1 className="text-2xl font-bold mb-4">Rapport - {printingKpi.title}</h1>
@@ -138,33 +138,33 @@ function Dashboard({
                     {kpiData && kpiData.length > 0 && (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {kpiData.map((kpi, i) => (
-                                <div key={i} className="bg-white dark:bg-[#21252D] border border-gray-200 dark:border-[#2E3440] rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
+                                <div key={i} className="bg-white dark:bg-[#21252D] border border-gray-200 dark:border-[#2E3440] rounded-xl p-3 sm:p-5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
                                     <div className="flex justify-between mb-2 relative">
-                                        <h3 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-gray-100 leading-tight min-h-[2.5rem] flex items-center">{kpi.title}</h3>
+                                        <h3 className="text-[10px] sm:text-xs lg:text-sm font-bold text-gray-900 dark:text-gray-100 leading-tight min-h-[2rem] sm:min-h-[2.5rem] flex items-center">{kpi.title}</h3>
                                         <div className="relative">
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); setOpenKpiMenu(openKpiMenu === i ? null : i); }}
-                                                className="text-gray-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-400 transition-colors p-1"
+                                                className="text-gray-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors p-1"
                                             >
                                                 <span className="text-xl leading-none block h-4">…</span>
                                             </button>
 
                                             {openKpiMenu === i && (
                                                 <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-[#21252D] border border-gray-100 dark:border-[#2E3440] rounded-xl shadow-xl z-50 py-1.5 animate-in fade-in slide-in-from-top-2 duration-200">
-                                                    <button 
+                                                    <button
                                                         onClick={() => { setActiveModal({ type: 'history', kpi }); setOpenKpiMenu(null); }}
                                                         className="w-full px-4 py-2 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2.5 transition-colors"
                                                     >
                                                         <BarChart2 className="w-4 h-4" /> Historique détaillé
                                                     </button>
-                                                    <button 
+                                                    <button
                                                         onClick={() => { setActiveModal({ type: 'advice', kpi }); setOpenKpiMenu(null); }}
                                                         className="w-full px-4 py-2 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2.5 transition-colors"
                                                     >
                                                         <Lightbulb className="w-4 h-4" /> Conseils stratégiques
                                                     </button>
                                                     <div className="my-1 border-t border-gray-50 dark:border-[#2E3440]"></div>
-                                                    <button 
+                                                    <button
                                                         onClick={() => { setPrintingKpi(kpi); setOpenKpiMenu(null); }}
                                                         className="w-full px-4 py-2 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-2.5 transition-colors"
                                                     >
@@ -174,20 +174,20 @@ function Dashboard({
                                             )}
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-2 mb-4">
-                                        <span className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white leading-none">{kpi.value}</span>
+                                    <div className="flex items-center gap-2 mb-3 sm:mb-4">
+                                        <span className="text-lg sm:text-2xl font-bold text-gray-800 dark:text-white leading-none">{kpi.value}</span>
                                         {kpi.trend && (
                                             <span className="text-xs bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full font-semibold whitespace-nowrap leading-none">{kpi.trend}</span>
                                         )}
                                     </div>
-                                    <div className="flex items-center gap-3 mt-auto">
-                                        <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0">
+                                    <div className="flex items-center gap-2 sm:gap-3 mt-auto">
+                                        <div className="relative w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0">
                                             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                                                 <circle cx="50" cy="50" r="40" fill="none" strokeWidth="10" className={`${colors[kpi.color || 'blue']?.bg || colors.blue.bg} dark:stroke-slate-800`} />
                                                 <circle cx="50" cy="50" r="40" fill="none" strokeWidth="10" strokeDasharray="251.2" strokeDashoffset={totalGlo > 0 || kpi.value !== "0" ? "62.8" : "251.2"} strokeLinecap="round" className={colors[kpi.color || 'blue']?.ring || colors.blue.ring} />
                                             </svg>
                                         </div>
-                                        <ul className="text-sm space-y-2 flex-1 min-w-0">
+                                        <ul className="text-[10px] sm:text-sm space-y-1.5 sm:space-y-2 flex-1 min-w-0">
                                             {kpi.workshops && kpi.workshops.map((workshop, j) => (
                                                 <li key={j} className="flex items-center justify-between gap-2 min-w-0">
                                                     <div className="flex items-center gap-2 min-w-0">
@@ -274,10 +274,10 @@ function Dashboard({
                                             type="linear"
                                             dataKey="value"
                                             name="Valeur"
-                                            stroke="#3B82F6"
+                                            stroke="#167ABC"
                                             strokeWidth={3}
                                             dot={false}
-                                            activeDot={{ r: 6, fill: '#3B82F6', strokeWidth: 2, stroke: '#fff' }}
+                                            activeDot={{ r: 6, fill: '#167ABC', strokeWidth: 2, stroke: '#fff' }}
                                         />
                                     </LineChart>
                                 </ResponsiveContainer>

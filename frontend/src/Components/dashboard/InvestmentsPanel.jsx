@@ -14,14 +14,33 @@ const InvestmentsPanel = () => {
     const [elearningAcquisition, setElearningAcquisition] = useState([]);
 
     // Logiciels states
+    const [logicielsTab, setLogicielsTab] = useState("RH");
     const [logicielsFeatures, setLogicielsFeatures] = useState([]);
     const [logicielsGarantie, setLogicielsGarantie] = useState([]);
     const [logicielsSAV, setLogicielsSAV] = useState([]);
     const [logicielsFournisseurs, setLogicielsFournisseurs] = useState([]);
     const [logicielsAcquisition, setLogicielsAcquisition] = useState([]);
 
+    // Paie states
+    const [paieFeatures, setPaieFeatures] = useState([]);
+    const [paieGarantie, setPaieGarantie] = useState([]);
+    const [paieSAV, setPaieSAV] = useState([]);
+    const [paieFournisseurs, setPaieFournisseurs] = useState([]);
+    const [paieAcquisition, setPaieAcquisition] = useState([]);
+    const [paieErrors, setPaieErrors] = useState({});
+
+    // Competences states
+    const [compFeatures, setCompFeatures] = useState([]);
+    const [compGarantie, setCompGarantie] = useState([]);
+    const [compSAV, setCompSAV] = useState([]);
+    const [compFournisseurs, setCompFournisseurs] = useState([]);
+    const [compAcquisition, setCompAcquisition] = useState([]);
+    const [compErrors, setCompErrors] = useState({});
+
     // Investment values state
     const [logicielsInv, setLogicielsInv] = useState(1000);
+    const [paieInv, setPaieInv] = useState(1000);
+    const [compInv, setCompInv] = useState(1000);
     const [academyInv, setAcademyInv] = useState(1000);
     const [elearningInv, setElearningInv] = useState(1000);
     const [trophetInv, setTrophetInv] = useState(0);
@@ -34,6 +53,8 @@ const InvestmentsPanel = () => {
 
     // Previous (last confirmed) values
     const [previousLogicielsInv, setPreviousLogicielsInv] = useState(null);
+    const [previousPaieInv, setPreviousPaieInv] = useState(null);
+    const [previousCompInv, setPreviousCompInv] = useState(null);
     const [previousAcademyInv, setPreviousAcademyInv] = useState(null);
     const [previousElearningInv, setPreviousElearningInv] = useState(null);
 
@@ -56,7 +77,16 @@ const InvestmentsPanel = () => {
                 if (elearning) {
                     setElearningInv(elearning.amount);
                     setPreviousElearningInv(elearning.amount);
-                    // Choices (checkboxes/radio buttons) intentionally left empty on reload
+                }
+                const paie = investmentsData.find(inv => inv.type === 'Logiciel de Paie');
+                if (paie) {
+                    setPaieInv(paie.amount);
+                    setPreviousPaieInv(paie.amount);
+                }
+                const comp = investmentsData.find(inv => inv.type === 'Logiciel de Compétences');
+                if (comp) {
+                    setCompInv(comp.amount);
+                    setPreviousCompInv(comp.amount);
                 }
                 const academy = investmentsData.find(inv => inv.type === 'Academy interne');
                 if (academy) {
@@ -114,6 +144,62 @@ const InvestmentsPanel = () => {
         } catch (error) {
             console.error("Error saving logiciels:", error);
         }
+    };
+
+    const resetPaie = () => {
+        setPaieFeatures([]); setPaieGarantie([]); setPaieSAV([]); setPaieFournisseurs([]); setPaieAcquisition([]);
+    };
+
+    const handleConfirmPaie = async () => {
+        const errors = {};
+        if (paieFournisseurs.length === 0) errors.fournisseurs = true;
+        if (paieAcquisition.length === 0) errors.acquisition = true;
+        if (paieFeatures.length === 0) errors.caracteristiques = true;
+        if (paieGarantie.length === 0) errors.garantie = true;
+        if (paieSAV.length === 0) errors.sav = true;
+
+        if (Object.keys(errors).length > 0) {
+            setPaieErrors(errors);
+            return;
+        }
+        setPaieErrors({});
+
+        try {
+            await rhService.updateInvestment({
+                quarter: 1, type: 'Logiciel de Paie', amount: paieInv,
+                choices: { fournisseurs: paieFournisseurs, acquisition: paieAcquisition, caracteristiques: paieFeatures, garantie: paieGarantie, sav: paieSAV }
+            });
+            resetPaie(); setPreviousPaieInv(paieInv);
+            alert('Logiciel de Paie confirmé!');
+        } catch (error) { console.error("Error saving Paie:", error); }
+    };
+
+    const resetComp = () => {
+        setCompFeatures([]); setCompGarantie([]); setCompSAV([]); setCompFournisseurs([]); setCompAcquisition([]);
+    };
+
+    const handleConfirmComp = async () => {
+        const errors = {};
+        if (compFournisseurs.length === 0) errors.fournisseurs = true;
+        if (compAcquisition.length === 0) errors.acquisition = true;
+        if (compFeatures.length === 0) errors.caracteristiques = true;
+        if (compGarantie.length === 0) errors.garantie = true;
+        if (compSAV.length === 0) errors.sav = true;
+
+        if (Object.keys(errors).length > 0) {
+            setCompErrors(errors);
+            return;
+        }
+        setCompErrors({});
+
+        try {
+            await rhService.updateInvestment({
+                quarter: 1, type: 'Logiciel de Compétences', amount: compInv,
+                choices: { fournisseurs: compFournisseurs, acquisition: compAcquisition, caracteristiques: compFeatures, garantie: compGarantie, sav: compSAV }
+            });
+            resetComp(); setPreviousCompInv(compInv);
+            alert('Logiciel de Compétences confirmé!');
+        } catch (error) { console.error("Error saving Compétences:", error); }
     };
 
     const toggleItem = (item) => {
@@ -242,6 +328,18 @@ const InvestmentsPanel = () => {
         setLogicielsAcquisition(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
     };
 
+    const togglePaieFeature = (f) => setPaieFeatures(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const togglePaieGarantie = (f) => setPaieGarantie(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const togglePaieSAV = (f) => setPaieSAV(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const togglePaieFournisseur = (f) => setPaieFournisseurs(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const togglePaieAcquisition = (f) => setPaieAcquisition(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+
+    const toggleCompFeature = (f) => setCompFeatures(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const toggleCompGarantie = (f) => setCompGarantie(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const toggleCompSAV = (f) => setCompSAV(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const toggleCompFournisseur = (f) => setCompFournisseurs(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+    const toggleCompAcquisition = (f) => setCompAcquisition(p => p.includes(f) ? p.filter(i => i !== f) : [...p, f]);
+
     return (
         <div className="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 w-full h-full flex flex-col justify-start items-start gap-4 overflow-hidden">
             <h3 className="w-full text-gray-900 text-base sm:text-lg lg:text-xl xl:text-2xl font-bold font-['Inter'] mb-2 whitespace-nowrap truncate">Investissements</h3>
@@ -270,19 +368,30 @@ const InvestmentsPanel = () => {
                         {expandedItem === "Logiciels" && (
                             <div className="w-full flex flex-col gap-4 pb-4 animate-fadeIn">
                                 {/* Tabs */}
-                                <div className="self-stretch p-[5px] bg-white rounded-2xl flex flex-row items-center gap-2.5 w-full">
-                                    <div className="flex-1 px-3.5 py-2 bg-[#167ABC] rounded-2xl shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] flex justify-center items-center cursor-pointer transition-all">
-                                        <div className="text-center whitespace-nowrap text-[10px] sm:text-xs lg:text-sm xl:text-lg font-semibold font-['Inter'] leading-7 text-white">RH</div>
+                                <div className="self-stretch p-[5px] bg-white rounded-2xl flex flex-row items-center gap-2.5 w-full overflow-x-auto no-scrollbar">
+                                    <div 
+                                        className={`flex-1 px-3.5 py-2 rounded-2xl shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] flex justify-center items-center cursor-pointer transition-all ${logicielsTab === 'RH' ? 'bg-[#167ABC]' : 'hover:bg-gray-50'}`}
+                                        onClick={() => setLogicielsTab('RH')}
+                                    >
+                                        <div className={`text-center whitespace-nowrap text-[10px] sm:text-xs lg:text-sm xl:text-lg font-['Inter'] leading-7 ${logicielsTab === 'RH' ? 'text-white font-semibold' : 'text-gray-500 font-medium'}`}>RH</div>
                                     </div>
-                                    <div className="flex-1 px-3.5 py-2 rounded-2xl shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] flex justify-center items-center cursor-pointer hover:bg-gray-50 transition-all">
-                                        <div className="text-center whitespace-nowrap text-[10px] sm:text-xs lg:text-sm xl:text-lg font-medium font-['Inter'] leading-7 text-gray-500">Paie</div>
+                                    <div 
+                                        className={`flex-1 px-3.5 py-2 rounded-2xl shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] flex justify-center items-center cursor-pointer transition-all ${logicielsTab === 'Paie' ? 'bg-[#167ABC]' : 'hover:bg-gray-50'}`}
+                                        onClick={() => setLogicielsTab('Paie')}
+                                    >
+                                        <div className={`text-center whitespace-nowrap text-[10px] sm:text-xs lg:text-sm xl:text-lg font-['Inter'] leading-7 ${logicielsTab === 'Paie' ? 'text-white font-semibold' : 'text-gray-500 font-medium'}`}>Paie</div>
                                     </div>
-                                    <div className="flex-1 px-3.5 py-2 rounded-2xl shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] flex justify-center items-center cursor-pointer hover:bg-gray-50 transition-all">
-                                        <div className="text-center whitespace-nowrap text-[10px] sm:text-xs lg:text-sm xl:text-lg font-medium font-['Inter'] leading-7 text-gray-500">Compétences</div>
+                                    <div 
+                                        className={`flex-1 px-3.5 py-2 rounded-2xl shadow-[0px_1.195px_2.39px_0px_rgba(0,0,0,0.05)] flex justify-center items-center cursor-pointer transition-all ${logicielsTab === 'Compétences' ? 'bg-[#167ABC]' : 'hover:bg-gray-50'}`}
+                                        onClick={() => setLogicielsTab('Compétences')}
+                                    >
+                                        <div className={`text-center whitespace-nowrap text-[10px] sm:text-xs lg:text-sm xl:text-lg font-['Inter'] leading-7 ${logicielsTab === 'Compétences' ? 'text-white font-semibold' : 'text-gray-500 font-medium'}`}>Compétences</div>
                                     </div>
                                 </div>
 
-                                {/* Stats Grid */}
+                                {logicielsTab === 'RH' && (
+                                    <>
+                                        {/* Stats Grid */}
                                 <div className="w-full flex flex-col justify-start items-start rounded-xl overflow-hidden border border-zinc-200">
                                     <div className="w-full p-4 bg-[#126296] text-white text-lg font-bold font-['Inter'] leading-7">
                                         Récapitulatif des investissements
@@ -505,6 +614,268 @@ const InvestmentsPanel = () => {
                                         Confirmer
                                     </button>
                                 </div>
+                                </>
+                            )}
+
+                            {logicielsTab === 'Paie' && (
+                                <div className="w-full flex flex-col gap-4 pb-4 animate-fadeIn">
+                                    <div className="w-full p-5 bg-zinc-50 rounded-xl flex flex-col gap-5">
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Choix fournisseurs</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2">
+                                                {['Internationaux', 'Nationaux', 'Locaux'].map((item) => (
+                                                    <label key={item} className="flex items-center gap-2 cursor-pointer" onClick={() => { togglePaieFournisseur(item); setPaieErrors(p => ({ ...p, fournisseurs: false })); }}>
+                                                        <div className="p-2 flex items-center">
+                                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                {paieFournisseurs.includes(item) ? (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" stroke="#167ABC" strokeWidth="2" /><circle cx="8" cy="8" r="3" fill="#167ABC" /></>
+                                                                ) : (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" fill="#F4F4F5" /><rect x="1" y="1" width="14" height="14" rx="7" stroke={paieErrors.fournisseurs ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></>
+                                                                )}
+                                                            </svg>
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {paieErrors.fournisseurs && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Mode d'acquisition</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2">
+                                                {['Location', 'Vente'].map((item) => (
+                                                    <label key={item} className="flex items-center gap-2 cursor-pointer" onClick={() => { togglePaieAcquisition(item); setPaieErrors(p => ({ ...p, acquisition: false })); }}>
+                                                        <div className="p-2 flex items-center">
+                                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                {paieAcquisition.includes(item) ? (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" stroke="#167ABC" strokeWidth="2" /><circle cx="8" cy="8" r="3" fill="#167ABC" /></>
+                                                                ) : (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" fill="#F4F4F5" /><rect x="1" y="1" width="14" height="14" rx="7" stroke={paieErrors.acquisition ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></>
+                                                                )}
+                                                            </svg>
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {paieErrors.acquisition && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Caractéristiques</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-1">
+                                                {['Fiches automatisées', 'Gestion des congés', 'Intégration bancaire', 'Déclarations CNSS'].map((attr) => (
+                                                    <label key={attr} className="flex items-center cursor-pointer" onClick={() => { togglePaieFeature(attr); setPaieErrors(p => ({ ...p, caracteristiques: false })); }}>
+                                                        <div className="w-[36px] h-[36px] flex items-center justify-center">
+                                                            {paieFeatures.includes(attr) ? (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" /><path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+                                                            ) : (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6.2" stroke={paieErrors.caracteristiques ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></svg>
+                                                            )}
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{attr}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {paieErrors.caracteristiques && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Garantie</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-1">
+                                                {[
+                                                    { id: 'legales', label: 'Mises à jour légales automatiques' },
+                                                    { id: 'continuite', label: 'Continuité de service garantie' },
+                                                    { id: 'donnees', label: 'Protection des données salariales' }
+                                                ].map((item) => (
+                                                    <label key={item.id} className="flex items-center cursor-pointer" onClick={() => { togglePaieGarantie(item.id); setPaieErrors(p => ({ ...p, garantie: false })); }}>
+                                                        <div className="w-[36px] h-[36px] flex items-center justify-center">
+                                                            {paieGarantie.includes(item.id) ? (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" /><path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+                                                            ) : (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6.2" stroke={paieErrors.garantie ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></svg>
+                                                            )}
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item.label}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {paieErrors.garantie && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">SAV</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-1">
+                                                {[
+                                                    { id: 'juridique', label: 'Assistance juridique' },
+                                                    { id: 'tech', label: 'Support technique prioritaire' },
+                                                    { id: 'formcompt', label: 'Formation comptable' }
+                                                ].map((item) => (
+                                                    <label key={item.id} className="flex items-center cursor-pointer" onClick={() => { togglePaieSAV(item.id); setPaieErrors(p => ({ ...p, sav: false })); }}>
+                                                        <div className="w-[36px] h-[36px] flex items-center justify-center">
+                                                            {paieSAV.includes(item.id) ? (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" /><path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+                                                            ) : (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6.2" stroke={paieErrors.sav ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></svg>
+                                                            )}
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item.label}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {paieErrors.sav && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+                                    </div>
+
+                                    <div className="w-full p-5 bg-blue-50 rounded-xl flex flex-col gap-3.5">
+                                        <div className="flex items-center gap-1.5 pb-2">
+                                            <h4 className="text-zinc-900 text-lg font-semibold font-['Inter'] leading-7">Investissement Logiciel de Paie</h4>
+                                        </div>
+                                        <div className="w-full h-12 px-2.5 py-1.5 bg-white rounded-2xl outline outline-2 outline-zinc-200 flex items-center">
+                                            <NumericStepper value={paieInv} onChange={setPaieInv} placeholder="Prix" />
+                                        </div>
+                                        <div className="text-zinc-500 text-base font-normal font-['Inter'] leading-6">
+                                            {previousPaieInv !== null ? `Valeur précédente : ${previousPaieInv} BA` : 'Aucune valeur précédente'}
+                                        </div>
+                                    </div>
+
+                                    <div className="flex gap-2.5 pt-2">
+                                        <button className="flex-1 px-6 py-3.5 bg-white rounded-2xl outline outline-1 outline-[#167ABC] text-[#167ABC] text-base font-semibold hover:bg-blue-50 transition-colors" onClick={() => { resetPaie(); toggleItem("Logiciels"); }}>Annuler</button>
+                                        <button className="flex-1 px-6 py-3.5 bg-[#167ABC] rounded-2xl text-white text-base font-semibold hover:bg-[#126296] transition-colors" onClick={handleConfirmPaie}>Confirmer</button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {logicielsTab === 'Compétences' && (
+                                <div className="w-full flex flex-col gap-4 pb-4 animate-fadeIn">
+                                    <div className="w-full p-5 bg-zinc-50 rounded-xl flex flex-col gap-5">
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Choix fournisseurs</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2">
+                                                {['Internationaux', 'Nationaux', 'Locaux'].map((item) => (
+                                                    <label key={item} className="flex items-center gap-2 cursor-pointer" onClick={() => { toggleCompFournisseur(item); setCompErrors(p => ({ ...p, fournisseurs: false })); }}>
+                                                        <div className="p-2 flex items-center">
+                                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                {compFournisseurs.includes(item) ? (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" stroke="#167ABC" strokeWidth="2" /><circle cx="8" cy="8" r="3" fill="#167ABC" /></>
+                                                                ) : (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" fill="#F4F4F5" /><rect x="1" y="1" width="14" height="14" rx="7" stroke={compErrors.fournisseurs ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></>
+                                                                )}
+                                                            </svg>
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {compErrors.fournisseurs && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Mode d'acquisition</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2">
+                                                {['Location', 'Vente'].map((item) => (
+                                                    <label key={item} className="flex items-center gap-2 cursor-pointer" onClick={() => { toggleCompAcquisition(item); setCompErrors(p => ({ ...p, acquisition: false })); }}>
+                                                        <div className="p-2 flex items-center">
+                                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                {compAcquisition.includes(item) ? (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" stroke="#167ABC" strokeWidth="2" /><circle cx="8" cy="8" r="3" fill="#167ABC" /></>
+                                                                ) : (
+                                                                    <><rect x="1" y="1" width="14" height="14" rx="7" fill="#F4F4F5" /><rect x="1" y="1" width="14" height="14" rx="7" stroke={compErrors.acquisition ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></>
+                                                                )}
+                                                            </svg>
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {compErrors.acquisition && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Caractéristiques</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-1">
+                                                {['Évaluation 360°', 'Cartographie des talents', 'Suivi des formations', 'Plans de carrière'].map((attr) => (
+                                                    <label key={attr} className="flex items-center cursor-pointer" onClick={() => { toggleCompFeature(attr); setCompErrors(p => ({ ...p, caracteristiques: false })); }}>
+                                                        <div className="w-[36px] h-[36px] flex items-center justify-center">
+                                                            {compFeatures.includes(attr) ? (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" /><path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+                                                            ) : (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6.2" stroke={compErrors.caracteristiques ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></svg>
+                                                            )}
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{attr}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {compErrors.caracteristiques && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">Garantie</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-1">
+                                                {[
+                                                    { id: 'cloud', label: 'Sauvegarde Cloud sécurisée' },
+                                                    { id: 'rgpd', label: 'Conformité RGPD stricte' },
+                                                    { id: 'maj', label: 'Mises à jour système incluses' }
+                                                ].map((item) => (
+                                                    <label key={item.id} className="flex items-center cursor-pointer" onClick={() => { toggleCompGarantie(item.id); setCompErrors(p => ({ ...p, garantie: false })); }}>
+                                                        <div className="w-[36px] h-[36px] flex items-center justify-center">
+                                                            {compGarantie.includes(item.id) ? (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" /><path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+                                                            ) : (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6.2" stroke={compErrors.garantie ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></svg>
+                                                            )}
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item.label}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {compErrors.garantie && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+
+                                        <div className="flex flex-col gap-2">
+                                            <h4 className="text-zinc-700 text-base font-bold font-['Inter'] leading-6">SAV</h4>
+                                            <div className="flex flex-wrap gap-x-4 gap-y-2 pl-1">
+                                                {[
+                                                    { id: 'assistrh', label: 'Assistance RH dédiée' },
+                                                    { id: 'webi', label: 'Webinaires d\'utilisation' },
+                                                    { id: 'support', label: 'Support technique réactif' }
+                                                ].map((item) => (
+                                                    <label key={item.id} className="flex items-center cursor-pointer" onClick={() => { toggleCompSAV(item.id); setCompErrors(p => ({ ...p, sav: false })); }}>
+                                                        <div className="w-[36px] h-[36px] flex items-center justify-center">
+                                                            {compSAV.includes(item.id) ? (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="8" y="8" width="20" height="20" rx="7.2" fill="#126296" /><path d="M13 18.335L16.9986 21.67L22.33 15" stroke="white" strokeWidth="2" strokeLinecap="round" /></svg>
+                                                            ) : (
+                                                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6.2" stroke={compErrors.sav ? '#EF4444' : '#D4D4D8'} strokeWidth="2" /></svg>
+                                                            )}
+                                                        </div>
+                                                        <span className="text-zinc-800 text-base font-normal font-['Inter'] leading-6">{item.label}</span>
+                                                    </label>
+                                                ))}
+                                            </div>
+                                            {compErrors.sav && <p className="text-red-500 text-xs font-medium mt-0.5">⚠ Sélection requise</p>}
+                                        </div>
+                                    </div>
+
+                                    <div className="w-full p-5 bg-blue-50 rounded-xl flex flex-col gap-3.5">
+                                        <div className="flex items-center gap-1.5 pb-2">
+                                            <h4 className="text-zinc-900 text-lg font-semibold font-['Inter'] leading-7">Investissement Logiciel Compétences</h4>
+                                        </div>
+                                        <div className="w-full h-12 px-2.5 py-1.5 bg-white rounded-2xl outline outline-2 outline-zinc-200 flex items-center">
+                                            <NumericStepper value={compInv} onChange={setCompInv} placeholder="Prix" />
+                                        </div>
+                                        <div className="text-zinc-500 text-base font-normal font-['Inter'] leading-6">
+                                            {previousCompInv !== null ? `Valeur précédente : ${previousCompInv} BA` : 'Aucune valeur précédente'}
+                                        </div>
+                                    </div>
+
+                                    <div className="flex gap-2.5 pt-2">
+                                        <button className="flex-1 px-6 py-3.5 bg-white rounded-2xl outline outline-1 outline-[#167ABC] text-[#167ABC] text-base font-semibold hover:bg-blue-50 transition-colors" onClick={() => { resetComp(); toggleItem("Logiciels"); }}>Annuler</button>
+                                        <button className="flex-1 px-6 py-3.5 bg-[#167ABC] rounded-2xl text-white text-base font-semibold hover:bg-[#126296] transition-colors" onClick={handleConfirmComp}>Confirmer</button>
+                                    </div>
+                                </div>
+                            )}
                             </div>
                         )}
                     </div>

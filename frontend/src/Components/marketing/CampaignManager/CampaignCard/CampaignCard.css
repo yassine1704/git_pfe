@@ -15,7 +15,7 @@
 .campaign-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  border-color: #3b82f6;
+  border-color: var(--colors-base-primary);
 }
 
 .campaign-card.selected {
@@ -32,7 +32,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  background: linear-gradient(90deg, var(--colors-base-primary), var(--colors-base-primary-hover));
 }
 
 .campaign-card.moyenne::before {
@@ -77,7 +77,7 @@
 }
 
 .campaign-card:hover .campaign-icon {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, var(--colors-base-primary) 0%, var(--colors-base-primary-hover) 100%);
   color: white;
   transform: scale(1.05);
 }
@@ -235,11 +235,11 @@
 .venue-item {
   grid-column: 1 / -1;
   background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  border-color: #3b82f6;
+  border-color: var(--colors-base-primary);
 }
 
 .venue-item .metric-value {
-  color: #1d4ed8;
+  color: var(--colors-base-primary-hover);
 }
 
 /* Footer */
@@ -297,15 +297,15 @@
 }
 
 .btn-confirm {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, var(--colors-base-primary) 0%, var(--colors-base-primary-hover) 100%);
   color: white;
-  border-color: #1d4ed8;
+  border-color: var(--colors-base-primary-hover);
 }
 
 .btn-confirm:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: linear-gradient(135deg, var(--colors-base-primary-hover) 0%, #0f5a8a 100%);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 12px rgba(22, 122, 188, 0.4);
 }
 
 .btn-confirm.selected {

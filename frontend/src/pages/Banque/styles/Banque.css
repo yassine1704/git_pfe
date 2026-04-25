@@ -256,7 +256,7 @@
 }
 
 .bank-card-value.blue {
-  color: #2563eb;
+  color: var(--colors-base-primary);
 }
 
 .bank-card-footer {
@@ -279,7 +279,7 @@
 
 .bank-card-button {
   width: 100%;
-  background-color: #2563eb;
+  background-color: var(--colors-base-primary);
   color: white;
   border: none;
   padding: 12px;
@@ -291,7 +291,7 @@
 }
 
 .bank-card-button:hover {
-  background-color: #1d4ed8;
+  background-color: var(--colors-base-primary-hover);
 }
 
 /* Loan Tracking Section */
@@ -418,7 +418,7 @@
 
 /* Footer */
 .footer {
-  background-color: #2b82c4;
+  background-color: var(--colors-base-primary);
   color: white;
   padding: 12px 24px;
 }
@@ -557,8 +557,8 @@
   margin-top: 8px;
 }
 .bank-card.selected-bank-card {
-  border: 2px solid #007bff; /* bleu */
-  box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+  border: 2px solid var(--colors-base-primary);
+  box-shadow: 0 0 10px rgba(22, 122, 188, 0.5);
 }
 
 /* Loan Tracking Table */

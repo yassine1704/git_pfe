@@ -123,16 +123,16 @@ const EventList = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white py-8 absolute top-10 left-72 right-0">
-      <div className="px-4 lg:px-8 mx-auto">
+    <div className="min-h-screen bg-white py-8 w-full md:pl-72">
+      <div className="px-4 lg:px-8 mx-auto w-full">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-[#2C3E50] p-4 rounded-lg shadow-lg mb-6 flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-white">
+          <div className="bg-[#2C3E50] p-4 rounded-lg shadow-lg mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <h1 className="text-xl sm:text-2xl font-bold text-white text-center sm:text-left">
               Gestion des Événements
             </h1>
             <button
               onClick={handleAddEvent}
-              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-200"
+              className="w-full sm:w-auto px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-200"
             >
               Ajouter un événement
             </button>
@@ -144,8 +144,9 @@ const EventList = () => {
             </div>
           ) : (
             <div className="bg-white rounded-lg shadow overflow-hidden">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Événement
@@ -230,6 +231,7 @@ const EventList = () => {
                 </tbody>
               </table>
 
+              </div>
               {events.length === 0 && (
                 <div className="text-center py-12 text-gray-500">
                   Aucun événement disponible. Cliquez sur "Ajouter un événement" pour commencer.

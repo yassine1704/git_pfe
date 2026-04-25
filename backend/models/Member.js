@@ -6,7 +6,7 @@ const memberSchema = new mongoose.Schema({
     dept: { type: String, required: true },
     date: { type: Date, required: true },
     level: { type: String, required: true },
-    avatar: { type: String, default: 'https://via.placeholder.com/40' },
+    avatar: { type: String, default: 'https://ui-avatars.com/api/?name=Employe&background=random&color=fff' },
     status: { type: String, enum: ['Active', 'On Leave', 'Contract'], default: 'Active' }
 }, { timestamps: true });
 

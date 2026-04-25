@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './ModuleChatbot.css';
 
-const ModuleChatbot = ({ title = "Expert Support", moduleName = "general", accentColor = "#3b82f6", greeting = "Bonjour ! Comment puis-je vous aider ?" }) => {
+const ModuleChatbot = ({ title = "Expert Support", moduleName = "general", accentColor = "#167ABC", greeting = "Bonjour ! Comment puis-je vous aider ?" }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { from: 'bot', text: greeting }

@@ -12,7 +12,7 @@ import qualiteDecisionService from "../../api/qualiteDecisionService";
 const Qualite = () => {
     const [refreshKey, setRefreshKey] = useState(0);
     const [isTutorielOpen, setIsTutorielOpen] = useState(false);
-    
+
     // --- Dashboard logic starts here ---
     const [ameliorations, setAmeliorations] = useState([]);
     const [decisions, setDecisions] = useState([]);
@@ -184,30 +184,38 @@ const Qualite = () => {
     const handleRefresh = () => setRefreshKey(prev => prev + 1);
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
-            <div className="flex-grow p-0 sm:p-2 lg:p-4">
-                <div className="max-w-[1500px] mx-auto space-y-6">
+        <div className="min-h-screen bg-gray-50 flex flex-col overflow-x-hidden font-['Inter']">
+            <div className="flex-grow p-2 sm:p-4 lg:p-6">
+                <div className="max-w-[1500px] mx-auto space-y-8">
 
                     {/* Dashboard Principal Qualité */}
                     <Dashboard {...dashboardData} />
 
                     {/* Top Section - Besoin (Full Width) */}
-                    <Besoin />
+                    <div className="w-full">
+                        <Besoin />
+                    </div>
 
                     {/* Middle Section - Grid for Decision and Amelioration */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-4">
-                        <Decision onRefresh={handleRefresh} />
-                        <Amelioration onRefresh={handleRefresh} />
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-4">
+                        <div className="h-full">
+                            <Decision onRefresh={handleRefresh} />
+                        </div>
+                        <div className="h-full">
+                            <Amelioration onRefresh={handleRefresh} />
+                        </div>
                     </div>
                 </div>
             </div>
 
-            {/* Tutorial Button at Bottom - Centered Footer Bar */}
-            <div
-                className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-auto pb-8"
-                onClick={() => setIsTutorielOpen(true)}
-            >
-                <TutorielButton />
+            {/* Tutorial Button at Bottom */}
+            <div className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6 mb-24">
+                <div
+                    onClick={() => setIsTutorielOpen(true)}
+                    className="cursor-pointer"
+                >
+                    <TutorielButton />
+                </div>
             </div>
 
             <TutorielQualiteModal
@@ -224,5 +232,6 @@ const Qualite = () => {
         </div>
     );
 };
+
 
 export default Qualite;

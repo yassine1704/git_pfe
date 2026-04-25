@@ -1,0 +1,760 @@
+/* =====================================================
+   GererUtilisateurs.css — Module Gestion Utilisateurs
+   Thème cohérent avec l'application (cream / dark)
+   ===================================================== */
+
+.gu-page {
+  min-height: 100vh;
+  padding: 32px 28px;
+  background: #f5f6fa;
+  transition: background 0.3s;
+}
+
+.dark .gu-page {
+  background: #1A1D23;
+}
+
+/* ---- Header ---- */
+.gu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gu-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1d23;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.3px;
+}
+
+.dark .gu-title {
+  color: #e8ecf0;
+}
+
+.gu-subtitle {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.dark .gu-subtitle {
+  color: #5a6478;
+}
+
+/* ---- Bouton Principal ---- */
+.gu-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--colors-base-primary), var(--colors-base-primary-hover));
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(22, 122, 188, 0.3);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.gu-btn-primary:hover {
+  background: linear-gradient(135deg, var(--colors-base-primary-hover), #115386);
+  box-shadow: 0 6px 16px rgba(22, 122, 188, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ---- Stats Cards ---- */
+.gu-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.gu-stat-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.dark .gu-stat-card {
+  background: #21252D;
+  border-color: #2E3440;
+}
+
+.gu-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.gu-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.gu-stat-icon.blue { background: #e0f2fe; color: var(--colors-base-primary); }
+.gu-stat-icon.green { background: #d1fae5; }
+.gu-stat-icon.red { background: #fee2e2; }
+.gu-stat-icon.yellow { background: #fef3c7; }
+
+.gu-stat-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.dark .gu-stat-label {
+  color: #5a6478;
+}
+
+.gu-stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1d23;
+}
+
+.dark .gu-stat-value {
+  color: #e8ecf0;
+}
+
+/* ---- Search / Filters ---- */
+.gu-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gu-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 14px;
+  flex: 1;
+  min-width: 200px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.dark .gu-search-wrap {
+  background: #21252D;
+  border-color: #2E3440;
+}
+
+.gu-search-wrap input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  color: #1a1d23;
+  width: 100%;
+}
+
+.dark .gu-search-wrap input {
+  color: #e8ecf0;
+}
+
+.gu-search-wrap input::placeholder {
+  color: #9ca3af;
+}
+
+.gu-filter-select {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: border-color 0.2s;
+}
+
+.dark .gu-filter-select {
+  background: #21252D;
+  border-color: #2E3440;
+  color: #c4cdd8;
+}
+
+.gu-filter-select:focus {
+  border-color: var(--colors-base-primary);
+}
+
+/* ---- Table ---- */
+.gu-table-wrap {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.dark .gu-table-wrap {
+  background: #21252D;
+  border-color: #2E3440;
+}
+
+.gu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.gu-table thead {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dark .gu-table thead {
+  background: #272B35;
+  border-bottom-color: #2E3440;
+}
+
+.gu-table th {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dark .gu-table th {
+  color: #5a6478;
+}
+
+.gu-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.dark .gu-table td {
+  border-bottom-color: #2E3440;
+  color: #c4cdd8;
+}
+
+.gu-table tbody tr {
+  transition: background 0.15s;
+}
+
+.gu-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.dark .gu-table tbody tr:hover {
+  background: #272B35;
+}
+
+.gu-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---- User cell ---- */
+.gu-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gu-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.gu-avatar.admin { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+.gu-avatar.joueur { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+
+.gu-user-name {
+  font-weight: 600;
+  color: #1a1d23;
+}
+
+.dark .gu-user-name {
+  color: #e8ecf0;
+}
+
+.gu-user-email {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.dark .gu-user-email {
+  color: #5a6478;
+}
+
+/* ---- Badges ---- */
+.gu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gu-badge.admin {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.gu-badge.joueur {
+  background: #e0f2fe;
+  color: var(--colors-base-primary);
+}
+
+.gu-badge.actif {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.gu-badge.inactif {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.gu-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---- Actions ---- */
+.gu-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gu-btn-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+}
+
+.dark .gu-btn-icon {
+  background: #272B35;
+  border-color: #2E3440;
+}
+
+.gu-btn-icon:hover {
+  transform: scale(1.08);
+}
+
+.gu-btn-icon.edit:hover {
+  background: #e0f2fe;
+  border-color: var(--colors-base-primary);
+  color: var(--colors-base-primary);
+}
+
+.gu-btn-icon.toggle-on:hover {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.gu-btn-icon.toggle-off:hover {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #10b981;
+}
+
+/* ---- Empty state ---- */
+.gu-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+}
+
+.dark .gu-empty {
+  color: #5a6478;
+}
+
+.gu-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+.gu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: gu-fade-in 0.2s ease;
+}
+
+@keyframes gu-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gu-modal {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  animation: gu-slide-up 0.25s ease;
+  overflow: hidden;
+}
+
+.dark .gu-modal {
+  background: #21252D;
+  border: 1px solid #2E3440;
+}
+
+@keyframes gu-slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.gu-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.dark .gu-modal-header {
+  border-bottom-color: #2E3440;
+}
+
+.gu-modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1d23;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dark .gu-modal-title {
+  color: #e8ecf0;
+}
+
+.gu-modal-icon {
+  width: 36px;
+  height: 36px;
+  background: #dbeafe;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.gu-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.dark .gu-modal-close {
+  border-color: #2E3440;
+  color: #5a6478;
+}
+
+.gu-modal-close:hover {
+  background: #f3f4f6;
+  color: #1a1d23;
+}
+
+.dark .gu-modal-close:hover {
+  background: #272B35;
+  color: #e8ecf0;
+}
+
+.gu-modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---- Form fields ---- */
+.gu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gu-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.dark .gu-label {
+  color: #c4cdd8;
+}
+
+.gu-input, .gu-select {
+  height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  color: #1a1d23;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.dark .gu-input, .dark .gu-select {
+  background: #272B35;
+  border-color: #2E3440;
+  color: #e8ecf0;
+}
+
+.gu-input::placeholder {
+  color: #9ca3af;
+}
+
+.gu-input:focus, .gu-select:focus {
+  border-color: var(--colors-base-primary);
+  box-shadow: 0 0 0 3px var(--colors-base-primary-ring);
+}
+
+/* ---- Temp password box ---- */
+.gu-temp-pass {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  border: 1.5px solid #6ee7b7;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gu-temp-pass-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #065f46;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gu-temp-pass-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #064e3b;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  word-break: break-all;
+}
+
+.gu-temp-pass-hint {
+  font-size: 0.75rem;
+  color: #059669;
+}
+
+.gu-copy-btn {
+  align-self: flex-start;
+  padding: 5px 12px;
+  background: #fff;
+  border: 1.5px solid #6ee7b7;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #065f46;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gu-copy-btn:hover {
+  background: #a7f3d0;
+}
+
+/* ---- Modal footer ---- */
+.gu-modal-footer {
+  padding: 16px 24px 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.gu-btn-cancel {
+  padding: 9px 20px;
+  background: #f9fafb;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dark .gu-btn-cancel {
+  background: #272B35;
+  border-color: #2E3440;
+  color: #c4cdd8;
+}
+
+.gu-btn-cancel:hover {
+  background: #f3f4f6;
+}
+
+.gu-btn-submit {
+  padding: 9px 22px;
+  background: linear-gradient(135deg, var(--colors-base-primary), var(--colors-base-primary-hover));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(22, 122, 188, 0.25);
+}
+
+.gu-btn-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--colors-base-primary-hover), #115386);
+  transform: translateY(-1px);
+}
+
+.gu-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- Error / Toast inline ---- */
+.gu-error {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #991b1b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gu-success-msg {
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #065f46;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Toggle switch confirm ---- */
+.gu-confirm-content {
+  padding: 24px;
+  text-align: center;
+}
+
+.gu-confirm-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.gu-confirm-text {
+  font-size: 0.95rem;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.dark .gu-confirm-text {
+  color: #c4cdd8;
+}
+
+.gu-confirm-name {
+  font-weight: 700;
+  color: #1a1d23;
+}
+
+.dark .gu-confirm-name {
+  color: #e8ecf0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .gu-page {
+    padding: 20px 16px;
+  }
+
+  .gu-table th:nth-child(3),
+  .gu-table td:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .gu-table th:nth-child(2),
+  .gu-table td:nth-child(2) {
+    display: none;
+  }
+}

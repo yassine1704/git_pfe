@@ -3,6 +3,8 @@ import { FiMinus, FiPlus, FiInfo } from 'react-icons/fi';
 import ameliorationService from '../../api/ameliorationService';
 import { toast } from 'react-toastify';
 import { FiLoader } from 'react-icons/fi';
+import addIcon from '../../assets/icons/addContent.png';
+import minIcon from '../../assets/icons/minContent.png';
 
 const Amelioration = ({ onRefresh }) => {
     const [activeTab, setActiveTab] = useState('fonctionnement');
@@ -216,20 +218,30 @@ const Amelioration = ({ onRefresh }) => {
                         placeholder="Prix"
                         className="w-full px-4 sm:px-5 py-2.5 sm:py-3 bg-white border border-gray-200 rounded-lg sm:rounded-xl text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#c0b65a] focus:border-transparent placeholder-gray-200 shadow-sm font-bold text-gray-800"
                     />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex gap-2">
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-[-6px]">
                         <button
                             onClick={() => setInvestissement(prev => Math.max(0, parseInt(prev || 0) - 100).toString())}
-                            className="border border-[#6d6a3d] text-[#6d6a3d] hover:bg-yellow-50 p-1 rounded-lg transition-all"
+                            className="p-1 rounded-xl hover:bg-[#c0b65a]/20 transition-all active:scale-95 flex items-center justify-center"
                             type="button"
                         >
-                            <FiMinus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                            <img
+                                src={minIcon}
+                                alt="Minus"
+                                className="w-5 h-5 object-contain"
+                                style={{ filter: 'brightness(0) saturate(100%) invert(39%) sepia(21%) saturate(1011%) hue-rotate(27deg) brightness(94%) contrast(91%)' }}
+                            />
                         </button>
                         <button
                             onClick={() => setInvestissement(prev => (parseInt(prev || 0) + 100).toString())}
-                            className="border border-[#6d6a3d] text-[#6d6a3d] hover:bg-yellow-50 p-1 rounded-lg transition-all"
+                            className="p-1 rounded-xl hover:bg-[#c0b65a]/20 transition-all active:scale-95 flex items-center justify-center"
                             type="button"
                         >
-                            <FiPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                            <img
+                                src={addIcon}
+                                alt="Plus"
+                                className="w-5 h-5 rotate-180 object-contain"
+                                style={{ filter: 'brightness(0) saturate(100%) invert(39%) sepia(21%) saturate(1011%) hue-rotate(27deg) brightness(94%) contrast(91%)' }}
+                            />
                         </button>
                     </div>
                 </div>

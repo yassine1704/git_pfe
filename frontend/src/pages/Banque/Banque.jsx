@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from "react";
 import api from "../../api/axios";
 import Chatbot from "../../Components/BanqueChatBot/BanqueChatBot.jsx";
 import BanqueDecisions from "./BanqueDecisions";
+import TutorielBanque from "./TutorielBanque";
+import TutorielBanqueModal from "./TutorielBanqueModal";
 import "./styles/Banque.css";
 import Dashboard from "../../Components/dashboard/Dashboard";
 import statsService from "../../api/statsService";
@@ -13,6 +15,7 @@ export default function Banque() {
   const [apport, setApport] = useState(0);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [isTutorielOpen, setIsTutorielOpen] = useState(false);
 
   // --- Dashboard logic starts here ---
   const [dashboardLoading, setDashboardLoading] = useState(true);
@@ -125,6 +128,16 @@ export default function Banque() {
           />
         </div>
       </div>
+
+      {/* Footer Tutorial Button */}
+      <div
+        className="max-w-[1500px] mx-auto w-full px-4 sm:px-6 lg:px-8 mt-10 pb-8"
+        onClick={() => setIsTutorielOpen(true)}
+      >
+        <TutorielBanque />
+      </div>
+
+      <TutorielBanqueModal isOpen={isTutorielOpen} onClose={() => setIsTutorielOpen(false)} />
 
       <Chatbot />
     </div>

@@ -9,7 +9,7 @@ import MarketingChatBot from '../ChatBot/MarketingChatBot';
 import MarketingKPIDisplay from '../KPIs/MarketingKPIDisplay';
 import './MarketingDashboard.css';
 
-const MarketingDashboard = () => {
+const MarketingDashboard = ({ onDecisionSaved }) => {
   // All states
   const [selectedBudget, setSelectedBudget] = useState('bas');
   const [brandName, setBrandName] = useState('');
@@ -209,6 +209,8 @@ const MarketingDashboard = () => {
       if (response.data.success) {
         alert('✅ Plan marketing validé avec succès!');
         console.log('Decision confirmed:', response.data.data);
+        // Notify parent to refresh dashboard KPIs
+        if (onDecisionSaved) onDecisionSaved();
         // Optionally reset or navigate
         handleCancel(); // Reset everything
       } else {

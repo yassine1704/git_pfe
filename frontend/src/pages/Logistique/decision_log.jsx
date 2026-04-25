@@ -3,6 +3,7 @@ import { FiChevronDown, FiLayout, FiClock, FiMapPin, FiMaximize2, FiMinimize2, F
 import mapImage from '../../assets/images/map.png';
 import decisionLogisImage from '../../assets/images/decision_logis.png';
 import logistiqueInfraService from '../../api/logistiqueInfraService';
+import icon_log from '../../assets/icons/icon_log.png';
 import { toast } from 'react-toastify';
 
 const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconComponent, options = [] }) => {
@@ -72,8 +73,8 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                             key={range.id}
                             onClick={() => setActiveRange(range.id)}
                             className={`flex-1 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-[13px] font-bold transition-all duration-300 ${activeRange === range.id
-                                ? 'bg-[#1e73be] text-white shadow-md'
-                                : 'text-[#8c96a1] hover:text-[#1e73be]'
+                                ? 'bg-blue-600 text-white shadow-md'
+                                : 'text-[#8c96a1] hover:text-blue-600'
                                 }`}
                         >
                             {range.label}
@@ -88,13 +89,13 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                     <select
                         value={selection}
                         onChange={(e) => setSelection(e.target.value)}
-                        className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all cursor-pointer shadow-sm"
+                        className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-gray-600 appearance-none focus:outline-none focus:ring-2 focus:ring-blue-600/10 transition-all cursor-pointer shadow-sm"
                     >
                         {options.map((opt, idx) => (
                             <option key={idx} value={opt.name}>{opt.name}</option>
                         ))}
                     </select>
-                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-[#1e73be] pointer-events-none w-4 h-4 transition-transform" />
+                    <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-blue-600 pointer-events-none w-4 h-4 transition-transform" />
                 </div>
             )}
 
@@ -120,15 +121,15 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                 {/* Pin and Tooltip Group */}
                 <div className="relative z-20 flex flex-col items-center mt-[-10px] transition-transform group-hover:scale-105 duration-300">
                     {/* The Pin (White dot with blue ring) */}
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-[#1e73be] rounded-full flex items-center justify-center shadow-lg border-[5px] sm:border-[6px] border-[#1e73be] mb-[-4px]">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-600 rounded-full flex items-center justify-center shadow-lg border-[5px] sm:border-[6px] border-blue-600 mb-[-4px]">
                         <div className="w-full h-full bg-white rounded-full" />
                     </div>
-                    
+
                     {/* Tooltip Bubble */}
-                    <div className="bg-[#1e73be] text-white px-5 sm:px-6 py-2 rounded-xl shadow-2xl relative flex flex-col items-center">
+                    <div className="bg-blue-600 text-white px-5 sm:px-6 py-2 rounded-xl shadow-2xl relative flex flex-col items-center">
                         {/* Upward pointing arrow */}
-                        <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#1e73be] rotate-45" />
-                        
+                        <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-blue-600 rotate-45" />
+
                         <div className="text-[9px] sm:text-[10px] font-bold text-blue-100 mb-0.5 whitespace-nowrap">Superficie Actuel</div>
                         <div className="text-[14px] sm:text-[16px] font-bold flex items-baseline gap-1">
                             {superficie} <span className="text-[11px] font-medium opacity-90">m²</span>
@@ -143,11 +144,11 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                     <span className="text-[13px] sm:text-[14px] font-bold text-gray-900 tracking-tight">Superficie à allouer</span>
                     <div className="flex items-center gap-2">
                         <div className="bg-white rounded-xl px-4 py-2 flex items-center shadow-sm border border-gray-100">
-                            <span className="text-[11px] sm:text-[12px] font-medium text-gray-400">Superficie <span className="font-bold text-[#1e73be] ml-1">m²</span></span>
+                            <span className="text-[11px] sm:text-[12px] font-medium text-gray-400">Superficie <span className="font-bold text-blue-600 ml-1">m²</span></span>
                         </div>
-                        <div className="bg-[#60a5fa]/90 text-white px-4 py-2 rounded-xl flex items-center gap-2 shadow-md border border-white/10">
+                        <div className="bg-blue-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 shadow-md border border-white/10 transition-colors">
                             <span className="text-[16px] font-bold leading-none">{superficie}</span>
-                            <FiLayout className="w-4 h-4 opacity-90" />
+                            <img src={icon_log} alt="Wallet" className="w-5 h-5 object-contain" />
                         </div>
                     </div>
                 </div>
@@ -155,7 +156,7 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                 {/* Slider */}
                 <div className="relative h-8 flex items-center">
                     <div className="absolute h-1.5 w-full bg-white/70 shadow-inner rounded-full" />
-                    <div className="absolute h-1.5 bg-[#1e73be] rounded-full transition-all duration-300" style={{ width: `${(superficie / 200) * 100}%` }} />
+                    <div className="absolute h-1.5 bg-blue-600 rounded-full transition-all duration-300" style={{ width: `${(superficie / 200) * 100}%` }} />
                     <input
                         type="range"
                         min="0"
@@ -165,8 +166,8 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                         className="absolute w-full h-8 opacity-0 cursor-pointer z-10"
                     />
                     <div
-                        className="absolute w-5 h-5 bg-white border-[3px] border-[#1e73be] rounded-full shadow-lg pointer-events-none transition-all flex items-center justify-center"
-                        style={{ 
+                        className="absolute w-5 h-5 bg-white border-[3px] border-blue-600 rounded-full shadow-lg pointer-events-none transition-all flex items-center justify-center"
+                        style={{
                             left: `calc(${(superficie / 200) * 100}% - 10px)`,
                             marginLeft: superficie === 0 ? '10px' : superficie === 200 ? '-10px' : '0px'
                         }}
@@ -179,14 +180,14 @@ const DecisionCard = ({ title, hasSelect = true, hasTabs = true, icon: IconCompo
                 <button
                     onClick={handleAnnuler}
                     disabled={loading}
-                    className="flex-1 bg-white text-[#1e73be] border border-[#1e73be] py-2.5 sm:py-3 rounded-xl font-bold text-[13px] hover:bg-blue-50 transition-all active:scale-95 shadow-sm"
+                    className="flex-1 bg-white text-blue-600 border border-blue-600 py-2.5 sm:py-3 rounded-xl font-bold text-[13px] hover:bg-blue-50 transition-all active:scale-95 shadow-sm"
                 >
                     Annuler
                 </button>
                 <button
                     onClick={handleConfirmer}
                     disabled={loading}
-                    className="flex-1 bg-[#1e73be] text-white py-2.5 sm:py-3 rounded-xl font-bold text-[13px] hover:bg-[#165a96] transition-all shadow-md active:scale-95"
+                    className="flex-1 bg-blue-600 text-white py-2.5 sm:py-3 rounded-xl font-bold text-[13px] hover:bg-blue-700 transition-all shadow-md active:scale-95"
                 >
                     {loading ? 'Traitement...' : 'Confirmer'}
                 </button>
@@ -231,7 +232,7 @@ const DecisionLog = () => {
 
             <div className="relative z-10 w-full max-w-[1300px] mx-auto">
                 {isLoading ? (
-                    <div className="flex flex-col items-center justify-center py-32 text-[#1e73be]">
+                    <div className="flex flex-col items-center justify-center py-32 text-blue-600">
                         <FiLoader className="w-10 h-10 animate-spin mb-4" />
                         <p className="text-lg font-bold">Chargement des infrastructures...</p>
                     </div>

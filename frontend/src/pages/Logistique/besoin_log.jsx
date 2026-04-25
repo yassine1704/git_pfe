@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { FiMinus, FiPlus, FiInfo } from 'react-icons/fi';
 import logistiqueImage from '../../assets/images/logistique.png';
+import addIcon from '../../assets/icons/addContent.png';
+import minIcon from '../../assets/icons/minContent.png';
 import recrutementService from '../../api/recrutementService';
 import { toast } from 'react-toastify';
 
@@ -57,7 +59,7 @@ const BesoinLog = () => {
                     <div className="mb-8">
                         <label className="flex items-center gap-1.5 text-[15px] font-bold text-gray-700 mb-3">
                             Effectif
-                            <FiInfo className="text-blue-400 w-4 h-4 cursor-help" />
+                            <FiInfo className="text-blue-600 w-4 h-4 cursor-help" />
                         </label>
                         <div className="relative">
                             <input
@@ -65,22 +67,22 @@ const BesoinLog = () => {
                                 value={effectif}
                                 onChange={(e) => setEffectif(e.target.value)}
                                 placeholder="Effectif"
-                                className="w-full px-5 py-3.5 bg-white border border-gray-200 rounded-2xl text-[15px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all placeholder-gray-300"
+                                className="w-full px-5 py-3.5 bg-white border border-gray-200 rounded-2xl text-[15px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all placeholder-gray-300"
                             />
-                            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                            <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-[-6px]">
                                 <button
                                     onClick={() => setEffectif(prev => Math.max(0, parseInt(prev || 0) - 1).toString())}
-                                    className="border border-blue-500 text-blue-500 hover:bg-blue-50 p-1 rounded-lg transition-all"
+                                    className="p-1 rounded-2xl hover:bg-blue-50 transition-all active:scale-95 flex items-center justify-center"
                                     type="button"
                                 >
-                                    <FiMinus className="w-4 h-4" />
+                                    <img src={minIcon} alt="Minus" className="w-5 h-5 object-contain" />
                                 </button>
                                 <button
                                     onClick={() => setEffectif(prev => (parseInt(prev || 0) + 1).toString())}
-                                    className="border border-blue-500 text-blue-500 hover:bg-blue-50 p-1 rounded-lg transition-all"
+                                    className="p-1 rounded-2xl hover:bg-blue-50 transition-all active:scale-95 flex items-center justify-center"
                                     type="button"
                                 >
-                                    <FiPlus className="w-4 h-4" />
+                                    <img src={addIcon} alt="Plus" className="w-5 h-5 rotate-180 object-contain" />
                                 </button>
                             </div>
                         </div>
@@ -92,15 +94,15 @@ const BesoinLog = () => {
                         <div>
                             <label className="flex items-center gap-1.5 text-[15px] font-bold text-gray-700 mb-3">
                                 Qualification
-                                <FiInfo className="text-blue-400 w-4 h-4 cursor-help" />
+                                <FiInfo className="text-blue-600 w-4 h-4 cursor-help" />
                             </label>
                             <div className="relative">
                                 <select
                                     value={qualification}
                                     onChange={(e) => setQualification(e.target.value)}
-                                    className="w-full px-5 py-3.5 bg-white border border-gray-200 rounded-2xl text-[15px] font-medium text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 appearance-none transition-all cursor-pointer"
+                                    className="w-full px-5 py-3.5 bg-white border border-gray-200 rounded-2xl text-[15px] font-medium text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 appearance-none transition-all cursor-pointer"
                                     style={{
-                                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
+                                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23167ABC' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
                                         backgroundPosition: 'right 1.25rem center',
                                         backgroundRepeat: 'no-repeat',
                                         backgroundSize: '1.25em 1.25em',
@@ -120,14 +122,14 @@ const BesoinLog = () => {
                         <div>
                             <label className="flex items-center gap-1.5 text-[15px] font-bold text-gray-700 mb-3">
                                 Formation
-                                <FiInfo className="text-blue-400 w-4 h-4 cursor-help" />
+                                <FiInfo className="text-blue-600 w-4 h-4 cursor-help" />
                             </label>
                             <input
                                 type="text"
                                 value={formation}
                                 onChange={(e) => setFormation(e.target.value)}
                                 placeholder="Formation"
-                                className="w-full px-5 py-3.5 bg-white border border-gray-200 rounded-2xl text-[15px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400 transition-all placeholder-gray-300"
+                                className="w-full px-5 py-3.5 bg-white border border-gray-200 rounded-2xl text-[15px] font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all placeholder-gray-300"
                             />
                         </div>
                     </div>
@@ -137,7 +139,7 @@ const BesoinLog = () => {
                         <button
                             onClick={handleAnnuler}
                             disabled={loading}
-                            className="w-full sm:w-auto px-12 py-3.5 border border-blue-500 text-blue-500 rounded-xl font-bold text-[15px] hover:bg-blue-50 transition-all active:scale-95 disabled:opacity-50"
+                            className="w-full sm:w-auto px-12 py-3.5 border border-blue-600 text-blue-600 rounded-xl font-bold text-[15px] hover:bg-blue-50 transition-all active:scale-95 disabled:opacity-50"
                             type="button"
                         >
                             Annuler
@@ -145,7 +147,7 @@ const BesoinLog = () => {
                         <button
                             onClick={handleConfirmer}
                             disabled={loading}
-                            className="w-full sm:flex-1 px-12 py-3.5 bg-[#1e73be] text-white rounded-xl font-bold text-[15px] shadow-lg shadow-blue-100/50 hover:bg-blue-700 transition-all active:scale-95 disabled:opacity-50"
+                            className="w-full sm:flex-1 px-12 py-3.5 bg-blue-600 text-white rounded-xl font-bold text-[15px] shadow-lg shadow-blue-600/20 hover:bg-blue-700 transition-all active:scale-95 disabled:opacity-50"
                             type="button"
                         >
                             {loading ? 'Traitement...' : 'Confirmer'}

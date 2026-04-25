@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, Eye, EyeOff } from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, AlertTriangle } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 
 const Profile = () => {
+  const location = useLocation();
+  const isFirstLogin = location.state?.premiereConnexion === true;
   // --- Profile Data State ---
   const [formData, setFormData] = useState({
     username: "",
@@ -189,6 +192,31 @@ const Profile = () => {
     <div className="w-full min-h-screen bg-slate-50 p-6 md:p-12 overflow-x-hidden">
       <div className="max-w-[1240px] mx-auto flex flex-col gap-10">
         
+        {/* Bannière première connexion */}
+        {isFirstLogin && (
+          <div style={{
+            background: 'linear-gradient(135deg, #fef3c7, #fffbeb)',
+            border: '1.5px solid #f59e0b',
+            borderRadius: '14px',
+            padding: '16px 20px',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '12px',
+            boxShadow: '0 4px 12px rgba(245,158,11,0.15)'
+          }}>
+            <AlertTriangle size={22} color="#d97706" style={{ flexShrink: 0, marginTop: 2 }} />
+            <div>
+              <p style={{ fontWeight: 700, color: '#92400e', fontSize: '0.95rem', marginBottom: 4 }}>
+                ⚠️ Bienvenue ! Vous devez changer votre mot de passe.
+              </p>
+              <p style={{ color: '#b45309', fontSize: '0.82rem' }}>
+                C'est votre première connexion. Veuillez modifier votre mot de passe temporaire
+                dans la section ci-dessous avant d'accéder à l'application.
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Header */}
         <div className="w-full flex items-center justify-between">
           <h1 className="text-3xl font-bold text-gray-900 font-['Inter']">Profile</h1>
@@ -230,9 +258,9 @@ const Profile = () => {
                 title="Modifier l'image (fichier ou caméra)"
               >
                 <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18.3507 19.2238H2.62157C2.26329 19.2238 1.96619 18.9267 1.96619 18.5685C1.96619 18.2102 2.26329 17.9131 2.62157 17.9131H18.3507C18.709 17.9131 19.0061 18.2102 19.0061 18.5685C19.0061 18.9267 18.709 19.2238 18.3507 19.2238Z" fill="#256BDD"/>
-                  <path d="M14.0867 2.25293C14.7495 2.25729 15.4701 2.59732 16.2673 3.39453L16.2683 3.39648C17.087 4.20694 17.4118 4.92325 17.405 5.60449V5.61035C17.4049 6.26658 17.0801 6.97671 16.2683 7.78027L16.2654 7.7832L15.28 8.77637C13.1894 8.14998 11.5147 6.47662 10.8865 4.38672L11.8796 3.39453C12.6965 2.5777 13.4255 2.24865 14.0867 2.25293Z" stroke="#3776DC"/>
-                  <path d="M9.08337 6.20898C9.10273 6.21305 9.12246 6.22606 9.13318 6.24902L9.13904 6.26172C9.201 6.38565 9.2643 6.50948 9.33044 6.63379L9.54041 7.00879C9.64816 7.19113 9.77554 7.39174 9.89587 7.54785C10.0385 7.76573 10.1975 7.95357 10.2836 8.05664V8.05762C10.3052 8.08542 10.343 8.13463 10.3666 8.16406C10.3804 8.18134 10.3994 8.20401 10.4203 8.22656C10.4275 8.23436 10.4392 8.24636 10.4545 8.26074C10.7495 8.61348 11.0736 8.92906 11.3656 9.17871C11.4041 9.21685 11.441 9.25239 11.474 9.28125C11.4914 9.29652 11.5107 9.31235 11.5297 9.32715C11.5319 9.32893 11.5377 9.33196 11.5443 9.33691C11.7044 9.47148 11.8884 9.61832 12.057 9.72949V9.73047C12.2489 9.86756 12.4451 9.99844 12.6527 10.1211V10.1201C12.9076 10.2711 13.1674 10.4019 13.4232 10.5254L13.433 10.5293L13.4418 10.5332C13.4485 10.5361 13.4528 10.5403 13.4564 10.5449C13.4606 10.5503 13.4645 10.5574 13.4662 10.5654C13.4679 10.5735 13.4676 10.5794 13.4672 10.5811L8.53552 15.5127L8.52869 15.5205C8.53318 15.5157 8.52936 15.5199 8.51306 15.5312C8.49756 15.542 8.47652 15.5549 8.45154 15.5674C8.39926 15.5935 8.35479 15.6066 8.33533 15.6104L4.98962 16.0811L4.97693 16.083C4.89917 16.0959 4.82212 16.1025 4.74548 16.1025C4.39262 16.1025 4.08696 15.9794 3.87537 15.7764C3.6347 15.5269 3.50318 15.1328 3.57068 14.6738V14.6709L4.04041 11.3418C4.0428 11.3282 4.05532 11.2827 4.08435 11.2246C4.09753 11.1982 4.11173 11.175 4.12439 11.1562C4.13056 11.1471 4.13587 11.1399 4.14001 11.1348C4.144 11.1298 4.14588 11.127 4.14587 11.127L9.05994 6.21387C9.06479 6.20901 9.0672 6.20816 9.06775 6.20801C9.06984 6.2075 9.07508 6.20729 9.08337 6.20898Z" stroke="#3776DC"/>
+                  <path d="M18.3507 19.2238H2.62157C2.26329 19.2238 1.96619 18.9267 1.96619 18.5685C1.96619 18.2102 2.26329 17.9131 2.62157 17.9131H18.3507C18.709 17.9131 19.0061 18.2102 19.0061 18.5685C19.0061 18.9267 18.709 19.2238 18.3507 19.2238Z" fill="var(--colors-base-primary)"/>
+                  <path d="M14.0867 2.25293C14.7495 2.25729 15.4701 2.59732 16.2673 3.39453L16.2683 3.39648C17.087 4.20694 17.4118 4.92325 17.405 5.60449V5.61035C17.4049 6.26658 17.0801 6.97671 16.2683 7.78027L16.2654 7.7832L15.28 8.77637C13.1894 8.14998 11.5147 6.47662 10.8865 4.38672L11.8796 3.39453C12.6965 2.5777 13.4255 2.24865 14.0867 2.25293Z" stroke="var(--colors-base-primary)"/>
+                  <path d="M9.08337 6.20898C9.10273 6.21305 9.12246 6.22606 9.13318 6.24902L9.13904 6.26172C9.201 6.38565 9.2643 6.50948 9.33044 6.63379L9.54041 7.00879C9.64816 7.19113 9.77554 7.39174 9.89587 7.54785C10.0385 7.76573 10.1975 7.95357 10.2836 8.05664V8.05762C10.3052 8.08542 10.343 8.13463 10.3666 8.16406C10.3804 8.18134 10.3994 8.20401 10.4203 8.22656C10.4275 8.23436 10.4392 8.24636 10.4545 8.26074C10.7495 8.61348 11.0736 8.92906 11.3656 9.17871C11.4041 9.21685 11.441 9.25239 11.474 9.28125C11.4914 9.29652 11.5107 9.31235 11.5297 9.32715C11.5319 9.32893 11.5377 9.33196 11.5443 9.33691C11.7044 9.47148 11.8884 9.61832 12.057 9.72949V9.73047C12.2489 9.86756 12.4451 9.99844 12.6527 10.1211V10.1201C12.9076 10.2711 13.1674 10.4019 13.4232 10.5254L13.433 10.5293L13.4418 10.5332C13.4485 10.5361 13.4528 10.5403 13.4564 10.5449C13.4606 10.5503 13.4645 10.5574 13.4662 10.5654C13.4679 10.5735 13.4676 10.5794 13.4672 10.5811L8.53552 15.5127L8.52869 15.5205C8.53318 15.5157 8.52936 15.5199 8.51306 15.5312C8.49756 15.542 8.47652 15.5549 8.45154 15.5674C8.39926 15.5935 8.35479 15.6066 8.33533 15.6104L4.98962 16.0811L4.97693 16.083C4.89917 16.0959 4.82212 16.1025 4.74548 16.1025C4.39262 16.1025 4.08696 15.9794 3.87537 15.7764C3.6347 15.5269 3.50318 15.1328 3.57068 14.6738V14.6709L4.04041 11.3418C4.0428 11.3282 4.05532 11.2827 4.08435 11.2246C4.09753 11.1982 4.11173 11.175 4.12439 11.1562C4.13056 11.1471 4.13587 11.1399 4.14001 11.1348C4.144 11.1298 4.14588 11.127 4.14587 11.127L9.05994 6.21387C9.06479 6.20901 9.0672 6.20816 9.06775 6.20801C9.06984 6.2075 9.07508 6.20729 9.08337 6.20898Z" stroke="var(--colors-base-primary)"/>
                 </svg>
               </div>
             </div>
@@ -316,7 +344,7 @@ const Profile = () => {
               <button 
                 onClick={handleProfileSubmit}
                 disabled={loadingProfile}
-                className="mt-4 h-12 w-full text-white bg-[#0070c0] hover:bg-[#005a9c] disabled:bg-blue-300 rounded-lg text-sm font-semibold transition-colors flex justify-center items-center shadow-sm"
+                className="mt-4 h-12 w-full text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 rounded-lg text-sm font-semibold transition-colors flex justify-center items-center shadow-sm"
               >
                 {loadingProfile ? "Mise à jour..." : "Mettre à jour"}
               </button>
@@ -397,7 +425,7 @@ const Profile = () => {
               <button 
                 onClick={handlePasswordSubmit}
                 disabled={loadingPass}
-                className="mt-2 h-12 w-full text-white bg-[#0070c0] hover:bg-[#005a9c] disabled:bg-blue-300 rounded-lg text-sm font-semibold transition-colors flex justify-center items-center shadow-sm"
+                className="mt-2 h-12 w-full text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 rounded-lg text-sm font-semibold transition-colors flex justify-center items-center shadow-sm"
               >
                 {loadingPass ? "Mise à jour..." : "Mettre à jour"}
               </button>

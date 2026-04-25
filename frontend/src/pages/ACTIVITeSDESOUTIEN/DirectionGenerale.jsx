@@ -169,8 +169,8 @@ function DirectionGenerale() {
     /* UI                                                                 */
     /* ================================================================ */
     return (
-        <div className="flex overflow-y-auto bg-slate-50 min-h-screen">
-            <div className="w-full h-full p-4 sm:p-6 md:p-8 flex flex-col">
+        <div className="w-full bg-transparent">
+            <div className="w-full flex flex-col">
 
                 {/* Dashboard RH Centralisé */}
                 <Dashboard
@@ -195,11 +195,10 @@ function DirectionGenerale() {
                     </div>
                 </div>
 
-                {/* Tutoriel */}
-                <div className="mt-12 mb-4 w-full">
+                <div className="mt-12 mb-4 w-full px-2 sm:px-0">
                     <div
                         onClick={() => setIsTutorielOpen(true)}
-                        className="w-full h-16 sm:h-20 relative bg-[#1A73E8] rounded-2xl shadow-lg mx-auto flex justify-center items-center gap-4 cursor-pointer hover:bg-[#1557b0] transition-colors"
+                        className="w-full h-16 sm:h-20 relative bg-[#1A73E8] rounded-2xl shadow-lg mx-auto flex justify-center items-center gap-3 sm:gap-4 cursor-pointer hover:bg-[#1557b0] transition-colors px-4 text-center"
                     >
                         <img src={Bill} alt="Tutoriel" className="w-6 h-6 sm:w-8 sm:h-8 object-contain" />
                         <div className="text-white text-lg sm:text-xl font-bold">

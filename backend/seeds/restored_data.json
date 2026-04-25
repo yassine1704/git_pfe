@@ -1,0 +1,5957 @@
+[
+    [{
+  "_id": {
+    "$oid": "69d0deaca13a0904ec1bb19c"
+  },
+  "department": "Qualite",
+  "category": "Recrutement",
+  "details": {
+    "effectif": 5,
+    "qualification": "bac",
+    "formation": "ssss"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T09:49:32.659Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T09:49:32.660Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0debba13a0904ec1bb1ab"
+  },
+  "department": "Qualite",
+  "category": "Amelioration",
+  "details": {
+    "tab": "fonctionnement",
+    "investissement": 300
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T09:49:47.736Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T09:49:47.737Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f48"
+  },
+  "department": "R&D",
+  "category": "RD_Matériaux avancés",
+  "details": {
+    "quarter": 1,
+    "tab": "Matériaux avancés",
+    "investment": 2100,
+    "selections": {
+      "mat": "Composant 1",
+      "gamme": "moyenne gamme",
+      "attributes": [
+        "Légereté"
+      ],
+      "investmentType": "Achat via partenariat"
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-02-20T15:51:12.615Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.709Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f4b"
+  },
+  "department": "R&D",
+  "category": "RD_Design",
+  "details": {
+    "quarter": 1,
+    "tab": "Design",
+    "investment": 3000,
+    "selections": {
+      "gamme": "bas gamme",
+      "attributes": [
+        "Apparence",
+        "Textures"
+      ]
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-02-25T01:17:46.565Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.729Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f4e"
+  },
+  "department": "R&D",
+  "category": "RD_Fonctionnalités",
+  "details": {
+    "quarter": 1,
+    "tab": "Fonctionnalités",
+    "investment": 3300,
+    "selections": {
+      "gamme": "moyenne gamme",
+      "attributes": [
+        "Simplifier l’utilisation",
+        "Lorem-3",
+        "Lorem-4",
+        "Simplifier l’utilisation-0"
+      ]
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-02-25T01:19:05.540Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.733Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f51"
+  },
+  "department": "R&D",
+  "category": "RD_Technologies",
+  "details": {
+    "quarter": 1,
+    "tab": "Technologies",
+    "investment": 4100,
+    "selections": {
+      "tech": "IoT (Internet des Objets)",
+      "gamme": "haut de gamme",
+      "investmentType": "Achat direct"
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-03-03T17:05:47.888Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.736Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f55"
+  },
+  "department": "R&D",
+  "category": "RD_Recrutement",
+  "details": {
+    "quarter": 1,
+    "effectif": 5,
+    "qualification": "Exprimenté",
+    "formation": "Formation IA"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-02-25T17:13:33.427Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.742Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f59"
+  },
+  "department": "R&D",
+  "category": "RD_Partenariat",
+  "details": {
+    "name": "Hack the Planet",
+    "type": "Partenariat université",
+    "isActive": true,
+    "progress": 45,
+    "stats": {
+      "quarterlyInvestment": 1205,
+      "totalInvested": 10000,
+      "level": 2,
+      "nextLevelCost": 20000
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-02-25T17:13:33.424Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.748Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e2bc25f93af440a47f5c"
+  },
+  "department": "R&D",
+  "category": "RD_Partenariat",
+  "details": {
+    "name": "Startup 1",
+    "type": "Incubation de start-up",
+    "isActive": false,
+    "progress": 0,
+    "stats": {
+      "quarterlyInvestment": 0,
+      "totalInvested": 0,
+      "level": 1,
+      "nextLevelCost": 5000
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "COMPLETED",
+  "createdAt": {
+    "$date": "2026-02-25T17:13:33.424Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:06:52.752Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0e390885b87dff9f5a154"
+  },
+  "department": "RH",
+  "category": "RH_Decision",
+  "details": {
+    "userId": "69d0dd6fcb6c95d26e826e51",
+    "recruitment": [
+      {
+        "dept": "",
+        "count": 1,
+        "qualification": "senior",
+        "training": "Excel & Analyse de données",
+        "poste": "Lorem",
+        "candidateName": "Elodie Dubois"
+      },
+      {
+        "dept": "",
+        "count": 1,
+        "qualification": "junior",
+        "training": "Excel & Analyse de données",
+        "poste": "Lorem",
+        "candidateName": "Lorem Montague"
+      }
+    ],
+    "effectif": 4,
+    "salaire": 300,
+    "formations": "hh",
+    "sourcing": "Des forums de recrutement régionaux.",
+    "budgetSourcing": 100,
+    "dept": ""
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T10:10:24.089Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:10:24.114Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0eb05f4318507dc05830b"
+  },
+  "department": "RH",
+  "category": "RH_Decision",
+  "details": {
+    "userId": "69d0dd6fcb6c95d26e826e51",
+    "recruitment": [
+      {
+        "dept": "",
+        "count": 1,
+        "qualification": "senior",
+        "training": "Excel & Analyse de données",
+        "poste": "Lorem",
+        "candidateName": "Elodie Dubois"
+      },
+      {
+        "dept": "",
+        "count": 1,
+        "qualification": "junior",
+        "training": "Leadership & Management",
+        "poste": "Lorem",
+        "candidateName": "Lorem Montague"
+      }
+    ],
+    "effectif": 5,
+    "salaire": 1300,
+    "formations": "hhhhh",
+    "sourcing": "Des forums de recrutement régionaux.",
+    "budgetSourcing": 150,
+    "dept": ""
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T10:42:13.378Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:42:13.411Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0ec715d2a8cd86e54b80c"
+  },
+  "department": "RH",
+  "category": "RH_Decision",
+  "details": {
+    "userId": "69d0dd6fcb6c95d26e826e51",
+    "recruitment": [
+      {
+        "dept": "Département R&D",
+        "count": 1,
+        "qualification": "senior",
+        "training": "Excel & Analyse de données",
+        "poste": "Lorem",
+        "candidateName": "Elodie Dubois"
+      },
+      {
+        "dept": "Département R&D",
+        "count": 1,
+        "qualification": "junior",
+        "training": "Leadership & Management",
+        "poste": "Lorem",
+        "candidateName": "Lorem Montague"
+      }
+    ],
+    "effectif": 8,
+    "salaire": 500,
+    "formations": "bbb",
+    "sourcing": "Des forums de recrutement régionaux.",
+    "budgetSourcing": 100,
+    "dept": "Département R&D"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T10:48:17.584Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:48:17.614Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0ec845d2a8cd86e54b813"
+  },
+  "department": "RH",
+  "category": "Investissement",
+  "details": {
+    "type": "Logiciels",
+    "amount": 2100,
+    "choices": {
+      "fournisseurs": [
+        "Nationaux"
+      ],
+      "acquisition": [
+        "Location"
+      ],
+      "caracteristiques": [
+        "Lorem1"
+      ],
+      "garantie": [
+        "bug"
+      ],
+      "sav": [
+        "update"
+      ]
+    },
+    "userId": "69d0dd6fcb6c95d26e826e51"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T10:48:36.123Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T10:48:36.123Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0f819a2047698d61b32f8"
+  },
+  "department": "RH",
+  "category": "RH_Decision",
+  "details": {
+    "userId": "69c77b4993a299898d39652f1",
+    "dept": "Production",
+    "effectif": 15,
+    "salaire": 2500,
+    "budgetSourcing": 2000,
+    "recrutement": 5,
+    "formations": 3,
+    "sourcing": "Cabinet",
+    "gestionTalent": "Formation"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T11:38:01.458Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T11:38:01.462Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d0fa28e5e2d4d83b3fd188"
+  },
+  "department": "RH",
+  "category": "RH_Decision",
+  "details": {
+    "userId": "69c77b4993a299898d39652f1",
+    "dept": "Département Production",
+    "effectif": 20,
+    "salaire": 2800,
+    "budgetSourcing": 1500,
+    "recrutement": 5,
+    "formations": 3,
+    "sourcing": "Cabinet",
+    "gestionTalent": "Formation"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T11:46:48.656Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T11:46:48.659Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d104378f4c4b969955293b"
+  },
+  "department": "RH",
+  "category": "RH_Decision",
+  "details": {
+    "userId": "69d0dd6fcb6c95d26e826e51",
+    "recruitment": [
+      {
+        "dept": "Département Production",
+        "count": 1,
+        "qualification": "senior",
+        "training": "",
+        "poste": "Lorem",
+        "candidateName": "Elodie Dubois"
+      },
+      {
+        "dept": "Département Production",
+        "count": 1,
+        "qualification": "junior",
+        "training": "",
+        "poste": "Lorem",
+        "candidateName": "Lorem Montague"
+      }
+    ],
+    "effectif": 6,
+    "salaire": 400,
+    "formations": "vvvv",
+    "sourcing": "Concurrents",
+    "budgetSourcing": 100,
+    "dept": "Département Production"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-04T12:29:43.336Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-04T12:29:43.355Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d3b3c6e32fd755bbf3aa8e"
+  },
+  "department": "R&D",
+  "category": "RD_Partenariat",
+  "details": {
+    "name": "Hack the Planet",
+    "type": "Partenariat université",
+    "progress": 0,
+    "stats": {
+      "totalInvested": 10000,
+      "level": 2,
+      "progress": 20,
+      "nextLevelCost": 20000,
+      "quarterlyInvestment": 1400
+    },
+    "userId": "69d0dd6fcb6c95d26e826e51"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-06T13:23:19.004Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-06T13:23:19.019Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d532f709d0c7147d649ed1"
+  },
+  "department": "Production",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "ProductionDecision",
+  "details": {
+    "gestionMachines": {
+      "machinesInstallees": [
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°1",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°2",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°3",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°4",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°5",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°6",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°7",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°8",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°9",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°10",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        }
+      ],
+      "actions": [
+        {
+          "typeAction": "ACHAT",
+          "categorie": "BAE",
+          "nom": "Achats Multiples x10",
+          "fournisseurDetails": {
+            "typeFournisseur": "Fournisseurs internationaux",
+            "quantite": 10,
+            "prixUnitaire": 10000,
+            "modalitePaiement": "Paypal",
+            "delaisLivraison": 10,
+            "tempsMiseEnPlace": 10
+          },
+          "date": "2026-04-07T16:38:15.021Z"
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T16:38:15.092Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T16:38:15.095Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5330b09d0c7147d649f14"
+  },
+  "department": "Production",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "ProductionDecision",
+  "details": {
+    "gestionMachines": {
+      "machinesInstallees": [
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°1",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebb"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°2",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebc"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°3",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebd"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°4",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebe"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°5",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebf"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°6",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec0"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°7",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec1"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°8",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec2"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°9",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec3"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°10",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec4"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°1",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°2",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°3",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°4",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°5",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°6",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°7",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°8",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°9",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°10",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°11",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°12",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        }
+      ],
+      "actions": [
+        {
+          "fournisseurDetails": {
+            "typeFournisseur": "Fournisseurs internationaux",
+            "quantite": 10,
+            "prixUnitaire": 10000,
+            "modalitePaiement": "Paypal",
+            "delaisLivraison": 10,
+            "tempsMiseEnPlace": 10
+          },
+          "typeAction": "ACHAT",
+          "categorie": "BAE",
+          "nom": "Achats Multiples x10",
+          "date": "2026-04-07T16:38:15.021Z",
+          "_id": "69d532f709d0c7147d649eba"
+        },
+        {
+          "typeAction": "ACHAT",
+          "categorie": "BAM",
+          "nom": "Achats Multiples x12",
+          "fournisseurDetails": {
+            "typeFournisseur": "Fournisseurs nationaux",
+            "quantite": 12,
+            "prixUnitaire": 10000,
+            "modalitePaiement": "Paypal",
+            "delaisLivraison": 10,
+            "tempsMiseEnPlace": 10
+          },
+          "date": "2026-04-07T16:38:35.053Z"
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T16:38:35.090Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T16:38:35.091Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5331a09d0c7147d649f7a"
+  },
+  "department": "Production",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "ProductionDecision",
+  "details": {
+    "gestionMachines": {
+      "machinesInstallees": [
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°1",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebb"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°2",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebc"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°3",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebd"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°4",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebe"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°5",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ebf"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°6",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec0"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°7",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec1"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°8",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec2"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°9",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec3"
+        },
+        {
+          "categorie": "BAE",
+          "nom": "Machine n°10",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d532f709d0c7147d649ec4"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°1",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649eef"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°2",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef0"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°3",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef1"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°4",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef2"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°5",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef3"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°6",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef4"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°7",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef5"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°8",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef6"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°9",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef7"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°10",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef8"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°11",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649ef9"
+        },
+        {
+          "categorie": "BAM",
+          "nom": "Machine n°12",
+          "etat": 100,
+          "trimestresUtilisation": 0,
+          "_id": "69d5330b09d0c7147d649efa"
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°1",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°2",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°3",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°4",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°5",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°6",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°7",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°8",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°9",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        },
+        {
+          "categorie": "BAH",
+          "nom": "Machine n°10",
+          "etat": 100,
+          "trimestresUtilisation": 0
+        }
+      ],
+      "actions": [
+        {
+          "fournisseurDetails": {
+            "typeFournisseur": "Fournisseurs internationaux",
+            "quantite": 10,
+            "prixUnitaire": 10000,
+            "modalitePaiement": "Paypal",
+            "delaisLivraison": 10,
+            "tempsMiseEnPlace": 10
+          },
+          "typeAction": "ACHAT",
+          "categorie": "BAE",
+          "nom": "Achats Multiples x10",
+          "date": "2026-04-07T16:38:15.021Z",
+          "_id": "69d532f709d0c7147d649eba"
+        },
+        {
+          "fournisseurDetails": {
+            "typeFournisseur": "Fournisseurs nationaux",
+            "quantite": 12,
+            "prixUnitaire": 10000,
+            "modalitePaiement": "Paypal",
+            "delaisLivraison": 10,
+            "tempsMiseEnPlace": 10
+          },
+          "typeAction": "ACHAT",
+          "categorie": "BAM",
+          "nom": "Achats Multiples x12",
+          "date": "2026-04-07T16:38:35.053Z",
+          "_id": "69d5330b09d0c7147d649ee4"
+        },
+        {
+          "typeAction": "ACHAT",
+          "categorie": "BAH",
+          "nom": "Achats Multiples x10",
+          "fournisseurDetails": {
+            "typeFournisseur": "Fournisseurs nationaux",
+            "quantite": 10,
+            "prixUnitaire": 10003,
+            "modalitePaiement": "Paypal",
+            "delaisLivraison": 10,
+            "tempsMiseEnPlace": 10
+          },
+          "date": "2026-04-07T16:38:50.731Z"
+        }
+      ]
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T16:38:50.780Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T16:38:50.780Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5333709d0c7147d649fce"
+  },
+  "department": "Logistique",
+  "category": "Infrastructure",
+  "details": {
+    "category": "Entrepôts",
+    "type": "Dépôt matière première 1",
+    "range": "bas",
+    "superficie": 100
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-07T16:39:19.259Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T16:39:19.260Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5333909d0c7147d649ff5"
+  },
+  "department": "Logistique",
+  "category": "Infrastructure",
+  "details": {
+    "category": "Administratif",
+    "type": "Espace administratif",
+    "range": "bas",
+    "superficie": 100
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-07T16:39:21.286Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T16:39:21.287Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5334009d0c7147d64a01c"
+  },
+  "department": "Logistique",
+  "category": "DeliveryConfig",
+  "details": {
+    "deliveryMode": "contract",
+    "zone": "Zone Nord",
+    "selectedTrucks": [],
+    "nbCamion": 10,
+    "capaciteAllouee": 2,
+    "logiciel": "Logiciels de planification des itinéraires",
+    "energyType": "electrique"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T16:39:28.222Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T16:39:28.223Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5384ab25945756d888e26"
+  },
+  "department": "Logistique",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "TruckPurchase",
+  "details": {
+    "truckName": "Camionette 2",
+    "price": 25000,
+    "transporteur": "Yassine Ben Salem",
+    "energie": "hybride",
+    "maintenance": 15,
+    "capacite": "60%",
+    "quantity": 2
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T17:00:58.620Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T17:00:58.627Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d5386ab25945756d888e35"
+  },
+  "department": "Logistique",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "TruckPurchase",
+  "details": {
+    "truckName": "Camionette 7",
+    "price": 19500,
+    "transporteur": "Hamza Brahim",
+    "energie": "electrique",
+    "maintenance": 11,
+    "capacite": "52%",
+    "quantity": 1
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T17:01:30.154Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T17:01:30.155Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d538aeb25945756d888e58"
+  },
+  "department": "Logistique",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "TruckPurchase",
+  "details": {
+    "truckName": "Camionette 7",
+    "price": 19500,
+    "transporteur": "Hamza Brahim",
+    "energie": "electrique",
+    "maintenance": 11,
+    "capacite": "52%",
+    "quantity": 3
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T17:02:38.791Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T17:02:38.794Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d538c9b25945756d888e67"
+  },
+  "department": "Logistique",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "TruckPurchase",
+  "details": {
+    "truckName": "Camionette 5",
+    "price": 22000,
+    "transporteur": "Sami Khelifi",
+    "energie": "hybride",
+    "maintenance": 12,
+    "capacite": "55%",
+    "quantity": 8
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T17:03:05.345Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T17:03:05.346Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d53b59b25945756d888e9e"
+  },
+  "department": "Logistique",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "TruckPurchase",
+  "details": {
+    "truckName": "Camionette 12",
+    "price": 26000,
+    "transporteur": "Ines Ghrab",
+    "energie": "carburant",
+    "maintenance": 17,
+    "capacite": "64%",
+    "quantity": 6
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-07T17:14:01.256Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-07T17:14:01.261Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d7715d3e17f1d93734003f"
+  },
+  "department": "R&D",
+  "category": "RD_Recrutement",
+  "details": {
+    "effectif": 2,
+    "qualification": "Expérimenté",
+    "formation": "",
+    "userId": "69d0dd6fcb6c95d26e826e51"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-09T09:29:01.167Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-09T09:29:01.173Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d77da73e17f1d9373400f7"
+  },
+  "department": "R&D",
+  "category": "RD_Technologies",
+  "details": {
+    "tab": "Technologies",
+    "investment": 1000,
+    "selections": {
+      "gamme": "bas gamme",
+      "investmentType": "Achat direct"
+    },
+    "partnershipType": "",
+    "userId": "69d0dd6fcb6c95d26e826e51"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-09T10:21:27.445Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-09T10:21:27.449Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d77dac3e17f1d93734011f"
+  },
+  "department": "R&D",
+  "category": "RD_Technologies",
+  "details": {
+    "tab": "Technologies",
+    "investment": 1400,
+    "selections": {
+      "gamme": "bas gamme",
+      "investmentType": "Achat direct"
+    },
+    "partnershipType": "",
+    "userId": "69d0dd6fcb6c95d26e826e51"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-09T10:21:32.123Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-09T10:21:32.124Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69d77db33e17f1d937340123"
+  },
+  "department": "R&D",
+  "category": "RD_Partenariat",
+  "details": {
+    "name": "Partenariat université",
+    "type": "Partenariat université",
+    "progress": 0,
+    "stats": {
+      "totalInvested": 10000,
+      "level": 2,
+      "progress": 20,
+      "nextLevelCost": 20000,
+      "quarterlyInvestment": 1600
+    },
+    "userId": "69d0dd6fcb6c95d26e826e51"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "PENDING",
+  "createdAt": {
+    "$date": "2026-04-09T10:21:39.234Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-09T10:21:39.234Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6eb"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Entrepôts",
+    "name": "Dépôt matière première 1"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.583Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.583Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6ec"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Entrepôts",
+    "name": "Dépôt matière première 2"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.584Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.584Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6ed"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Entrepôts",
+    "name": "Dépôt emballage"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.585Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.585Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6ee"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Entrepôts",
+    "name": "Dépôt produits finis"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.585Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.585Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6ef"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Ateliers",
+    "name": "Atelier 1"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.585Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.585Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6f0"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Ateliers",
+    "name": "Atelier 2"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.586Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.586Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3226ab3de6ef1bb6a6f1"
+  },
+  "department": "Logistique",
+  "category": "CatalogueInfrastructure",
+  "details": {
+    "infraType": "Ateliers",
+    "name": "Atelier 3"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:06.586Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:06.586Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc752c"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "incendie",
+    "section": "Assurance des locaux",
+    "name": "Incendie",
+    "cost": 1500,
+    "iconName": "FaFire",
+    "iconColor": "text-orange-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.179Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.179Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc752d"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "inondation",
+    "section": "Assurance des locaux",
+    "name": "Inondation",
+    "cost": 1200,
+    "iconName": "FiDroplet",
+    "iconColor": "text-blue-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.180Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.180Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc752e"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "vandalisme",
+    "section": "Assurance des locaux",
+    "name": "Vandalisme",
+    "cost": 1000,
+    "iconName": "FiSettings",
+    "iconColor": "text-gray-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc752f"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "accidents",
+    "section": "Assurance Responsabilité Civile",
+    "name": "Accidents du travail",
+    "cost": 2000,
+    "iconName": "FiBriefcase",
+    "iconColor": "text-amber-700"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7530"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "maladies",
+    "section": "Assurance Responsabilité Civile",
+    "name": "Maladies professionnelles",
+    "cost": 1800,
+    "iconName": "FiActivity",
+    "iconColor": "text-red-500"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7531"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "rh",
+    "section": "Assurance des Ressources Humaines",
+    "name": "Assurance des Ressources Humaines",
+    "cost": 2500,
+    "iconName": "FiUsers",
+    "iconColor": "text-blue-800"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7532"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "prevoyance",
+    "section": "Assurance des Ressources Humaines",
+    "name": "Assurance prévoyance",
+    "cost": 1500,
+    "iconName": "FiShield",
+    "iconColor": "text-blue-700"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7533"
+  },
+  "department": "Achat",
+  "category": "CatalogueAssurance",
+  "details": {
+    "id": "retraite",
+    "section": "Assurance des Ressources Humaines",
+    "name": "Assurance retraite",
+    "cost": 3000,
+    "iconName": "FiUser",
+    "iconColor": "text-indigo-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7534"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "crm",
+    "name": "CRM",
+    "cost": 2500,
+    "iconName": "FiSettings",
+    "iconColor": "text-blue-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.181Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7535"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "commercial",
+    "name": "Commercial",
+    "cost": 2000,
+    "iconName": "FiShoppingCart",
+    "iconColor": "text-amber-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7536"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "stocks",
+    "name": "Gestion des stocks",
+    "cost": 1500,
+    "iconName": "FaFire",
+    "iconColor": "text-orange-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7537"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "production",
+    "name": "Production",
+    "cost": 3500,
+    "iconName": "FiSettings",
+    "iconColor": "text-gray-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7538"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "rh_logiciel",
+    "name": "RH",
+    "cost": 1800,
+    "iconName": "FiUser",
+    "iconColor": "text-indigo-600"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc7539"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "paie",
+    "name": "Paie",
+    "cost": 1200,
+    "iconName": "FiBriefcase",
+    "iconColor": "text-amber-700"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32277c4815a5aecc753a"
+  },
+  "department": "Achat",
+  "category": "CatalogueLogiciel",
+  "details": {
+    "id": "compta",
+    "name": "Comptabilité",
+    "cost": 2200,
+    "iconName": "FaWallet",
+    "iconColor": "text-blue-700"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:07.182Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da667027814"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 1",
+    "price": 20000,
+    "transporteur": "Ahmed Trabelsi",
+    "energie": "electrique",
+    "maintenance": 10,
+    "capacite": "50%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.444Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.444Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da667027815"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 2",
+    "price": 25000,
+    "transporteur": "Yassine Ben Salem",
+    "energie": "hybride",
+    "maintenance": 15,
+    "capacite": "60%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.446Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.446Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da667027816"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 3",
+    "price": 18000,
+    "transporteur": "Mohamed Ghariani",
+    "energie": "carburant",
+    "maintenance": 20,
+    "capacite": "45%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da667027817"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 4",
+    "price": 30000,
+    "transporteur": "Feryel Saidi",
+    "energie": "electrique",
+    "maintenance": 8,
+    "capacite": "70%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da667027818"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 5",
+    "price": 22000,
+    "transporteur": "Sami Khelifi",
+    "energie": "hybride",
+    "maintenance": 12,
+    "capacite": "55%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da667027819"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 6",
+    "price": 27000,
+    "transporteur": "Olfa Mansour",
+    "energie": "carburant",
+    "maintenance": 18,
+    "capacite": "65%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da66702781a"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 7",
+    "price": 19500,
+    "transporteur": "Hamza Brahim",
+    "energie": "electrique",
+    "maintenance": 11,
+    "capacite": "52%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.447Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da66702781b"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 8",
+    "price": 32000,
+    "transporteur": "Riadh Jlassi",
+    "energie": "hybride",
+    "maintenance": 14,
+    "capacite": "75%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da66702781c"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 9",
+    "price": 21000,
+    "transporteur": "Ameni Dridi",
+    "energie": "carburant",
+    "maintenance": 16,
+    "capacite": "58%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da66702781d"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 10",
+    "price": 28500,
+    "transporteur": "Wajdi Bouaziz",
+    "energie": "electrique",
+    "maintenance": 9,
+    "capacite": "68%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da66702781e"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 11",
+    "price": 23000,
+    "transporteur": "Zied Ayari",
+    "energie": "hybride",
+    "maintenance": 13,
+    "capacite": "62%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.448Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da32539d4e5da66702781f"
+  },
+  "department": "Logistique",
+  "category": "TruckResource",
+  "details": {
+    "name": "Camion 12",
+    "price": 26000,
+    "transporteur": "Ines Ghrab",
+    "energie": "carburant",
+    "maintenance": 17,
+    "capacite": "64%"
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:36:51.449Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:36:51.449Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd312"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "jean_pierre",
+    "name": "Jean-Pierre Martin",
+    "pays": "France",
+    "type": "Haut de gamme",
+    "price": 32000,
+    "currency": "$",
+    "quality": 92,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 52,
+    "image": "/images/supplier_jean_pierre.png",
+    "domaine": "Électronique & Innovation"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.272Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.272Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd313"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "sofia_rossi",
+    "name": "Sofia Rossi",
+    "pays": "Italie",
+    "type": "Haut de gamme",
+    "price": 28000,
+    "currency": "$",
+    "quality": 88,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 44,
+    "image": "/images/supplier_sofia_rossi.png",
+    "domaine": "Mode & Textile"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd314"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "carlos_mendez",
+    "name": "Carlos Mendez",
+    "pays": "Espagne",
+    "type": "Moyen de gamme",
+    "price": 22000,
+    "currency": "$",
+    "quality": 75,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 46,
+    "image": "/images/supplier_carlos_mendez.png",
+    "domaine": "Agroalimentaire"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd315"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "emma_schmidt",
+    "name": "Emma Schmidt",
+    "pays": "Allemagne",
+    "type": "Haut de gamme",
+    "price": 35000,
+    "currency": "$",
+    "quality": 95,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 37,
+    "image": "/images/supplier_emma_schmidt.png",
+    "domaine": "Ingénierie & Machines"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd316"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "hassan_rashid",
+    "name": "Hassan Al-Rashid",
+    "pays": "Émirats Arabes",
+    "type": "Moyen de gamme",
+    "price": 19000,
+    "currency": "$",
+    "quality": 78,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 53,
+    "image": "/images/supplier_hassan_al_rashid.png",
+    "domaine": "Pétrochimie & Énergie"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd317"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "yuki_tanaka",
+    "name": "Yuki Tanaka",
+    "pays": "Japon",
+    "type": "Haut de gamme",
+    "price": 40000,
+    "currency": "$",
+    "quality": 97,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 41,
+    "image": "/images/supplier_yuki_tanaka.png",
+    "domaine": "Technologies & Robotique"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd318"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "ching_kung",
+    "name": "Ching Kung",
+    "pays": "Chine",
+    "type": "Bas de gamme",
+    "price": 12000,
+    "currency": "$",
+    "quality": 60,
+    "qualification": "non-experimente",
+    "gender": "homme",
+    "age": 32,
+    "image": "https://randomuser.me/api/portraits/men/33.jpg",
+    "domaine": "Accessoires & Composants"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd319"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "william_johnson",
+    "name": "William Johnson",
+    "pays": "États-Unis",
+    "type": "Moyen de gamme",
+    "price": 25000,
+    "currency": "$",
+    "quality": 82,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 49,
+    "image": "https://randomuser.me/api/portraits/men/41.jpg",
+    "domaine": "Logistique & Supply Chain"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd31a"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "liu_wei",
+    "name": "Liu Wei",
+    "pays": "Chine",
+    "type": "Bas de gamme",
+    "price": 10000,
+    "currency": "$",
+    "quality": 55,
+    "qualification": "non-experimente",
+    "gender": "homme",
+    "age": 38,
+    "image": "https://randomuser.me/api/portraits/men/75.jpg",
+    "domaine": "Électronique grand public"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd31b"
+  },
+  "department": "Achat",
+  "category": "FournisseurInternational",
+  "details": {
+    "id": "priya_sharma",
+    "name": "Priya Sharma",
+    "pays": "Inde",
+    "type": "Moyen de gamme",
+    "price": 18000,
+    "currency": "$",
+    "quality": 72,
+    "qualification": "non-experimente",
+    "gender": "femme",
+    "age": 34,
+    "image": "https://randomuser.me/api/portraits/women/72.jpg",
+    "domaine": "Pharmaceutique & Chimie"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.274Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd31c"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "aymen_salhi",
+    "name": "Aymen Salhi",
+    "pays": "Tunisie",
+    "region": "Grand Tunis",
+    "type": "Haut de gamme",
+    "price": "15000 TND",
+    "quality": 90,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 40,
+    "image": "/images/aymen.jpg",
+    "domaine": "Textile & Tissus"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd31d"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "mahdi_bakar",
+    "name": "Mahdi Bakar",
+    "pays": "Tunisie",
+    "region": "Sfax",
+    "type": "Moyen de gamme",
+    "price": "12000 TND",
+    "quality": 75,
+    "qualification": "non-experimente",
+    "gender": "homme",
+    "age": 32,
+    "image": "/images/mahdi.jpg",
+    "domaine": "Agroalimentaire"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd31e"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "salma_msekni",
+    "name": "Salma Msekni",
+    "pays": "Tunisie",
+    "region": "Sousse",
+    "type": "Bas de gamme",
+    "price": "8000 TND",
+    "quality": 50,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 30,
+    "image": "/images/salma.jpg",
+    "domaine": "Informatique & Tech"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd31f"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "youssef_bouazizi",
+    "name": "Youssef Bouazizi",
+    "pays": "Tunisie",
+    "region": "Bizerte",
+    "type": "Haut de gamme",
+    "price": "18000 TND",
+    "quality": 95,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 45,
+    "image": "https://randomuser.me/api/portraits/men/11.jpg",
+    "domaine": "Métallurgie"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd320"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "rym_trabelsi",
+    "name": "Rym Trabelsi",
+    "pays": "Tunisie",
+    "region": "Nabeul",
+    "type": "Moyen de gamme",
+    "price": "11000 TND",
+    "quality": 80,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 38,
+    "image": "https://randomuser.me/api/portraits/women/11.jpg",
+    "domaine": "Agroalimentaire"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd321"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "nizar_ayed",
+    "name": "Nizar Ayed",
+    "pays": "Tunisie",
+    "region": "Gabès",
+    "type": "Bas de gamme",
+    "price": "7500 TND",
+    "quality": 55,
+    "qualification": "non-experimente",
+    "gender": "homme",
+    "age": 29,
+    "image": "https://randomuser.me/api/portraits/men/12.jpg",
+    "domaine": "Chimie & Engrais"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd322"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "olfa_jaziri",
+    "name": "Olfa Jaziri",
+    "pays": "Tunisie",
+    "region": "Kairouan",
+    "type": "Moyen de gamme",
+    "price": "10500 TND",
+    "quality": 78,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 42,
+    "image": "https://randomuser.me/api/portraits/women/12.jpg",
+    "domaine": "Artisanat & Cuir"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd323"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "anis_khemiri",
+    "name": "Anis Khemiri",
+    "pays": "Tunisie",
+    "region": "Monastir",
+    "type": "Haut de gamme",
+    "price": "16500 TND",
+    "quality": 92,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 50,
+    "image": "https://randomuser.me/api/portraits/men/13.jpg",
+    "domaine": "Textile technique"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd324"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "hela_chaouachi",
+    "name": "Hela Chaouachi",
+    "pays": "Tunisie",
+    "region": "Zaghouan",
+    "type": "Bas de gamme",
+    "price": "6000 TND",
+    "quality": 48,
+    "qualification": "non-experimente",
+    "gender": "femme",
+    "age": 27,
+    "image": "https://randomuser.me/api/portraits/women/13.jpg",
+    "domaine": "Conditionnement"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd325"
+  },
+  "department": "Achat",
+  "category": "FournisseurNational",
+  "details": {
+    "id": "karim_ben_ali",
+    "name": "Karim Ben Ali",
+    "pays": "Tunisie",
+    "region": "Mahdia",
+    "type": "Moyen de gamme",
+    "price": "13000 TND",
+    "quality": 85,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 41,
+    "image": "https://randomuser.me/api/portraits/men/14.jpg",
+    "domaine": "Pêche & Aquaculture"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd326"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "fatma_makni",
+    "name": "Fatma Makni",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Haut de gamme",
+    "price": "8000 TND",
+    "quality": 98,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 35,
+    "image": "/images/fatma.jpg",
+    "domaine": "Fournitures de bureau"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd327"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "salah_feki",
+    "name": "Salah Feki",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Bas de gamme",
+    "price": "4000 TND",
+    "quality": 45,
+    "qualification": "non-experimente",
+    "gender": "homme",
+    "age": 50,
+    "image": "/images/salah.jpg",
+    "domaine": "Entretien & Nettoyage"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd328"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "ahmed_ghorbel",
+    "name": "Ahmed Ghorbel",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Moyen de gamme",
+    "price": "6000 TND",
+    "quality": 75,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 28,
+    "image": "/images/ahmed.png",
+    "domaine": "Impression & Packaging"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd329"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "sonia_rekik",
+    "name": "Sonia Rekik",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Haut de gamme",
+    "price": "9500 TND",
+    "quality": 95,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 44,
+    "image": "https://randomuser.me/api/portraits/women/21.jpg",
+    "domaine": "Équipements de sécurité"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd32a"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "ali_boujelbene",
+    "name": "Ali Boujelbene",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Moyen de gamme",
+    "price": "5500 TND",
+    "quality": 82,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 39,
+    "image": "https://randomuser.me/api/portraits/men/21.jpg",
+    "domaine": "Maintenance IT"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd32b"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "imen_jarraya",
+    "name": "Imen Jarraya",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Bas de gamme",
+    "price": "3500 TND",
+    "quality": 50,
+    "qualification": "non-experimente",
+    "gender": "femme",
+    "age": 26,
+    "image": "https://randomuser.me/api/portraits/women/22.jpg",
+    "domaine": "Services de restauration"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd32c"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "walid_kammoun",
+    "name": "Walid Kammoun",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Moyen de gamme",
+    "price": "6500 TND",
+    "quality": 78,
+    "qualification": "experimente",
+    "gender": "homme",
+    "age": 47,
+    "image": "https://randomuser.me/api/portraits/men/22.jpg",
+    "domaine": "Fournitures industrielles"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd32d"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "mouna_zargouni",
+    "name": "Mouna Zargouni",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Haut de gamme",
+    "price": "8800 TND",
+    "quality": 90,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 33,
+    "image": "https://randomuser.me/api/portraits/women/23.jpg",
+    "domaine": "Consulting & Formation"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd32e"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "khalil_sellami",
+    "name": "Khalil Sellami",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Bas de gamme",
+    "price": "4200 TND",
+    "quality": 58,
+    "qualification": "non-experimente",
+    "gender": "homme",
+    "age": 31,
+    "image": "https://randomuser.me/api/portraits/men/23.jpg",
+    "domaine": "Transport de personnel"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da3269f57706752fdbd32f"
+  },
+  "department": "Achat",
+  "category": "FournisseurLocal",
+  "details": {
+    "id": "asma_gargouri",
+    "name": "Asma Gargouri",
+    "pays": "Tunisie",
+    "region": "Local (Proche)",
+    "type": "Moyen de gamme",
+    "price": "7000 TND",
+    "quality": 85,
+    "qualification": "experimente",
+    "gender": "femme",
+    "age": 40,
+    "image": "https://randomuser.me/api/portraits/women/24.jpg",
+    "domaine": "Publicité & Marketing"
+  },
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T11:37:13.275Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5453595be79907f4e273"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "000000000000000000000001"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "TestBrand"
+    },
+    "selectedCampaigns": [],
+    "totalMonthlyCost": 500
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:01:55.838Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:01:55.847Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5487595be79907f4e276"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "bal7a",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Urban Domination",
+        "Catégorie": "Affichage outdoor",
+        "Theme": "Affichage urbain (Outdoor)",
+        "Détails des packs": "Affiches 120x160cm (5x) dans zones urbaines",
+        "Panel Types & Content": "Affiches standard",
+        "Total Monthly Price (TND)": 5000,
+        "Average Coverage Rate (%)": 10,
+        "Notoriété Contribution (%)": 10,
+        "Taux d'Intérêt (%)": 5,
+        "Taux d'Achat (%)": 2,
+        "Taux de Fidélisation (%)": 3,
+        "Taux de Recommandation (%)": 2,
+        "Score Image (/100)": 55,
+        "Audience": "Passants urbains & piétons (18-50 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "10000",
+        "Nombre_personnes_exposees_par_mois": "30000",
+        "Nom_fictif (si applicable)": "UrbanAds Pro"
+      },
+      {
+        "Pack Name": "Pack Transit Master",
+        "Catégorie": "Affichage outdoor",
+        "Theme": "Affichage urbain (Outdoor)",
+        "Détails des packs": "Abribus 120x175cm (5x) dans centres-villes",
+        "Panel Types & Content": "Affiches abribus",
+        "Total Monthly Price (TND)": 6000,
+        "Average Coverage Rate (%)": 12,
+        "Notoriété Contribution (%)": 12,
+        "Taux d'Intérêt (%)": 6,
+        "Taux d'Achat (%)": 2,
+        "Taux de Fidélisation (%)": 3,
+        "Taux de Recommandation (%)": 1,
+        "Score Image (/100)": 55,
+        "Audience": "Usagers transports publics (18-45 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "12000",
+        "Nombre_personnes_exposees_par_mois": "43200",
+        "Nom_fictif (si applicable)": "CityStop Network"
+      }
+    ],
+    "totalMonthlyCost": 11000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:02:47.390Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:02:47.391Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da54e5595be79907f4e2a4"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "moyenne",
+    "marketingData": {
+      "marqueName": "nahla",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Influenceurs Elite",
+        "Catégorie": "Réseaux sociaux - Contenu sponsorisé avec collaboration influenceurs",
+        "Theme": "Réseaux sociaux",
+        "Détails des packs": "Facebook (8 vidéos, 5 stories), Instagram (10 vidéos, 6 stories), TikTok (12 vidéos), YouTube (5 reportages), Groupes (6 posts)",
+        "Panel Types & Content": "Vidéos, posts influenceurs premium",
+        "Total Monthly Price (TND)": 16000,
+        "Average Coverage Rate (%)": 30,
+        "Notoriété Contribution (%)": 30,
+        "Taux d'Intérêt (%)": 15,
+        "Taux d'Achat (%)": 5,
+        "Taux de Fidélisation (%)": 7,
+        "Taux de Recommandation (%)": 4,
+        "Score Image (/100)": 85,
+        "Audience": "Followers influenceurs & leaders d'opinion CSP+ (15-45 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "100000 (Facebook), 90000 (Instagram), 130000 (TikTok), 65000 (YouTube), 40000 (Groupes)",
+        "Nombre_personnes_exposees_par_mois": "382500",
+        "Nom_fictif (si applicable)": "InfluencerHub Elite",
+        "Portée (Reach)": "9562500",
+        "Nombre de Visiteurs Uniques SEO": 1500,
+        "Nombre de Visiteurs Uniques SEA": 600,
+        "Référents Réseaux Sociaux": 1200,
+        "Nombre d'Interactions par Poste": "560 (220 Likes, 190 Commentaires, 150 Partages)",
+        "Nombre de Clics par Canal": "Facebook: 720, Instagram: 1000, TikTok: 1280, YouTube: 420, Groupes: 300",
+        "Nombre d'Impressions par Canal": "Facebook: 9000, Instagram: 12000, TikTok: 16000, YouTube: 5600, Groupes: 4000",
+        "Taux Positionnement SEO/SEA (%)": "72 (SEO: 65, SEA: 79)"
+      }
+    ],
+    "totalMonthlyCost": 16000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:04:21.282Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:04:21.282Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5809eeb92fa82daf9837"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "yassin",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Gala Prestige",
+        "Catégorie": "Événements privés",
+        "Theme": "Événements privés",
+        "Détails des packs": "Grands événements privés (soirée gala) (5x)",
+        "Panel Types & Content": "Gala clients",
+        "Total Monthly Price (TND)": 12500,
+        "Average Coverage Rate (%)": 25,
+        "Notoriété Contribution (%)": 25,
+        "Taux d'Intérêt (%)": 12,
+        "Taux d'Achat (%)": 5,
+        "Taux de Fidélisation (%)": 5,
+        "Taux de Recommandation (%)": 3,
+        "Score Image (/100)": 70,
+        "Audience": "Clients premium & partenaires VIP (30-65 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "100",
+        "Nombre_personnes_exposees_par_mois": "750",
+        "Nom_fictif (si applicable)": "Hôtel GrandGala (4★)"
+      }
+    ],
+    "totalMonthlyCost": 12500
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:17:45.361Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:17:45.361Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5c215c3ced1958c720b0"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "moyenne",
+    "marketingData": {
+      "marqueName": "ahmed",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Urban Premium",
+        "Catégorie": "Affichage outdoor",
+        "Theme": "Affichage urbain (Outdoor)",
+        "Détails des packs": "Affiches 120x160cm (5x) dans zones urbaines premium",
+        "Panel Types & Content": "Affiches standard",
+        "Total Monthly Price (TND)": 10000,
+        "Average Coverage Rate (%)": 20,
+        "Notoriété Contribution (%)": 20,
+        "Taux d'Intérêt (%)": 10,
+        "Taux d'Achat (%)": 4,
+        "Taux de Fidélisation (%)": 5,
+        "Taux de Recommandation (%)": 3,
+        "Score Image (/100)": 65,
+        "Audience": "Passants urbains & piétons aisés (18-50 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "10000",
+        "Nombre_personnes_exposees_par_mois": "60000",
+        "Nom_fictif (si applicable)": "UrbanAds Premium"
+      },
+      {
+        "Pack Name": "Pack Highway Elite",
+        "Catégorie": "Affichage outdoor",
+        "Theme": "Affichage urbain (Outdoor)",
+        "Détails des packs": "Billboards 400x300cm (5x) autoroutes principales",
+        "Panel Types & Content": "Panneaux géants lumineux",
+        "Total Monthly Price (TND)": 30000,
+        "Average Coverage Rate (%)": 30,
+        "Notoriété Contribution (%)": 30,
+        "Taux d'Intérêt (%)": 15,
+        "Taux d'Achat (%)": 5,
+        "Taux de Fidélisation (%)": 7,
+        "Taux de Recommandation (%)": 4,
+        "Score Image (/100)": 70,
+        "Audience": "Conducteurs & automobilistes (20-55 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "15000",
+        "Nombre_personnes_exposees_par_mois": "135000",
+        "Nom_fictif (si applicable)": "MegaVision Elite"
+      }
+    ],
+    "totalMonthlyCost": 40000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:35:13.783Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:35:13.784Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5cff5c3ced1958c72137"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "salah",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Prime Time",
+        "Catégorie": "TV",
+        "Theme": "TV",
+        "Détails des packs": "Spots TV (5x) sur chaînes locales",
+        "Panel Types & Content": "Publicités vidéo",
+        "Total Monthly Price (TND)": 5000,
+        "Average Coverage Rate (%)": 2,
+        "Notoriété Contribution (%)": 2,
+        "Taux d'Intérêt (%)": 1,
+        "Taux d'Achat (%)": 0.5,
+        "Taux de Fidélisation (%)": 1,
+        "Taux de Recommandation (%)": 0.5,
+        "Score Image (/100)": 50,
+        "Audience": "Téléspectateurs traditionnels (25-60 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "3000",
+        "Nombre_personnes_exposees_par_mois": "1800",
+        "Nom_fictif (si applicable)": "TV Vision Locale"
+      },
+      {
+        "Pack Name": "Pack TV Sponsor",
+        "Catégorie": "TV",
+        "Theme": "TV",
+        "Détails des packs": "Sponsoring (5x) d'émissions locales",
+        "Panel Types & Content": "Mentions sponsorisées",
+        "Total Monthly Price (TND)": 6000,
+        "Average Coverage Rate (%)": 3,
+        "Notoriété Contribution (%)": 3,
+        "Taux d'Intérêt (%)": 1.5,
+        "Taux d'Achat (%)": 0.5,
+        "Taux de Fidélisation (%)": 1,
+        "Taux de Recommandation (%)": 0.5,
+        "Score Image (/100)": 55,
+        "Audience": "Téléspectateurs d'émissions populaires (25-65 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "4000",
+        "Nombre_personnes_exposees_par_mois": "3600",
+        "Nom_fictif (si applicable)": "TV Regional Star"
+      }
+    ],
+    "totalMonthlyCost": 11000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:38:55.093Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:38:55.094Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5def5c3ced1958c72200"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "haut",
+    "marketingData": {
+      "marqueName": "oussema",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Podcast Elite",
+        "Catégorie": "Radio",
+        "Theme": "Radio",
+        "Détails des packs": "Sponsoring élite (5x) de podcasts premium",
+        "Panel Types & Content": "Mentions dans podcasts premium",
+        "Total Monthly Price (TND)": 15000,
+        "Average Coverage Rate (%)": 30,
+        "Notoriété Contribution (%)": 30,
+        "Taux d'Intérêt (%)": 15,
+        "Taux d'Achat (%)": 5,
+        "Taux de Fidélisation (%)": 7,
+        "Taux de Recommandation (%)": 4,
+        "Score Image (/100)": 85,
+        "Audience": "Auditeurs numériques & cadres sup. (18-50 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "8",
+        "Nombre_personnes_exposees_par_mois": "72",
+        "Nom_fictif (si applicable)": "PodCast Hub Elite"
+      }
+    ],
+    "totalMonthlyCost": 15000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:42:55.657Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:42:55.657Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da5f9f5c3ced1958c722c2"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "MarketingStrategy",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "slim",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Prime Time",
+        "Catégorie": "TV",
+        "Theme": "TV",
+        "Détails des packs": "Spots TV (5x) sur chaînes locales",
+        "Panel Types & Content": "Publicités vidéo",
+        "Total Monthly Price (TND)": 5000,
+        "Average Coverage Rate (%)": 2,
+        "Notoriété Contribution (%)": 2,
+        "Taux d'Intérêt (%)": 1,
+        "Taux d'Achat (%)": 0.5,
+        "Taux de Fidélisation (%)": 1,
+        "Taux de Recommandation (%)": 0.5,
+        "Score Image (/100)": 50,
+        "Audience": "Téléspectateurs traditionnels (25-60 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "3000",
+        "Nombre_personnes_exposees_par_mois": "1800",
+        "Nom_fictif (si applicable)": "TV Vision Locale"
+      },
+      {
+        "Pack Name": "Pack TV Insight",
+        "Catégorie": "TV",
+        "Theme": "TV",
+        "Détails des packs": "Reportages (5x) sur chaînes locales",
+        "Panel Types & Content": "Reportages dédiés",
+        "Total Monthly Price (TND)": 7500,
+        "Average Coverage Rate (%)": 4,
+        "Notoriété Contribution (%)": 4,
+        "Taux d'Intérêt (%)": 2,
+        "Taux d'Achat (%)": 1,
+        "Taux de Fidélisation (%)": 1,
+        "Taux de Recommandation (%)": 0.5,
+        "Score Image (/100)": 60,
+        "Audience": "Téléspectateurs curieux & informés (25-60 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "5000",
+        "Nombre_personnes_exposees_par_mois": "6000",
+        "Nom_fictif (si applicable)": "TV Insight Channel"
+      }
+    ],
+    "totalMonthlyCost": 12500
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T14:50:07.144Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T14:50:07.145Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da6370d98884d4d08b857c"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "da7da7",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "Pack Name": "Pack Organique Diversifié",
+        "Catégorie": "Réseaux sociaux - Contenu organique",
+        "Theme": "Réseaux sociaux",
+        "Détails des packs": "Facebook (10 affiches, 5 vidéos), Instagram (12 stories, 6 vidéos), LinkedIn (8 articles, 4 vidéos), TikTok (15 vidéos), YouTube",
+        "Panel Types & Content": "Mixte (posts, vidéos, articles)",
+        "Total Monthly Price (TND)": 4500,
+        "Average Coverage Rate (%)": 8,
+        "Notoriété Contribution (%)": 8,
+        "Taux d'Intérêt (%)": 4,
+        "Taux d'Achat (%)": 1,
+        "Taux de Fidélisation (%)": 2,
+        "Taux de Recommandation (%)": 1,
+        "Score Image (/100)": 55,
+        "Audience": "Grand public diversifié (15-55 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "50000 (Facebook), 40000 (Instagram), 20000 (LinkedIn), 70000 (TikTok), 30000 (YouTube)",
+        "Nombre_personnes_exposees_par_mois": "50400",
+        "Nom_fictif (si applicable)": "SocialMix Pro",
+        "Portée (Reach)": "3780000",
+        "Nombre de Visiteurs Uniques SEO": 180,
+        "Nombre de Visiteurs Uniques SEA": 45,
+        "Référents Réseaux Sociaux": 120,
+        "Nombre d'Interactions par Poste": "45 (18 Likes, 15 Commentaires, 12 Partages)",
+        "Nombre de Clics par Canal": "Facebook: 75, Instagram: 110, LinkedIn: 35, TikTok: 140, YouTube: 50",
+        "Nombre d'Impressions par Canal": "Facebook: 900, Instagram: 1300, LinkedIn: 450, TikTok: 1700, YouTube: 700",
+        "Taux Positionnement SEO/SEA (%)": "42 (SEO: 38, SEA: 46)"
+      },
+      {
+        "Pack Name": "Pack Sponsorisé Mixte",
+        "Catégorie": "Réseaux sociaux - Contenu sponsorisé",
+        "Theme": "Réseaux sociaux",
+        "Détails des packs": "Facebook (8 affiches, 5 vidéos), Instagram (10 stories, 6 vidéos), LinkedIn (6 articles), TikTok (12 vidéos), YouTube (5 reportages)",
+        "Panel Types & Content": "Mixte (posts, vidéos, articles)",
+        "Total Monthly Price (TND)": 6000,
+        "Average Coverage Rate (%)": 12,
+        "Notoriété Contribution (%)": 12,
+        "Taux d'Intérêt (%)": 6,
+        "Taux d'Achat (%)": 2,
+        "Taux de Fidélisation (%)": 3,
+        "Taux de Recommandation (%)": 2,
+        "Score Image (/100)": 65,
+        "Audience": "Grand public & professionnels (18-50 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "55000 (Facebook), 45000 (Instagram), 20000 (LinkedIn), 70000 (TikTok), 30000 (YouTube)",
+        "Nombre_personnes_exposees_par_mois": "79200",
+        "Nom_fictif (si applicable)": "BoostMedia Plus",
+        "Portée (Reach)": "4620000",
+        "Nombre de Visiteurs Uniques SEO": 450,
+        "Nombre de Visiteurs Uniques SEA": 150,
+        "Référents Réseaux Sociaux": 375,
+        "Nombre d'Interactions par Poste": "180 (75 Likes, 60 Commentaires, 45 Partages)",
+        "Nombre de Clics par Canal": "Facebook: 220, Instagram: 360, LinkedIn: 110, TikTok: 420, YouTube: 150",
+        "Nombre d'Impressions par Canal": "Facebook: 3200, Instagram: 4800, LinkedIn: 1600, TikTok: 6000, YouTube: 2200",
+        "Taux Positionnement SEO/SEA (%)": "52 (SEO: 48, SEA: 56)"
+      },
+      {
+        "Pack Name": "Pack Influenceurs Premium",
+        "Catégorie": "Réseaux sociaux - Contenu sponsorisé avec collaboration influenceurs",
+        "Theme": "Réseaux sociaux",
+        "Détails des packs": "Facebook (5 vidéos, 3 stories), Instagram (6 vidéos, 4 stories), TikTok (8 vidéos), YouTube (3 reportages), Groupes (4 posts)",
+        "Panel Types & Content": "Vidéos, posts influenceurs",
+        "Total Monthly Price (TND)": 8000,
+        "Average Coverage Rate (%)": 18,
+        "Notoriété Contribution (%)": 18,
+        "Taux d'Intérêt (%)": 9,
+        "Taux d'Achat (%)": 4,
+        "Taux de Fidélisation (%)": 5,
+        "Taux de Recommandation (%)": 3,
+        "Score Image (/100)": 75,
+        "Audience": "Followers influenceurs engagés (15-45 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "60000 (Facebook), 50000 (Instagram), 80000 (TikTok), 35000 (YouTube), 25000 (Groupes)",
+        "Nombre_personnes_exposees_par_mois": "135000",
+        "Nom_fictif (si applicable)": "InfluencerHub Pro",
+        "Portée (Reach)": "5625000",
+        "Nombre de Visiteurs Uniques SEO": 750,
+        "Nombre de Visiteurs Uniques SEA": 300,
+        "Référents Réseaux Sociaux": 600,
+        "Nombre d'Interactions par Poste": "280 (110 Likes, 95 Commentaires, 75 Partages)",
+        "Nombre de Clics par Canal": "Facebook: 360, Instagram: 500, TikTok: 640, YouTube: 210, Groupes: 150",
+        "Nombre d'Impressions par Canal": "Facebook: 4500, Instagram: 6000, TikTok: 8000, YouTube: 2800, Groupes: 2000",
+        "Taux Positionnement SEO/SEA (%)": "58 (SEO: 52, SEA: 64)"
+      },
+      {
+        "Pack Name": "Pack Bannière Standard",
+        "Catégorie": "Site web",
+        "Theme": "Site web (SEO, SEA) / Landing pages",
+        "Détails des packs": "Bannière (5x) sur sites variés",
+        "Panel Types & Content": "Bannière fixe",
+        "Total Monthly Price (TND)": 2500,
+        "Average Coverage Rate (%)": 5,
+        "Notoriété Contribution (%)": 5,
+        "Taux d'Intérêt (%)": 3,
+        "Taux d'Achat (%)": 1,
+        "Taux de Fidélisation (%)": 2,
+        "Taux de Recommandation (%)": 1,
+        "Score Image (/100)": 50,
+        "Audience": "Navigateurs web divers (18-45 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "5000",
+        "Nombre_personnes_exposees_par_mois": "7500",
+        "Nom_fictif (si applicable)": "WebBanner Pro",
+        "Portée (Reach)": "120000",
+        "Nombre de Visiteurs Uniques SEO": 200,
+        "Nombre de Visiteurs Uniques SEA": 50,
+        "Référents Réseaux Sociaux": 100,
+        "Nombre d'Interactions par Poste": "25 (8 Likes, 8 Commentaires, 9 Partages)",
+        "Nombre de Clics par Canal": "Site web: 75",
+        "Nombre d'Impressions par Canal": "Site web: 1000",
+        "Taux Positionnement SEO/SEA (%)": "42 (SEO: 38, SEA: 46)"
+      },
+      {
+        "Pack Name": "Pack Pro Directory",
+        "Catégorie": "Annuaires professionnels en ligne",
+        "Theme": "Annuaires professionnels en ligne",
+        "Détails des packs": "Inscription (5x) sur annuaires ciblés",
+        "Panel Types & Content": "Profil standard",
+        "Total Monthly Price (TND)": 2000,
+        "Average Coverage Rate (%)": 4,
+        "Notoriété Contribution (%)": 4,
+        "Taux d'Intérêt (%)": 2,
+        "Taux d'Achat (%)": 1,
+        "Taux de Fidélisation (%)": 1,
+        "Taux de Recommandation (%)": 0.5,
+        "Score Image (/100)": 45,
+        "Audience": "Dirigeants PME & décideurs (25-60 ans)",
+        "Vues_Ecoutes_Participants_par_jour": "3000",
+        "Nombre_personnes_exposees_par_mois": "3600",
+        "Nom_fictif (si applicable)": "BizConnect Directory",
+        "Portée (Reach)": "72000",
+        "Nombre de Visiteurs Uniques SEO": 240,
+        "Nombre de Visiteurs Uniques SEA": 72,
+        "Référents Réseaux Sociaux": 108,
+        "Nombre d'Interactions par Poste": "18 (6 Likes, 6 Commentaires, 6 Partages)",
+        "Nombre de Clics par Canal": "Site web: 72",
+        "Nombre d'Impressions par Canal": "Site web: 900",
+        "Taux Positionnement SEO/SEA (%)": "40 (SEO: 35, SEA: 45)"
+      }
+    ],
+    "totalMonthlyCost": 23000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:06:24.577Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:06:24.577Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da646b49b62121428c07cc"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "moyenne",
+    "marketingData": {
+      "marqueName": "oplm",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Product Elite",
+        "category": "Événements exclusifs",
+        "theme": "Événements exclusifs",
+        "totalMonthlyPrice": 20000,
+        "averageCoverageRate": 40,
+        "notorietéContribution": 40,
+        "tauxIntérêt": 20,
+        "tauxAchat": 5,
+        "tauxFidélisation": 10,
+        "tauxRecommandation": 5,
+        "scoreImage": 85,
+        "audience": "Médias, clients & partenaires VIP (25-65 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "960",
+        "nomFictif": "Hôtel TechElite Premium (4★)",
+        "detailsPacks": "Conférences de presse premium (5x)",
+        "panelTypesContent": "Annonce produit"
+      },
+      {
+        "packName": "Pack Service Elite",
+        "category": "Événements exclusifs",
+        "theme": "Événements exclusifs",
+        "totalMonthlyPrice": 20000,
+        "averageCoverageRate": 40,
+        "notorietéContribution": 40,
+        "tauxIntérêt": 20,
+        "tauxAchat": 5,
+        "tauxFidélisation": 10,
+        "tauxRecommandation": 5,
+        "scoreImage": 85,
+        "audience": "Médias, clients & professionnels VIP (25-65 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "960",
+        "nomFictif": "Hôtel ServicePro Elite (4★)",
+        "detailsPacks": "Conférences de presse premium (5x)",
+        "panelTypesContent": "Annonce service"
+      }
+    ],
+    "totalMonthlyCost": 40000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:10:35.019Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:10:35.019Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da65f458ce15b495e473e2"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "haut",
+    "marketingData": {
+      "marqueName": "ollkk",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack TV Elite",
+        "category": "TV",
+        "theme": "TV",
+        "totalMonthlyPrice": 18000,
+        "averageCoverageRate": 10,
+        "notorietéContribution": 10,
+        "tauxIntérêt": 5,
+        "tauxAchat": 2,
+        "tauxFidélisation": 3,
+        "tauxRecommandation": 1.5,
+        "scoreImage": 80,
+        "audience": "Téléspectateurs d'émissions premium (25-65 ans)",
+        "vuesEcoutesParticipantsParJour": "4",
+        "nombrePersonnesExposeesParMois": "12",
+        "nomFictif": "TV Regional Premium",
+        "detailsPacks": "Sponsoring élite (5x) d'émissions premium",
+        "panelTypesContent": "Mentions sponsorisées premium"
+      }
+    ],
+    "totalMonthlyCost": 18000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:17:08.871Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:17:08.872Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da663d58ce15b495e47462"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "edes",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Organique Diversifié",
+        "category": "Réseaux sociaux - Contenu organique",
+        "theme": "Réseaux sociaux",
+        "totalMonthlyPrice": 4500,
+        "averageCoverageRate": 8,
+        "notorietéContribution": 8,
+        "tauxIntérêt": 4,
+        "tauxAchat": 1,
+        "tauxFidélisation": 2,
+        "tauxRecommandation": 1,
+        "scoreImage": 55,
+        "audience": "Grand public diversifié (15-55 ans)",
+        "vuesEcoutesParticipantsParJour": "50000 (Facebook), 40000 (Instagram), 20000 (LinkedIn), 70000 (TikTok), 30000 (YouTube)",
+        "nombrePersonnesExposeesParMois": "50400",
+        "nomFictif": "SocialMix Pro",
+        "detailsPacks": "Facebook (10 affiches, 5 vidéos), Instagram (12 stories, 6 vidéos), LinkedIn (8 articles, 4 vidéos), TikTok (15 vidéos), YouTube",
+        "panelTypesContent": "Mixte (posts, vidéos, articles)"
+      },
+      {
+        "packName": "Pack Sponsorisé Mixte",
+        "category": "Réseaux sociaux - Contenu sponsorisé",
+        "theme": "Réseaux sociaux",
+        "totalMonthlyPrice": 6000,
+        "averageCoverageRate": 12,
+        "notorietéContribution": 12,
+        "tauxIntérêt": 6,
+        "tauxAchat": 2,
+        "tauxFidélisation": 3,
+        "tauxRecommandation": 2,
+        "scoreImage": 65,
+        "audience": "Grand public & professionnels (18-50 ans)",
+        "vuesEcoutesParticipantsParJour": "55000 (Facebook), 45000 (Instagram), 20000 (LinkedIn), 70000 (TikTok), 30000 (YouTube)",
+        "nombrePersonnesExposeesParMois": "79200",
+        "nomFictif": "BoostMedia Plus",
+        "detailsPacks": "Facebook (8 affiches, 5 vidéos), Instagram (10 stories, 6 vidéos), LinkedIn (6 articles), TikTok (12 vidéos), YouTube (5 reportages)",
+        "panelTypesContent": "Mixte (posts, vidéos, articles)"
+      },
+      {
+        "packName": "Pack Influenceurs Premium",
+        "category": "Réseaux sociaux - Contenu sponsorisé avec collaboration influenceurs",
+        "theme": "Réseaux sociaux",
+        "totalMonthlyPrice": 8000,
+        "averageCoverageRate": 18,
+        "notorietéContribution": 18,
+        "tauxIntérêt": 9,
+        "tauxAchat": 4,
+        "tauxFidélisation": 5,
+        "tauxRecommandation": 3,
+        "scoreImage": 75,
+        "audience": "Followers influenceurs engagés (15-45 ans)",
+        "vuesEcoutesParticipantsParJour": "60000 (Facebook), 50000 (Instagram), 80000 (TikTok), 35000 (YouTube), 25000 (Groupes)",
+        "nombrePersonnesExposeesParMois": "135000",
+        "nomFictif": "InfluencerHub Pro",
+        "detailsPacks": "Facebook (5 vidéos, 3 stories), Instagram (6 vidéos, 4 stories), TikTok (8 vidéos), YouTube (3 reportages), Groupes (4 posts)",
+        "panelTypesContent": "Vidéos, posts influenceurs"
+      },
+      {
+        "packName": "Pack Content Boost",
+        "category": "Magazine en ligne",
+        "theme": "Magazine en ligne",
+        "totalMonthlyPrice": 5000,
+        "averageCoverageRate": 10,
+        "notorietéContribution": 10,
+        "tauxIntérêt": 5,
+        "tauxAchat": 2,
+        "tauxFidélisation": 3,
+        "tauxRecommandation": 2,
+        "scoreImage": 60,
+        "audience": "Lecteurs digitaux & professionnels (18-50 ans)",
+        "vuesEcoutesParticipantsParJour": "10000",
+        "nombrePersonnesExposeesParMois": "30000",
+        "nomFictif": "TrendMag Digital",
+        "detailsPacks": "Articles sponsorisés (5x) sur sites variés",
+        "panelTypesContent": "Articles promotionnels"
+      }
+    ],
+    "totalMonthlyCost": 23500
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:18:21.805Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:18:21.805Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da69df58ce15b495e47515"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69da673b58ce15b495e474b2"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "Test Brand",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Elite VIP",
+        "category": "Événements privés",
+        "theme": "Événements privés",
+        "totalMonthlyPrice": 15000,
+        "averageCoverageRate": 30,
+        "notorietéContribution": 30,
+        "tauxIntérêt": 15,
+        "tauxAchat": 5,
+        "tauxFidélisation": 5,
+        "tauxRecommandation": 4,
+        "scoreImage": 75,
+        "audience": "Top clients & investisseurs (30-70 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "720",
+        "nomFictif": "Palais Platinum Resort (5★)",
+        "detailsPacks": "Soirées VIP/exclusives (5x)",
+        "panelTypesContent": "Événements exclusifs"
+      }
+    ],
+    "totalMonthlyCost": 15000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:33:51.353Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:33:51.354Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da69e058ce15b495e47519"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69da673b58ce15b495e474b2"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "Test Brand",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Elite VIP",
+        "category": "Événements privés",
+        "theme": "Événements privés",
+        "totalMonthlyPrice": 15000,
+        "averageCoverageRate": 30,
+        "notorietéContribution": 30,
+        "tauxIntérêt": 15,
+        "tauxAchat": 5,
+        "tauxFidélisation": 5,
+        "tauxRecommandation": 4,
+        "scoreImage": 75,
+        "audience": "Top clients & investisseurs (30-70 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "720",
+        "nomFictif": "Palais Platinum Resort (5★)",
+        "detailsPacks": "Soirées VIP/exclusives (5x)",
+        "panelTypesContent": "Événements exclusifs"
+      }
+    ],
+    "totalMonthlyCost": 15000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:33:52.357Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:33:52.358Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da69e158ce15b495e4751d"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69da673b58ce15b495e474b2"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "Test Brand",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Elite VIP",
+        "category": "Événements privés",
+        "theme": "Événements privés",
+        "totalMonthlyPrice": 15000,
+        "averageCoverageRate": 30,
+        "notorietéContribution": 30,
+        "tauxIntérêt": 15,
+        "tauxAchat": 5,
+        "tauxFidélisation": 5,
+        "tauxRecommandation": 4,
+        "scoreImage": 75,
+        "audience": "Top clients & investisseurs (30-70 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "720",
+        "nomFictif": "Palais Platinum Resort (5★)",
+        "detailsPacks": "Soirées VIP/exclusives (5x)",
+        "panelTypesContent": "Événements exclusifs"
+      }
+    ],
+    "totalMonthlyCost": 15000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:33:53.671Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:33:53.671Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da69e358ce15b495e47521"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69da673b58ce15b495e474b2"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "Test Brand",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Elite VIP",
+        "category": "Événements privés",
+        "theme": "Événements privés",
+        "totalMonthlyPrice": 15000,
+        "averageCoverageRate": 30,
+        "notorietéContribution": 30,
+        "tauxIntérêt": 15,
+        "tauxAchat": 5,
+        "tauxFidélisation": 5,
+        "tauxRecommandation": 4,
+        "scoreImage": 75,
+        "audience": "Top clients & investisseurs (30-70 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "720",
+        "nomFictif": "Palais Platinum Resort (5★)",
+        "detailsPacks": "Soirées VIP/exclusives (5x)",
+        "panelTypesContent": "Événements exclusifs"
+      }
+    ],
+    "totalMonthlyCost": 15000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:33:55.657Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:33:55.658Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69da69e458ce15b495e47525"
+  },
+  "department": "Marketing",
+  "userId": {
+    "$oid": "69da673b58ce15b495e474b2"
+  },
+  "userName": "oussema",
+  "category": "Decision",
+  "details": {
+    "budgetTier": "bas",
+    "marketingData": {
+      "marqueName": "Test Brand",
+      "logoUrl": null
+    },
+    "selectedCampaigns": [
+      {
+        "packName": "Pack Elite VIP",
+        "category": "Événements privés",
+        "theme": "Événements privés",
+        "totalMonthlyPrice": 15000,
+        "averageCoverageRate": 30,
+        "notorietéContribution": 30,
+        "tauxIntérêt": 15,
+        "tauxAchat": 5,
+        "tauxFidélisation": 5,
+        "tauxRecommandation": 4,
+        "scoreImage": 75,
+        "audience": "Top clients & investisseurs (30-70 ans)",
+        "vuesEcoutesParticipantsParJour": "80",
+        "nombrePersonnesExposeesParMois": "720",
+        "nomFictif": "Palais Platinum Resort (5★)",
+        "detailsPacks": "Soirées VIP/exclusives (5x)",
+        "panelTypesContent": "Événements exclusifs"
+      }
+    ],
+    "totalMonthlyCost": 15000
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-11T15:33:56.535Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-11T15:33:56.535Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69dc2c9a85f072fc81486543"
+  },
+  "department": "Bourse",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "InvestmentDecision",
+  "details": {
+    "entreprises": {
+      "nature": "vendre",
+      "nbActions": 7,
+      "prixUnitaire": 450,
+      "tauxDividendes": 2
+    }
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-12T23:36:58.778Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-12T23:36:58.783Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69dcde895ea52ba85ff3836b"
+  },
+  "department": "Banque",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "Loan_Application",
+  "details": {
+    "loanId": {
+      "$oid": "69dcde895ea52ba85ff38369"
+    },
+    "banqueId": "69dcc42783f6711fc266e9ab",
+    "round": 1,
+    "apport": 100000,
+    "paiementAnticipe": 0
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-13T12:16:09.098Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-13T12:16:09.100Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "69dce1db077e38acac74d149"
+  },
+  "department": "Banque",
+  "userId": {
+    "$oid": "69d0dd6fcb6c95d26e826e51"
+  },
+  "category": "Loan_Application",
+  "details": {
+    "loanId": {
+      "$oid": "69dce1db077e38acac74d147"
+    },
+    "banqueId": "69dcc42783f6711fc266e9ad",
+    "round": 1,
+    "apport": 200000,
+    "paiementAnticipe": 0
+  },
+  "workflow": {
+    "achatConfirmed": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "qualiteValidated": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    },
+    "logistiqueReceived": {
+      "status": false,
+      "date": null,
+      "user": null,
+      "comments": null
+    }
+  },
+  "currentStep": "PENDING",
+  "status": "CONFIRMED",
+  "createdAt": {
+    "$date": "2026-04-13T12:30:19.820Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-13T12:30:19.821Z"
+  },
+  "__v": 0
+}]
+]

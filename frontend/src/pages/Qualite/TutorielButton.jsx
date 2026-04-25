@@ -4,17 +4,17 @@ import Unread from '../../assets/icons/Unread.png';
 
 const TutorielButton = () => {
     return (
-        <div className="w-full max-w-[1707px] h-20 relative bg-[#167ABC] rounded-tl-[20px] rounded-tr-[20px] shadow-[0px_-4px_10px_0px_rgba(22,122,188,0.25)] flex justify-center items-center cursor-pointer hover:opacity-90 transition-opacity mx-auto">
-            <div className="inline-flex justify-center items-center gap-3.5">
+        <div className="w-full max-w-[1707px] h-16 sm:h-20 relative bg-[#167ABC] rounded-2xl shadow-lg flex justify-center items-center cursor-pointer hover:opacity-90 transition-all active:scale-[0.99] mx-auto overflow-hidden group">
+            <div className="flex items-center gap-3.5 relative z-10 px-4 text-center">
                 {/* Icône de gauche (Bill) */}
-                <img src={Bill} alt="Bill icon" className="w-6 h-6 object-contain" />
+                <img src={Bill} alt="Bill icon" className="w-5 h-5 sm:w-6 sm:h-6 object-contain" />
                 
-                <div className="flex justify-center items-center gap-2">
-                    <div className="justify-center text-[#FFFFFF] text-xl font-bold font-['Inter'] leading-6 uppercase tracking-wider">Tutoriel Qualité</div>
+                <div className="text-white text-sm sm:text-lg md:text-xl font-bold font-['Inter'] leading-tight uppercase tracking-wider">
+                    Tutoriel Qualité
                 </div>
                 
                 {/* Icône de droite (Unread) */}
-                <img src={Unread} alt="Unread icon" className="w-7 h-7 object-contain" />
+                <img src={Unread} alt="Unread icon" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
             </div>
         </div>
     );
